@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-27T20:39:39.160Z",
+  "updatedAt": "2026-11-27T20:40:15.423Z",
   "projectDefs": {
     "brake-lock": {
       "id": "brake-lock",
@@ -10,14 +10,6 @@
       "custom": false,
       "stockOverride": true,
       "why": [
-        {
-          "title": "Shoes rusted to the drums",
-          "body": "A long sit bonds the shoe face to the drum. That lock is mechanical. Opening a bleeder does not free it, because no pressure is holding it."
-        },
-        {
-          "title": "A hose that lets fluid out and not back",
-          "body": "The line on the receipts is hard line: 3/16 steel 91031810, AN3 stainless 91031840, tees, and a 10 mm banjo kit 6172960. No rubber brake hose was bought on these tickets. If you find one on the car, a collapsed hose is the usual “one pedal stroke and it stays locked” failure. Cracking the bleeder frees that wheel. The next pedal stroke locks it again."
-        },
         {
           "title": "A handbrake left on",
           "body": "No handbrake cable is on these sheets. If one was fitted later and left applied, the shoes seize on through a sit. Look for it before you pull the master off."
@@ -72,7 +64,7 @@
       ],
       "photos": [],
       "schematic": [],
-      "updatedAt": "2026-11-27T20:39:39.160Z"
+      "updatedAt": "2026-11-27T20:40:15.423Z"
     }
   },
   "projects": {
@@ -88,7 +80,7 @@
       "note": "",
       "notes": [],
       "status": "open",
-      "updatedAt": "2026-11-27T20:39:39.160Z"
+      "updatedAt": "2026-11-27T20:40:15.423Z"
     }
   },
   "vehicle": {

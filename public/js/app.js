@@ -16,6 +16,8 @@ const state = {
   project: null,
   projectEdit: false,
   workbookMsg: "",
+  git: { status: "checking", detail: "" },
+  gitPanelOpen: false,
 };
 let workshop = { log: [], parts: {}, systems: {}, vehicle: {} };
 let studio = null;
@@ -38,6 +40,8 @@ const VIEW_FOR = {
 
 async function init() {
   await loadWorkshop();
+  bindGitStatus();
+  refreshGitStatus();
   renderRail();
   renderStage();
   renderPanel(state.system);
@@ -47,6 +51,9 @@ async function init() {
     if (!e.target.closest(".search") && !e.target.closest(".search-hits")) {
       $("#hits").classList.remove("on");
     }
+    if (state.gitPanelOpen && !e.target.closest("#gitstatus")) {
+      setGitPanelOpen(false);
+    }
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "/" && e.target.tagName !== "INPUT" && e.target.tagName !== "TEXTAREA") {
@@ -54,7 +61,8 @@ async function init() {
       $("#ask").focus();
     }
     if (e.key === "Escape") {
-      if ($("#lightbox")?.classList.contains("on")) closeLight();
+      if (state.gitPanelOpen) setGitPanelOpen(false);
+      else if ($("#lightbox")?.classList.contains("on")) closeLight();
       else if (["project", "project-new", "workbook", "guide", "catalog"].includes(state.view)) closeOverlay();
       else if (state.view === "diagram") clearSelection();
     }
@@ -559,7 +567,143 @@ window.openNewProject = () => {
 };
 
 function hasWriteToken() {
-  return !!(localStorage.getItem("zo-github-token") || "");
+  return state.git?.status === "connected" || !!(localStorage.getItem("zo-github-token") || "");
+}
+
+function setGitPanelOpen(open) {
+  state.gitPanelOpen = !!open;
+  const panel = $("#gitpanel");
+  const chip = $("#gitchip");
+  if (panel) panel.hidden = !state.gitPanelOpen;
+  if (chip) chip.setAttribute("aria-expanded", state.gitPanelOpen ? "true" : "false");
+  if (state.gitPanelOpen) {
+    renderGitPanel();
+    $("#gittokenform input[name='token']")?.focus();
+  }
+}
+
+function renderGitChip() {
+  const chip = $("#gitchip");
+  const label = $("#gitchiplabel");
+  if (!chip || !label) return;
+  const st = state.git.status || "checking";
+  chip.classList.remove("is-connected", "is-readonly", "is-error", "is-checking");
+  chip.classList.add(
+    st === "connected" ? "is-connected" : st === "error" ? "is-error" : st === "checking" ? "is-checking" : "is-readonly"
+  );
+  label.textContent =
+    st === "connected" ? "Git · Connected" : st === "error" ? "Git · Token bad" : st === "checking" ? "Git · Checking" : "Git · Read only";
+  if (state.gitPanelOpen) renderGitPanel();
+}
+
+function renderGitPanel() {
+  const kicker = $("#gitpanelkicker");
+  const copy = $("#gitpanelcopy");
+  const msg = $("#gitpanelmsg");
+  const disconnect = $("#gitdisconnect");
+  const form = $("#gittokenform");
+  const st = state.git.status;
+  if (kicker) kicker.textContent = "ebocc04 / ZoProjectsAuto";
+  if (copy) {
+    copy.textContent =
+      st === "connected"
+        ? "Write access is live. Notes and project edits can publish into workbook.json on main."
+        : st === "error"
+          ? state.git.detail || "Token is saved but GitHub rejected it. Paste a fresh repo token."
+          : st === "checking"
+            ? "Checking GitHub…"
+            : "Read-only on this browser. Paste a GitHub token with Contents access to connect.";
+  }
+  if (disconnect) disconnect.hidden = !(localStorage.getItem("zo-github-token") || "");
+  if (form) form.hidden = false;
+  if (msg && !msg.dataset.keep) msg.textContent = state.git.detail && st !== "error" ? state.git.detail : "";
+}
+
+function bindGitStatus() {
+  $("#gitchip")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    setGitPanelOpen(!state.gitPanelOpen);
+  });
+  $("#gitpanel")?.addEventListener("click", (e) => e.stopPropagation());
+  $("#gittokenform")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const msg = $("#gitpanelmsg");
+    const value = String(new FormData(e.target).get("token") || "").trim();
+    if (!value) {
+      if (msg) {
+        msg.dataset.keep = "1";
+        msg.textContent = "Paste a token first.";
+      }
+      return;
+    }
+    localStorage.setItem("zo-github-token", value);
+    e.target.reset();
+    if (msg) {
+      msg.dataset.keep = "1";
+      msg.textContent = "Checking token…";
+    }
+    await refreshGitStatus();
+    if (msg) {
+      msg.dataset.keep = "1";
+      msg.textContent =
+        state.git.status === "connected"
+          ? "Connected. Publishes will write to the repo."
+          : state.git.detail || "Could not connect with that token.";
+    }
+    if (state.view === "workbook") renderStage();
+  });
+  $("#gitdisconnect")?.addEventListener("click", () => {
+    localStorage.removeItem("zo-github-token");
+    state.git = { status: "readonly", detail: "Disconnected on this browser." };
+    renderGitChip();
+    const msg = $("#gitpanelmsg");
+    if (msg) {
+      msg.dataset.keep = "1";
+      msg.textContent = "Token cleared. Site is read-only until you connect again.";
+    }
+    if (state.view === "workbook") {
+      state.workbookMsg = "Token cleared from this browser.";
+      renderStage();
+    }
+  });
+}
+
+async function refreshGitStatus() {
+  const token = localStorage.getItem("zo-github-token") || "";
+  if (!token) {
+    state.git = { status: "readonly", detail: "" };
+    renderGitChip();
+    return state.git;
+  }
+  state.git = { status: "checking", detail: "" };
+  renderGitChip();
+  try {
+    const res = await fetch(`https://api.github.com/repos/${GH_REPO}`, {
+      headers: {
+        Authorization: "Bearer " + token,
+        Accept: "application/vnd.github+json"
+      },
+      cache: "no-store"
+    });
+    if (res.status === 401 || res.status === 403) {
+      state.git = { status: "error", detail: "GitHub rejected the token (401/403)." };
+    } else if (!res.ok) {
+      state.git = { status: "error", detail: "GitHub " + res.status };
+    } else {
+      const meta = await res.json();
+      const canPush = !!(meta.permissions && (meta.permissions.push || meta.permissions.admin));
+      state.git = canPush
+        ? { status: "connected", detail: "Push access confirmed." }
+        : { status: "error", detail: "Token can see the repo but cannot push. Needs Contents write." };
+    }
+  } catch (err) {
+    state.git = {
+      status: "error",
+      detail: err.message || "Could not reach GitHub from this browser."
+    };
+  }
+  renderGitChip();
+  return state.git;
 }
 
 function renderNewProject() {
@@ -2044,16 +2188,24 @@ function renderWorkbook() {
 
 function bindWorkbook(host) {
   bindCloseSheet(host);
-  host.querySelector("#tokenform")?.addEventListener("submit", (e) => {
+  host.querySelector("#tokenform")?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const value = String(new FormData(e.target).get("token") || "").trim();
     if (!value) return;
     localStorage.setItem(TOKEN_KEY, value);
-    state.workbookMsg = "Token saved. Hit Publish now (or save a note) to write the workbook into the repo.";
+    state.workbookMsg = "Checking token…";
+    renderStage();
+    await refreshGitStatus();
+    state.workbookMsg =
+      state.git.status === "connected"
+        ? "Connected. Hit Publish now (or save a note) to write the workbook into the repo."
+        : state.git.detail || "Token saved but GitHub did not grant push.";
     renderStage();
   });
   host.querySelector("#cleartoken")?.addEventListener("click", () => {
     localStorage.removeItem(TOKEN_KEY);
+    state.git = { status: "readonly", detail: "" };
+    renderGitChip();
     state.workbookMsg = "Token cleared from this browser.";
     renderStage();
   });

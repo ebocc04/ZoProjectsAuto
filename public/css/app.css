@@ -104,10 +104,67 @@ a { color: inherit; }
   font-family: var(--display); font-size: 10px; font-weight: 600; letter-spacing: 1px;
   padding: 0 10px; color: var(--ink-mute); background: var(--grey);
 }
+.top-end {
+  display: flex; align-items: center; justify-content: flex-end; gap: 12px;
+  min-width: 0;
+}
 .top-meta {
   font-family: var(--display); font-size: 11px; font-weight: 600;
   letter-spacing: 2px; text-transform: uppercase;
   color: rgba(255,255,255,.6); text-align: right;
+}
+.git-status { position: relative; flex: 0 0 auto; }
+.git-chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 36px; padding: 0 12px;
+  border: 1px solid rgba(255,255,255,.28); border-radius: var(--r-ctl);
+  background: rgba(255,255,255,.08); color: #fff;
+  font-family: var(--display); font-size: 11px; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer;
+}
+.git-chip:hover { background: rgba(255,255,255,.14); }
+.git-chip.is-connected {
+  border-color: rgba(47,122,62,.8); background: rgba(47,122,62,.22);
+}
+.git-chip.is-readonly {
+  border-color: rgba(255,255,255,.28);
+}
+.git-chip.is-error {
+  border-color: rgba(226,80,67,.8); background: rgba(226,80,67,.18);
+}
+.git-dot {
+  width: 8px; height: 8px; border-radius: 0; background: rgba(255,255,255,.45);
+}
+.git-chip.is-connected .git-dot { background: #5dcc74; }
+.git-chip.is-readonly .git-dot { background: var(--yellow); }
+.git-chip.is-error .git-dot { background: var(--bad); }
+.git-chip.is-checking .git-dot { background: rgba(255,255,255,.35); }
+.git-panel {
+  position: absolute; right: 0; top: calc(100% + 8px);
+  width: min(360px, calc(100vw - 24px));
+  padding: 14px; background: var(--paper); color: var(--ink);
+  border: 1px solid var(--grey-2); box-shadow: var(--shadow-float); z-index: 40;
+}
+.git-panel-kicker {
+  font-family: var(--display); font-size: 10px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--ink-mute);
+  margin: 0 0 6px;
+}
+.git-panel-copy {
+  margin: 0 0 12px; font-size: 13px; line-height: 1.45; color: var(--ink-soft);
+}
+.git-token-form {
+  display: flex; flex-direction: column; gap: 8px;
+}
+.git-token-form label {
+  display: flex; flex-direction: column; gap: 6px;
+  font-family: var(--display); font-size: 11px; font-weight: 600;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--ink-mute);
+}
+.git-token-form input {
+  height: 44px; border: 1px solid var(--grey-2); border-radius: 0;
+  padding: 0 12px; background: var(--paper); color: var(--ink);
+  font-family: var(--ui); font-size: 14px; letter-spacing: normal; text-transform: none;
 }
 
 /* —— Workspace —— */
@@ -1092,6 +1149,7 @@ svg.car { width: min(980px, 96%); height: auto; overflow: visible; }
     gap: 10px; padding: max(8px, env(safe-area-inset-top)) 12px 8px;
   }
   .top-meta, .search kbd, .brand span { display: none; }
+  .git-chip span { max-width: 9ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .brand { gap: 10px; }
   .brand b { font-size: 14px; letter-spacing: .35em; }
   .search { min-width: 0; height: 40px; }

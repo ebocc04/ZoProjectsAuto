@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-27T20:36:46.428Z",
+  "updatedAt": "2026-11-27T20:46:22.033Z",
   "projectDefs": {
     "brake-lock": {
       "id": "brake-lock",
@@ -9,6 +9,12 @@
       "status": "open",
       "custom": false,
       "stockOverride": true,
+      "why": [
+        {
+          "title": "A handbrake left on",
+          "body": "No handbrake cable is on these sheets. If one was fitted later and left applied, the shoes seize on through a sit. Look for it before you pull the master off."
+        }
+      ],
       "steps": [
         {
           "id": "which",
@@ -41,24 +47,7 @@
           "body": "Which wheels were locked, whether the bleeder freed them, and what the fluid looked like (clear, dark, or chunky). Put it in the note below so the next session starts from the car, not from a guess."
         }
       ],
-      "parts": [
-        "wilwood-mc",
-        "caliper-front-rh",
-        "caliper-front-lh",
-        "wc-37625",
-        "an-lines",
-        "brk-4131206",
-        "fluid-brake"
-      ],
-      "evidence": [
-        "IMG_5884",
-        "IMG_5867",
-        "IMG_5858",
-        "IMG_5876"
-      ],
-      "photos": [],
-      "schematic": [],
-      "updatedAt": "2026-11-27T20:36:46.428Z"
+      "updatedAt": "2026-11-27T20:46:22.033Z"
     }
   },
   "projects": {
@@ -74,7 +63,7 @@
       "note": "",
       "notes": [],
       "status": "open",
-      "updatedAt": "2026-11-27T20:36:46.428Z"
+      "updatedAt": "2026-11-27T20:46:22.033Z"
     }
   },
   "vehicle": {

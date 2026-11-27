@@ -978,13 +978,14 @@ function stepRowHtml() {
 
 async function publishProjectChange(statusEl, okText) {
   syncProjectToWorkbook(state.project, { silent: true });
-  if (!hasWriteToken()) {
+  const token = localStorage.getItem("zo-github-token") || "";
+  if (!token) {
     if (statusEl) statusEl.textContent = "Saved on this device.";
     return true;
   }
   if (statusEl) statusEl.textContent = "Publishing…";
   try {
-    await pushWorkbookToGit(localStorage.getItem("zo-github-token") || "");
+    await pushWorkbookToGit(token);
     if (statusEl) statusEl.textContent = okText || "Published.";
     return true;
   } catch (err) {
@@ -1032,45 +1033,61 @@ function readProjectEditForm(root) {
     stockOverride: !job.custom,
     why,
     steps,
-    parts: job.parts || [],
-    evidence: job.evidence || [],
-    photos: job.photos || [],
-    schematic: job.schematic || [],
     updatedAt: new Date().toISOString()
   };
 }
 
-function applyProjectDef(def) {
+function slimProjectDef(def) {
   if (!def?.id) return null;
-  saveProjectDefLocal(def);
+  return {
+    id: def.id,
+    title: def.title,
+    system: def.system,
+    summary: def.summary || "",
+    status: def.status === "closed" ? "closed" : "open",
+    custom: !!def.custom,
+    stockOverride: !def.custom,
+    why: Array.isArray(def.why) ? def.why : [],
+    steps: Array.isArray(def.steps) ? def.steps : [],
+    updatedAt: def.updatedAt || new Date().toISOString()
+  };
+}
+
+function applyProjectDef(def) {
+  const slim = slimProjectDef(def);
+  if (!slim) return null;
+  saveProjectDefLocal(slim);
   workshop = parseWorkbook(workshop);
   workshop.projectDefs = mergeProjectDefsMaps(workshop.projectDefs || {}, readProjectDefsStore());
-  workshop.projectDefs[def.id] = def;
-  workshop.updatedAt = def.updatedAt || new Date().toISOString();
+  workshop.projectDefs[slim.id] = slim;
+  workshop.updatedAt = slim.updatedAt;
   rememberWorkbook();
   rebuildProjects(workshop.projectDefs);
-  return def;
+  return slim;
 }
 
 async function saveOpenProject(host) {
   const msg = host.querySelector("#projeditmsg");
-  const def = readProjectEditForm(host.querySelector("#projeditform"));
-  if (!def || def.error) {
-    if (msg) msg.textContent = def?.error || "Could not read the edit form.";
+  try {
+    const def = readProjectEditForm(host.querySelector("#projeditform"));
+    if (!def || def.error) {
+      if (msg) msg.textContent = def?.error || "Could not read the edit form.";
+      return false;
+    }
+    applyProjectDef(def);
+    state.projectEdit = false;
+    if (msg) msg.textContent = "Saving…";
+    await publishProjectChange(msg, "Project saved" + ((localStorage.getItem("zo-github-token") || "") ? " and published." : " on this device."));
+    renderRail();
+    renderJobStrip();
+    renderStage();
+    const banner = document.querySelector("#projeditmsg");
+    if (banner && !banner.textContent) banner.textContent = "Saved.";
+    return true;
+  } catch (err) {
+    if (msg) msg.textContent = "Save failed: " + (err.message || "unknown error");
     return false;
   }
-  applyProjectDef(def);
-  state.projectEdit = false;
-  if (msg) msg.textContent = "Saving…";
-  await publishProjectChange(msg, "Project saved" + (hasWriteToken() ? " and published." : " on this device."));
-  const verify = (window.ZO_PROJECTS || []).find((p) => p.id === def.id);
-  if (!verify || verify.title !== def.title) {
-    if (msg) msg.textContent = "Save wrote storage, but the list did not update. Reload once.";
-  }
-  renderRail();
-  renderJobStrip();
-  renderStage();
-  return true;
 }
 
 function bindProject(host) {
@@ -1088,7 +1105,10 @@ function bindProject(host) {
   host.querySelectorAll("[data-save-project]").forEach((btn) => {
     btn.addEventListener("click", (e) => {
       e.preventDefault();
-      saveOpenProject(host);
+      saveOpenProject(host).catch((err) => {
+        const msg = host.querySelector("#projeditmsg");
+        if (msg) msg.textContent = "Save failed: " + (err.message || "unknown error");
+      });
     });
   });
   host.querySelector("[data-project-status]")?.addEventListener("click", (e) => {
@@ -1782,7 +1802,7 @@ function syncProjectToWorkbook(id, opts = {}) {
     updatedAt: new Date().toISOString(),
   };
   if (job && (job.custom || job.stockOverride || workshop.projectDefs[id] || readProjectDefsStore()[id])) {
-    const def = {
+    const def = slimProjectDef({
       id: job.id,
       title: job.title,
       system: job.system,
@@ -1792,12 +1812,8 @@ function syncProjectToWorkbook(id, opts = {}) {
       stockOverride: !job.custom,
       why: job.why || [],
       steps: job.steps || [],
-      parts: job.parts || [],
-      evidence: job.evidence || [],
-      photos: job.photos || [],
-      schematic: job.schematic || [],
       updatedAt: workshop.projects[id].updatedAt
-    };
+    });
     workshop.projectDefs[id] = def;
     saveProjectDefLocal(def);
   }
@@ -1984,8 +2000,9 @@ function appendNote(body) {
 function utf8ToB64(str) {
   const bytes = new TextEncoder().encode(str);
   let bin = "";
-  for (let i = 0; i < bytes.length; i += 0x8000) {
-    bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  const chunk = 0x2000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
   }
   return btoa(bin);
 }
@@ -2027,6 +2044,9 @@ async function pushWorkbookToGit(token) {
     "Content-Type": "application/json",
   };
   const url = `https://api.github.com/repos/${GH_REPO}/contents/${GH_FILE}`;
+  // Local project edits are source of truth for this write.
+  const localDefs = mergeProjectDefsMaps(readProjectDefsStore(), workshop.projectDefs || {});
+  const localProjects = { ...(workshop.projects || {}) };
   const got = await fetch(url + "?ref=main", { headers, cache: "no-store" });
   let sha;
   if (got.ok) {
@@ -2041,12 +2061,23 @@ async function pushWorkbookToGit(token) {
     const err = await got.json().catch(() => ({}));
     throw new Error(err.message || "GitHub " + got.status);
   }
+  workshop.projectDefs = mergeProjectDefsMaps(localDefs, workshop.projectDefs || {});
+  Object.keys(localProjects).forEach((id) => {
+    const local = localProjects[id];
+    const remote = workshop.projects[id];
+    const localAt = local ? Date.parse(local.updatedAt) || 0 : 0;
+    const remoteAt = remote ? Date.parse(remote.updatedAt) || 0 : 0;
+    if (!remote || localAt >= remoteAt) workshop.projects[id] = local;
+  });
+  Object.keys(workshop.projectDefs).forEach((id) => saveProjectDefLocal(workshop.projectDefs[id]));
+  rebuildProjects(workshop.projectDefs);
+  const body = JSON.stringify(workshop, null, 2) + "\n";
   const put = await fetch(url, {
     method: "PUT",
     headers,
     body: JSON.stringify({
       message: "Update the workbook.",
-      content: utf8ToB64(JSON.stringify(workshop, null, 2) + "\n"),
+      content: utf8ToB64(body),
       branch: "main",
       sha,
     }),

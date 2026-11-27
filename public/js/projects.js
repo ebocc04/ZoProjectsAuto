@@ -285,19 +285,21 @@ window.rebuildProjects = function rebuildProjects(defs) {
         schematic: [...(job.schematic || [])]
       };
     }
-    // Override fields win; keep stock media/links unless override provides them.
+    // Editable fields from override; never let empty media arrays wipe stock content.
+    const why = Array.isArray(over.why) && over.why.length ? over.why : job.why;
+    const steps = Array.isArray(over.steps) && over.steps.length ? over.steps : job.steps;
     return normalizeProject({
       ...job,
-      title: over.title != null ? over.title : job.title,
-      system: over.system != null ? over.system : job.system,
+      title: over.title != null && String(over.title).trim() ? over.title : job.title,
+      system: over.system != null && String(over.system).trim() ? over.system : job.system,
       summary: over.summary != null ? over.summary : job.summary,
       status: over.status != null ? over.status : job.status,
-      why: Array.isArray(over.why) ? over.why : job.why,
-      steps: Array.isArray(over.steps) ? over.steps : job.steps,
-      parts: Array.isArray(over.parts) ? over.parts : job.parts,
-      evidence: Array.isArray(over.evidence) ? over.evidence : job.evidence,
-      photos: Array.isArray(over.photos) ? over.photos : job.photos,
-      schematic: over.schematic != null ? over.schematic : job.schematic,
+      why,
+      steps,
+      parts: job.parts,
+      evidence: job.evidence,
+      photos: job.photos,
+      schematic: job.schematic,
       id: job.id,
       custom: false,
       stockOverride: true

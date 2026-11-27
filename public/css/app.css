@@ -575,44 +575,53 @@ svg.car { width: min(980px, 96%); height: auto; overflow: visible; }
 /* —— Diagrams —— */
 .diagram { display: grid; grid-template-columns: 1fr; width: 100%; height: 100%; min-height: 0; overflow: hidden; }
 .diagram-sheet {
-  display: grid; grid-template-columns: 228px minmax(0, 1fr);
-  height: 100%; min-height: 0; gap: 2px; background: var(--grey-2);
+  display: grid; grid-template-columns: 248px minmax(0, 1fr);
+  height: 100%; min-height: 0; gap: 0; background: var(--black);
 }
 .diagram-key {
-  overflow: auto; background: rgba(255,255,255,.04); border: 0; border-radius: 0;
-  padding: 0; min-height: 0;
+  overflow: auto;
+  background: var(--black);
+  border: 0; border-radius: 0; border-right: 1px solid rgba(255,255,255,.12);
+  padding: 0 0 16px; min-height: 0;
+  display: flex; flex-direction: column;
 }
 .key-btn {
-  display: grid; grid-template-columns: 28px minmax(0, 1fr); grid-template-rows: auto auto;
-  column-gap: 8px; width: 100%; text-align: left; background: transparent; color: #fff;
-  border: 0; border-bottom: 1px solid rgba(255,255,255,.12); border-radius: 0;
-  min-height: 48px; padding: 10px 12px;
+  display: grid; grid-template-columns: 32px minmax(0, 1fr); grid-template-rows: auto auto;
+  column-gap: 10px; width: 100%; text-align: left;
+  background: transparent; color: #fff;
+  border: 0; border-bottom: 1px solid rgba(255,255,255,.1); border-radius: 0;
+  min-height: 52px; padding: 12px 14px;
+  transition: background .15s;
 }
+.key-btn:hover { background: rgba(255,255,255,.06); }
 .key-btn span {
   grid-row: 1 / span 2; align-self: center;
-  font-family: var(--display); font-size: 11px; font-weight: 200;
-  letter-spacing: -1px; font-variant-numeric: tabular-nums; color: rgba(255,255,255,.55);
+  font-family: var(--display); font-size: 16px; font-weight: 200;
+  letter-spacing: -1px; font-variant-numeric: tabular-nums; color: rgba(255,255,255,.45);
 }
-.key-btn b { font-size: 13px; font-weight: 500; }
+.key-btn b {
+  font-family: var(--display); font-size: 13px; font-weight: 300;
+  letter-spacing: -.2px; text-transform: uppercase; color: #fff;
+}
 .key-btn small {
-  font-family: var(--ui); font-size: 11px; color: rgba(255,255,255,.45);
+  font-family: var(--ui); font-size: 11px; color: rgba(255,255,255,.5);
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-.key-btn.on { background: rgba(253,239,0,.12); }
-.key-btn.on span, .key-btn.on small { color: var(--yellow); }
+.key-btn.on { background: var(--yellow); color: #000; }
+.key-btn.on span, .key-btn.on b, .key-btn.on small { color: #000; }
 .diagram-viz {
-  background: var(--black); color: #fff; border-radius: 0; padding: 10px;
+  background: var(--black); color: #fff; border-radius: 0; padding: 8px 10px 10px;
   display: flex; flex-direction: column; min-height: 0; overflow: hidden; border: 0;
 }
 .diagram-kicker {
   font-family: var(--display); font-size: 10px; font-weight: 600;
   letter-spacing: 3px; text-transform: uppercase;
-  color: var(--yellow); margin: 12px 12px 6px; flex: 0 0 auto;
+  color: var(--yellow); margin: 14px 14px 6px; flex: 0 0 auto;
 }
 .diagram-sys-title {
   font-family: var(--display); font-size: 22px; font-weight: 200;
   letter-spacing: -1px; text-transform: uppercase; line-height: 1.05;
-  color: #fff; margin: 0 12px 12px; padding-bottom: 12px;
+  color: #fff; margin: 0 14px 10px; padding-bottom: 12px;
   border-bottom: 1px solid rgba(255,255,255,.12);
 }
 .branch-map {
@@ -756,11 +765,14 @@ svg.car { width: min(980px, 96%); height: auto; overflow: visible; }
 .sketch-map .thick { stroke-width: 3.2; }
 .sketch-map .faint { opacity: 0.35; }
 .back-sketch {
-  margin: 10px 12px 0; background: rgba(255,255,255,.14); color: #fff;
-  border: 1px solid rgba(255,255,255,.35); border-radius: var(--r-ctl);
-  font-family: var(--display); font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
-  padding: 8px 14px;
+  margin: 14px 14px 0; margin-top: auto;
+  background: var(--yellow); color: #000;
+  border: 0; border-radius: var(--r-ctl);
+  font-family: var(--display); font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  height: 44px; padding: 0 14px;
+  transition: background .15s, color .15s;
 }
+.back-sketch:hover { background: #fff; color: #000; }
 
 .tree { overflow: auto; padding: 4px 4px 20px 8px; min-height: 0; }
 .tree details { margin: 0 0 6px 10px; padding-left: 12px; border-left: 1px solid var(--grey-2); }

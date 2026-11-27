@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-27T20:36:27.185Z",
+  "updatedAt": "2026-11-27T20:36:38.303Z",
   "projectDefs": {
     "brake-lock": {
       "id": "brake-lock",
@@ -9,7 +9,12 @@
       "status": "open",
       "custom": false,
       "stockOverride": true,
-      "why": [],
+      "why": [
+        {
+          "title": "t",
+          "body": "t"
+        }
+      ],
       "steps": [
         {
           "id": "which",
@@ -59,7 +64,7 @@
       ],
       "photos": [],
       "schematic": [],
-      "updatedAt": "2026-11-27T20:36:27.185Z"
+      "updatedAt": "2026-11-27T20:36:38.303Z"
     }
   },
   "projects": {
@@ -75,7 +80,7 @@
       "note": "",
       "notes": [],
       "status": "open",
-      "updatedAt": "2026-11-27T20:36:27.185Z"
+      "updatedAt": "2026-11-27T20:36:38.303Z"
     }
   },
   "vehicle": {

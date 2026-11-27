@@ -1022,7 +1022,7 @@ function readProjectEditForm(root) {
     })
     .filter(Boolean);
   if (!title) return { error: "Need a title." };
-  if (!steps.length) return { error: "Need at least one procedure with a title." };
+  // Allow zero procedures only if user explicitly cleared them in this edit.
   return {
     id: job.id,
     title,
@@ -1033,6 +1033,8 @@ function readProjectEditForm(root) {
     stockOverride: !job.custom,
     why,
     steps,
+    whyEdited: true,
+    stepsEdited: true,
     updatedAt: new Date().toISOString()
   };
 }
@@ -1049,6 +1051,8 @@ function slimProjectDef(def) {
     stockOverride: !def.custom,
     why: Array.isArray(def.why) ? def.why : [],
     steps: Array.isArray(def.steps) ? def.steps : [],
+    whyEdited: !!def.whyEdited,
+    stepsEdited: !!def.stepsEdited,
     updatedAt: def.updatedAt || new Date().toISOString()
   };
 }
@@ -1076,13 +1080,22 @@ async function saveOpenProject(host) {
     }
     applyProjectDef(def);
     state.projectEdit = false;
-    if (msg) msg.textContent = "Saving…";
-    await publishProjectChange(msg, "Project saved" + ((localStorage.getItem("zo-github-token") || "") ? " and published." : " on this device."));
+    if (msg) {
+      msg.textContent =
+        "Saving… (" + def.why.length + " why, " + def.steps.length + " procedures)";
+    }
+    await publishProjectChange(
+      msg,
+      "Saved " +
+        def.why.length +
+        " why / " +
+        def.steps.length +
+        " procedures" +
+        ((localStorage.getItem("zo-github-token") || "") ? " · published." : " · this device.")
+    );
     renderRail();
     renderJobStrip();
     renderStage();
-    const banner = document.querySelector("#projeditmsg");
-    if (banner && !banner.textContent) banner.textContent = "Saved.";
     return true;
   } catch (err) {
     if (msg) msg.textContent = "Save failed: " + (err.message || "unknown error");
@@ -1126,10 +1139,18 @@ function bindProject(host) {
     host.querySelector("[data-step-list]")?.insertAdjacentHTML("beforeend", stepRowHtml());
   });
   host.querySelector("[data-why-list]")?.addEventListener("click", (e) => {
-    if (e.target.closest("[data-del-why]")) e.target.closest("[data-why-row]")?.remove();
+    const btn = e.target.closest("[data-del-why]");
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    btn.closest("[data-why-row]")?.remove();
   });
   host.querySelector("[data-step-list]")?.addEventListener("click", (e) => {
-    if (e.target.closest("[data-del-step]")) e.target.closest("[data-step-row]")?.remove();
+    const btn = e.target.closest("[data-del-step]");
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    btn.closest("[data-step-row]")?.remove();
   });
   host.querySelectorAll("[data-step]").forEach((el) => {
     el.addEventListener("change", () => {
@@ -1802,6 +1823,7 @@ function syncProjectToWorkbook(id, opts = {}) {
     updatedAt: new Date().toISOString(),
   };
   if (job && (job.custom || job.stockOverride || workshop.projectDefs[id] || readProjectDefsStore()[id])) {
+    const prev = workshop.projectDefs[id] || readProjectDefsStore()[id] || {};
     const def = slimProjectDef({
       id: job.id,
       title: job.title,
@@ -1812,6 +1834,8 @@ function syncProjectToWorkbook(id, opts = {}) {
       stockOverride: !job.custom,
       why: job.why || [],
       steps: job.steps || [],
+      whyEdited: prev.whyEdited || job.whyEdited,
+      stepsEdited: prev.stepsEdited || job.stepsEdited,
       updatedAt: workshop.projects[id].updatedAt
     });
     workshop.projectDefs[id] = def;

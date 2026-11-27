@@ -261,7 +261,9 @@ function normalizeProject(raw) {
     parts: Array.isArray(raw.parts) ? raw.parts : [],
     evidence: Array.isArray(raw.evidence) ? raw.evidence : [],
     custom: !!raw.custom,
-    stockOverride: !!raw.stockOverride
+    stockOverride: !!raw.stockOverride,
+    whyEdited: !!raw.whyEdited,
+    stepsEdited: !!raw.stepsEdited
   };
 }
 
@@ -285,9 +287,17 @@ window.rebuildProjects = function rebuildProjects(defs) {
         schematic: [...(job.schematic || [])]
       };
     }
-    // Editable fields from override; never let empty media arrays wipe stock content.
-    const why = Array.isArray(over.why) && over.why.length ? over.why : job.why;
-    const steps = Array.isArray(over.steps) && over.steps.length ? over.steps : job.steps;
+    // If the user saved an edit, trust their why/steps even when empty (intentional deletes).
+    const why = over.whyEdited && Array.isArray(over.why)
+      ? over.why
+      : Array.isArray(over.why) && over.why.length
+        ? over.why
+        : job.why;
+    const steps = over.stepsEdited && Array.isArray(over.steps)
+      ? over.steps
+      : Array.isArray(over.steps) && over.steps.length
+        ? over.steps
+        : job.steps;
     return normalizeProject({
       ...job,
       title: over.title != null && String(over.title).trim() ? over.title : job.title,
@@ -302,7 +312,9 @@ window.rebuildProjects = function rebuildProjects(defs) {
       schematic: job.schematic,
       id: job.id,
       custom: false,
-      stockOverride: true
+      stockOverride: true,
+      whyEdited: !!over.whyEdited,
+      stepsEdited: !!over.stepsEdited
     });
   });
   const custom = [];

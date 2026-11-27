@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Starter bolt hole — GM 181 / Chevy pattern</title>
+  <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@100;200;300;400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --paper: #FFFFFF;
+      --ink: #171A20;
+      --steel: #757575;
+      --line: #E3E3E3;
+      --grey: #F2F1F0;
+      --yellow: #FDEF00;
+      --black: #000;
+      --iron: #393C41;
+      --iron-dk: #171A20;
+      --bolt: #B8B8B8;
+      --knurl: #FDEF00;
+      --thread: #3E6AE1;
+      --stub: #E25043;
+      --pilot: #0F863F;
+      --display: 'Overpass', -apple-system, 'Segoe UI', sans-serif;
+      --ui: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--ui);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      padding: 28px 40px 20px;
+      background: var(--black);
+      color: #fff;
+      position: relative;
+    }
+    header::after {
+      content: "";
+      position: absolute; right: 0; bottom: 0;
+      width: 38%; height: 12px; background: var(--yellow);
+      clip-path: polygon(28% 0, 100% 0, 100% 100%, 0 100%);
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-family: var(--display);
+      font-size: 34px;
+      font-weight: 200;
+      letter-spacing: -1px;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+    header p {
+      margin: 0;
+      color: rgba(255,255,255,.7);
+      font-size: 14px;
+      max-width: 760px;
+    }
+    header a {
+      color: var(--ink);
+      background: var(--yellow);
+      text-decoration: none;
+      padding: 2px 6px;
+    }
+    .wrap { padding: 24px 40px 64px; max-width: 1240px; margin: 0 auto; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 14px;
+      align-items: center;
+    }
+    .toolbar button {
+      font-family: var(--display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 0 16px;
+      height: 44px;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      background: var(--grey);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .toolbar button.active {
+      border-color: var(--yellow);
+      background: var(--yellow);
+      color: #000;
+    }
+    .toolbar .zoom {
+      margin-left: auto;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      font-family: var(--display);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--steel);
+    }
+    .sheet {
+      background: var(--black);
+      border: 0;
+      border-radius: 0;
+      padding: 16px;
+      overflow: auto;
+      touch-action: pan-x pan-y pinch-zoom;
+    }
+    .stage {
+      width: 100%;
+      min-height: 520px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transform-origin: center center;
+      transition: transform 0.15s ease;
+    }
+    svg.cut {
+      width: min(920px, 100%);
+      height: auto;
+      display: block;
+    }
+    .panel { display: none; }
+    .panel.on { display: block; }
+    .notes {
+      margin-top: 24px;
+      padding: 18px 20px;
+      border: 0;
+      border-radius: 0;
+      background: var(--grey);
+      font-size: 14px;
+      color: var(--steel);
+    }
+    .notes strong { color: var(--ink); }
+    .notes code {
+      font-family: var(--display);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--yellow);
+      padding: 1px 5px;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      margin: 0 0 14px;
+      font-family: var(--display);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 8px; }
+    .swatch {
+      width: 10px; height: 10px; border-radius: 0;
+      display: inline-block;
+    }
+    .swatch.iron { background: var(--iron); }
+    .swatch.pilot { background: var(--pilot); }
+    .swatch.thread { background: var(--thread); }
+    .swatch.knurl { background: var(--knurl); }
+    .swatch.stub { background: var(--stub); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Starter bolt hole — cutaway</h1>
+    <p>
+      GM 181 / MerCruiser 3.0 uses the Chevy-pattern block-mounted starter pad.
+      Hole is <b style="color:#FDEF00">not</b> threaded to the face: outer ~¼″ is a smooth pilot for the knurled bolt shank; <code style="color:#FDEF00">3/8″-16</code> threads start deeper.
+      This is a teaching cutaway from that geometry — not a scanned 181 CAD.
+      <a href="./">← workbook</a>
+    </p>
+  </header>
+
+  <div class="wrap">
+    <div class="legend">
+      <span><i class="swatch iron"></i> Cast iron block</span>
+      <span><i class="swatch pilot"></i> Smooth pilot (no threads)</span>
+      <span><i class="swatch thread"></i> 3/8-16 threads</span>
+      <span><i class="swatch knurl"></i> Knurled bolt shank</span>
+      <span><i class="swatch stub"></i> Broken stub</span>
+    </div>
+
+    <div class="toolbar">
+      <button type="button" class="active" data-view="empty" id="btn-empty">1 · Empty hole</button>
+      <button type="button" data-view="good" id="btn-good">2 · Correct bolt</button>
+      <button type="button" data-view="broke" id="btn-broke">3 · Broken stub (what you see)</button>
+      <div class="zoom">
+        <span id="zoomLabel">100%</span>
+        <button type="button" id="zoomOut">−</button>
+        <button type="button" id="zoomIn">+</button>
+        <button type="button" id="zoomReset">Reset</button>
+      </div>
+    </div>
+
+    <div class="sheet">
+      <div class="stage" id="stage">
+        <!-- EMPTY -->
+        <svg class="cut panel on" id="view-empty" viewBox="0 0 920 560" role="img" aria-label="Empty starter hole cross section">
+          <defs>
+            <pattern id="threadHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
+              <line x1="0" y1="0" x2="0" y2="8" stroke="#6a9bb8" stroke-width="2" opacity="0.55" />
+            </pattern>
+          </defs>
+          <text x="40" y="36" fill="#ffffff" font-family="Overpass,sans-serif" font-size="18" font-weight="600">Empty hole — looking from outside in</text>
+          <text x="40" y="58" fill="rgba(255,255,255,.55)" font-family="Overpass,sans-serif" font-size="12">Cross-section through one starter mounting hole in the block</text>
+
+          <!-- block mass -->
+          <path d="M80 100 H840 V500 H80 Z" fill="#3a3530" stroke="#5a5348" stroke-width="2" />
+          <!-- hole cutout (white of hole = dark bg) -->
+          <path d="M390 100 V500 H530 V100 Z" fill="#000000" />
+
+          <!-- pilot zone highlight left/right walls -->
+          <rect x="390" y="100" width="14" height="90" fill="#0F863F" opacity="0.85" />
+          <rect x="516" y="100" width="14" height="90" fill="#0F863F" opacity="0.85" />
+          <!-- threaded zone -->
+          <rect x="390" y="190" width="14" height="220" fill="url(#threadHatch)" />
+          <rect x="516" y="190" width="14" height="220" fill="url(#threadHatch)" />
+          <!-- thread tooth marks -->
+          <g stroke="#6a9bb8" stroke-width="1.5" fill="none">
+            <path d="M404 200 l-10 6 M404 214 l-10 6 M404 228 l-10 6 M404 242 l-10 6 M404 256 l-10 6 M404 270 l-10 6 M404 284 l-10 6 M404 298 l-10 6 M404 312 l-10 6 M404 326 l-10 6 M404 340 l-10 6 M404 354 l-10 6 M404 368 l-10 6 M404 382 l-10 6 M404 396 l-10 6" />
+            <path d="M516 200 l10 6 M516 214 l10 6 M516 228 l10 6 M516 242 l10 6 M516 256 l10 6 M516 270 l10 6 M516 284 l10 6 M516 298 l10 6 M516 312 l10 6 M516 326 l10 6 M516 340 l10 6 M516 354 l10 6 M516 368 l10 6 M516 382 l10 6 M516 396 l10 6" />
+          </g>
+
+          <!-- depth markers -->
+          <line x1="560" y1="100" x2="560" y2="190" stroke="#3d7a4a" stroke-width="2" />
+          <line x1="554" y1="100" x2="566" y2="100" stroke="#3d7a4a" stroke-width="2" />
+          <line x1="554" y1="190" x2="566" y2="190" stroke="#3d7a4a" stroke-width="2" />
+          <text x="576" y="150" fill="#0F863F" font-family="Overpass,sans-serif" font-size="13">~¼″ smooth pilot</text>
+          <text x="576" y="168" fill="rgba(255,255,255,.55)" font-family="Overpass,sans-serif" font-size="11">flat wall · no threads</text>
+
+          <line x1="560" y1="190" x2="560" y2="410" stroke="#6a9bb8" stroke-width="2" />
+          <line x1="554" y1="410" x2="566" y2="410" stroke="#6a9bb8" stroke-width="2" />
+          <text x="576" y="300" fill="#3E6AE1" font-family="Overpass,sans-serif" font-size="13">3/8″-16 threads</text>
+          <text x="576" y="318" fill="rgba(255,255,255,.55)" font-family="Overpass,sans-serif" font-size="11">start below the pilot</text>
+
+          <text x="460" y="145" text-anchor="middle" fill="#0F863F" font-family="Overpass,sans-serif" font-size="12">LOOKING IN</text>
+          <text x="460" y="162" text-anchor="middle" fill="rgba(255,255,255,.55)" font-family="Overpass,sans-serif" font-size="11">you see smooth wall first</text>
+
+          <text x="460" y="280" text-anchor="middle" fill="#3E6AE1" font-family="Overpass,sans-serif" font-size="12">threads are deeper</text>
+          <text x="460" y="296" text-anchor="middle" fill="rgba(255,255,255,.55)" font-family="Overpass,sans-serif" font-size="11">(hard to see past the pilot)</text>
+
+          <text x="40" y="530" fill="rgba(255,255,255,.55)" font-family="Overpass,sans-serif" font-size="11">Pilot depth ~0.20–0.25″ per Chevy starter-mount practice · thread = 3/8-16</text>
+        </svg>
+
+        <!-- GOOD BOLT -->
+        <svg class="cut panel" id="view-good" viewBox="0 0 920 560" role="img" aria-label="Correct knurled starter bolt in hole">
+          <defs>
+            <pattern id="threadHatch2" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
+              <line x1="0" y1="0" x2="0" y2="8" stroke="#6a9bb8" stroke-width="2" opacity="0.4" />
+            </pattern>
+          </defs>
+          <text x="40" y="36" fill="#ffffff" font-family="Overpass,sans-serif" font-size="18" font-weight="600">Correct knurled starter bolt</text>
+          <text x="40" y="58" fill="rgba(255,255,255,.55)" font-family="Overpass,sans-serif" font-size="12">Knurl pilots in starter ear + block smooth section · threads only engage deeper</text>
+
+          <path d="M80 160 H840 V500 H80 Z" fill="#3a3530" stroke="#5a5348" stroke-width="2" />
+          <path d="M390 160 V500 H530 V160 Z" fill="#000000" />
+          <rect x="390" y="160" width="14" height="90" fill="#0F863F" opacity="0.7" />
+          <rect x="516" y="160" width="14" height="90" fill="#0F863F" opacity="0.7" />
+          <rect x="390" y="250" width="14" height="200" fill="url(#threadHatch2)" />
+          <rect x="516" y="250" width="14" height="200" fill="url(#threadHatch2)" />
+
+          <!-- starter ear -->
+          <rect x="340" y="100" width="240" height="60" rx="4" fill="#2a3228" stroke="#8a9280" stroke-width="1.5" />
+          <text x="460" y="136" text-anchor="middle" fill="rgba(255,255,255,.55)" font-family="Overpass,sans-serif" font-size="12">STARTER MOUNTING EAR</text>
+
+          <!-- bolt head -->
+          <rect x="420" y="70" width="80" height="30" rx="3" fill="#9aa3a8" stroke="#cfd5d8" stroke-width="1" />
+          <text x="460" y="90" text-anchor="middle" fill="#000000" font-family="Overpass,sans-serif" font-size="11" font-weight="600">HEX</text>
+
+          <!-- shank through starter -->
+          <rect x="438" y="100" width="44" height="60" fill="#9aa3a8" />
+
+          <!-- knurl zone: half in starter, half in pilot -->
+          <rect x="430" y="130" width="60" height="120" fill="#FDEF00" />
+          <g stroke="#8a7040" stroke-width="1">
+            <line x1="436" y1="135" x2="436" y2="245" />
+            <line x1="444" y1="135" x2="444" y2="245" />
+            <line x1="452" y1="135" x2="452" y2="245" />
+            <line x1="460" y1="135" x2="460" y2="245" />
+            <line x1="468" y1="135" x2="468" y2="245" />
+            <line x1="476" y1="135" x2="476" y2="245" />
+            <line x1="484" y1="135" x2="484" y2="245" />
+          </g>
+
+          <!-- threaded section of bolt -->
+          <rect x="442" y="250" width="36" height="180" fill="#7a8488" />
+          <g stroke="#cfd5d8" stroke-width="1.2">
+            <line x1="442" y1="260" x2="478" y2="268" />
+            <line x1="442" y1="274" x2="478" y2="282" />
+            <line x1="442" y1="288" x2="478" y2="296" />
+            <line x1="442" y1="302" x2="478" y2="310" />
+            <line x1="442" y1="316" x2="478" y2="324" />
+            <line x1="442" y1="330" x2="478" y2="338" />
+            <line x1="442" y1="344" x2="478" y2="352" />
+            <line x1="442" y1="358" x2="478" y2="366" />
+            <line x1="442" y1="372" x2="478" y2="380" />
+            <line x1="442" y1="386" x2="478" y2="394" />
+            <line x1="442" y1="400" x2="478" y2="408" />
+          </g>
+
+          <line x1="560" y1="160" x2="560" y2="250" stroke="#3d7a4a" stroke-width="2" />
+          <text x="576" y="210" fill="#0F863F" font-family="Overpass,sans-serif" font-size="13">knurl in smooth pilot</text>
+          <line x1="560" y1="250" x2="560" y2="430" stroke="#6a9bb8" stroke-width="2" />
+          <text x="576" y="340" fill="#3E6AE1" font-family="Overpass,sans-serif" font-size="13">threads engage here</text>
+
+          <text x="40" y="530" fill="rgba(255,255,255,.55)" font-family="Overpass,sans-serif" font-size="11">Use real Chevy knurled starter bolts — plain hardware-store bolts skip the pilot job and shear easier</text>
+        </svg>
+
+        <!-- BROKEN -->
+        <svg class="cut panel" id="view-broke" viewBox="0 0 920 560" role="img" aria-label="Broken starter bolt stub in hole">
+          <text x="40" y="36" fill="#ffffff" font-family="Overpass,sans-serif" font-size="18" font-weight="600">Broken stub — what you’re looking at</text>
+          <text x="40" y="58" fill="rgba(255,255,255,.55)" font-family="Overpass,sans-serif" font-size="12">Head/shank fell out · threaded remnant still in the tapped section</text>
+
+          <path d="M80 100 H840 V500 H80 Z" fill="#3a3530" stroke="#5a5348" stroke-width="2" />
+          <path d="M390 100 V500 H530 V100 Z" fill="#000000" />
+
+          <!-- empty pilot -->
+          <rect x="390" y="100" width="14" height="90" fill="#0F863F" opacity="0.85" />
+          <rect x="516" y="100" width="14" height="90" fill="#0F863F" opacity="0.85" />
+
+          <!-- stub filling threaded zone -->
+          <rect x="442" y="190" width="36" height="200" fill="#b4542a" stroke="#d4784a" stroke-width="1" />
+          <g stroke="#8a3a20" stroke-width="1.2">
+            <line x1="442" y1="200" x2="478" y2="208" />
+            <line x1="442" y1="214" x2="478" y2="222" />
+            <line x1="442" y1="228" x2="478" y2="236" />
+            <line x1="442" y1="242" x2="478" y2="250" />
+            <line x1="442" y1="256" x2="478" y2="264" />
+            <line x1="442" y1="270" x2="478" y2="278" />
+            <line x1="442" y1="284" x2="478" y2="292" />
+            <line x1="442" y1="298" x2="478" y2="306" />
+            <line x1="442" y1="312" x2="478" y2="320" />
+            <line x1="442" y1="326" x2="478" y2="334" />
+            <line x1="442" y1="340" x2="478" y2="348" />
+            <line x1="442" y1="354" x2="478" y2="362" />
+            <line x1="442" y1="368" x2="478" y2="376" />
+          </g>
+          <!-- fracture face -->
+          <ellipse cx="460" cy="190" rx="18" ry="6" fill="#E25043" stroke="#e8a070" stroke-width="1" />
+
+          <text x="460" y="140" text-anchor="middle" fill="#0F863F" font-family="Overpass,sans-serif" font-size="12">smooth pilot still empty</text>
+          <text x="460" y="156" text-anchor="middle" fill="rgba(255,255,255,.55)" font-family="Overpass,sans-serif" font-size="11">← this is the “flat wall” you see</text>
+
+          <text x="460" y="290" text-anchor="middle" fill="#ffffff" font-family="Overpass,sans-serif" font-size="12">broken bolt stub</text>
+          <text x="460" y="306" text-anchor="middle" fill="#E25043" font-family="Overpass,sans-serif" font-size="11">hides the female threads</text>
+
+          <path d="M300 175 L390 145" stroke="#c4a35a" stroke-width="1.5" fill="none" marker-end="url(#arrow)" />
+          <text x="200" y="190" fill="#FDEF00" font-family="Overpass,sans-serif" font-size="12">eye looking in</text>
+          <text x="200" y="208" fill="rgba(255,255,255,.55)" font-family="Overpass,sans-serif" font-size="11">sees smooth wall,</text>
+          <text x="200" y="224" fill="rgba(255,255,255,.55)" font-family="Overpass,sans-serif" font-size="11">then metal stub face</text>
+
+          <text x="40" y="530" fill="rgba(255,255,255,.55)" font-family="Overpass,sans-serif" font-size="11">Not missing threads at the mouth — by design. Stub is sitting in the threaded section below the pilot.</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="notes">
+      <strong>What this is based on</strong><br />
+      Chevy block-mounted starter geometry (181 shares that pattern): outer hole is an unthreaded pilot for the knurled shank (~0.20–0.25″ / ~¼″), then <code>3/8″-16</code> threads deeper.
+      Sources: Skip White Performance starter-mount notes; Tri-Five / H.A.M.B. tech threads on knurled bolts + counterbore; BluePrint / common SBC starter bolt spec.
+      <br /><br />
+      <strong>Not claimed:</strong> exact cast dimensions scanned from your specific MerCruiser block. Depths are typical Chevy practice so you can interpret what you’re seeing in the hole.
+      <br /><br />
+      Compare the empty good hole next to the broken one — same smooth mouth on both.
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var zoom = 1;
+      var stage = document.getElementById("stage");
+      var label = document.getElementById("zoomLabel");
+      var views = {
+        empty: document.getElementById("view-empty"),
+        good: document.getElementById("view-good"),
+        broke: document.getElementById("view-broke")
+      };
+      var buttons = document.querySelectorAll(".toolbar button[data-view]");
+
+      function setView(name) {
+        Object.keys(views).forEach(function (k) {
+          views[k].classList.toggle("on", k === name);
+        });
+        buttons.forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-view") === name);
+        });
+      }
+
+      function setZoom(z) {
+        zoom = Math.min(2.5, Math.max(0.6, z));
+        stage.style.transform = "scale(" + zoom + ")";
+        label.textContent = Math.round(zoom * 100) + "%";
+      }
+
+      buttons.forEach(function (b) {
+        b.addEventListener("click", function () {
+          setView(b.getAttribute("data-view"));
+        });
+      });
+      document.getElementById("zoomIn").addEventListener("click", function () { setZoom(zoom + 0.15); });
+      document.getElementById("zoomOut").addEventListener("click", function () { setZoom(zoom - 0.15); });
+      document.getElementById("zoomReset").addEventListener("click", function () { setZoom(1); });
+    })();
+  </script>
+</body>
+</html>

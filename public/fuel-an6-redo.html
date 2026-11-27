@@ -4,56 +4,78 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>AN6 fuel redo — chassis 1442</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@100;200;300;400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #10140f;
-      --paper: #e8e2d4;
-      --steel: #8a9280;
-      --line: #2a3228;
-      --have: #3d7a4a;
-      --need: #b4542a;
-      --oncar: #3a6a8a;
-      --hose: #6a9bb8;
-      --fit: #c4a35a;
+      --black: #000;
+      --bg: #000;
+      --paper: #FFFFFF;
+      --ink: #171A20;
+      --steel: #757575;
+      --line: #E3E3E3;
+      --grey: #F2F1F0;
+      --yellow: #FDEF00;
+      --have: #0F863F;
+      --need: #E25043;
+      --oncar: #3E6AE1;
+      --hose: #3E6AE1;
+      --fit: #FDEF00;
+      --display: 'Overpass', -apple-system, 'Segoe UI', sans-serif;
+      --ui: 'Inter', -apple-system, 'Segoe UI', sans-serif;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      background: var(--bg);
-      color: var(--paper);
-      font-family: Barlow, system-ui, sans-serif;
-      line-height: 1.4;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--ui);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
     header {
-      padding: 20px 24px 12px;
-      border-bottom: 1px solid var(--line);
+      padding: 28px 40px 20px;
+      background: var(--black);
+      color: #fff;
+      position: relative;
+    }
+    header::after {
+      content: "";
+      position: absolute; right: 0; bottom: 0;
+      width: 38%; height: 12px; background: var(--yellow);
+      clip-path: polygon(28% 0, 100% 0, 100% 100%, 0 100%);
     }
     header h1 {
-      margin: 0 0 6px;
-      font-size: 22px;
-      font-weight: 600;
+      margin: 0 0 8px;
+      font-family: var(--display);
+      font-size: 34px;
+      font-weight: 200;
+      letter-spacing: -1px;
+      text-transform: uppercase;
+      line-height: 1;
     }
     header p {
       margin: 0;
-      color: var(--steel);
+      color: rgba(255,255,255,.7);
       font-size: 14px;
       max-width: 720px;
     }
-    .wrap { padding: 16px 24px 48px; max-width: 1100px; }
+    header a { color: var(--yellow); }
+    .wrap { padding: 24px 40px 64px; max-width: 1240px; margin: 0 auto; }
     .legend {
       display: flex;
       flex-wrap: wrap;
       gap: 12px 20px;
       margin: 0 0 16px;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 12px;
+      font-family: var(--display);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
     }
     .legend span { display: inline-flex; align-items: center; gap: 8px; }
     .swatch {
-      width: 12px; height: 12px; border-radius: 2px;
+      width: 10px; height: 10px; border-radius: 0;
       display: inline-block;
     }
     .swatch.have { background: var(--have); }
@@ -63,10 +85,10 @@
     .swatch.fit { background: var(--fit); }
 
     .sheet {
-      background: #141914;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 12px;
+      background: var(--black);
+      border: 0;
+      border-radius: 0;
+      padding: 16px;
       overflow-x: auto;
     }
     svg.schematic {
@@ -75,78 +97,114 @@
       height: auto;
       display: block;
     }
-    .node { fill: #1a2218; stroke: var(--fit); stroke-width: 1.5; }
+    .node { fill: #171A20; stroke: var(--fit); stroke-width: 1.5; }
     .node-hose { fill: none; stroke: var(--hose); stroke-width: 6; stroke-linecap: round; }
     .node-hose-thin { fill: none; stroke: var(--hose); stroke-width: 3.5; stroke-linecap: round; }
     .label {
-      fill: var(--paper);
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 11px;
-    }
-    .label-sm { font-size: 9.5px; fill: var(--steel); }
-    .num {
-      fill: var(--bg);
-      font-family: "IBM Plex Mono", monospace;
+      fill: rgba(255,255,255,.85);
+      font-family: var(--display);
       font-size: 11px;
       font-weight: 600;
+      letter-spacing: 1px;
     }
-    .badge { font-family: "IBM Plex Mono", monospace; font-size: 9px; }
+    .label-sm { font-size: 9.5px; fill: rgba(255,255,255,.55); font-family: var(--ui); font-weight: 400; letter-spacing: 0; }
+    .num {
+      fill: #000;
+      font-family: var(--display);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge { font-family: var(--display); font-size: 9px; font-weight: 700; letter-spacing: 1px; }
     .have-fill { fill: var(--have); }
     .need-fill { fill: var(--need); }
     .oncar-fill { fill: var(--oncar); }
 
     h2 {
-      margin: 28px 0 10px;
-      font-size: 16px;
-      font-weight: 600;
+      margin: 36px 0 12px;
+      font-family: var(--display);
+      font-size: 28px;
+      font-weight: 200;
+      letter-spacing: -0.5px;
+      text-transform: uppercase;
     }
     table {
       width: 100%;
       border-collapse: collapse;
       font-size: 13px;
     }
+    thead th {
+      background: var(--black);
+      color: rgba(255,255,255,.8);
+      font-family: var(--display);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 14px 10px;
+      height: 44px;
+    }
     th, td {
       border-bottom: 1px solid var(--line);
-      padding: 10px 8px;
+      padding: 14px 10px;
       text-align: left;
       vertical-align: top;
     }
+    tbody tr:hover { background: var(--grey); }
     th {
-      font-family: "IBM Plex Mono", monospace;
+      font-family: var(--display);
       font-size: 10px;
-      letter-spacing: 0.08em;
+      letter-spacing: 3px;
       text-transform: uppercase;
       color: var(--steel);
     }
-    td.mono { font-family: "IBM Plex Mono", monospace; font-size: 12px; }
-    .tag {
-      display: inline-block;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 10px;
-      padding: 2px 7px;
-      border-radius: 4px;
-      color: #fff;
+    td.mono {
+      font-family: var(--display);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
     }
-    .tag.have { background: var(--have); }
-    .tag.need { background: var(--need); }
-    .tag.oncar { background: var(--oncar); }
-    .tag.optional { background: #555; }
-    a { color: #9ec4e8; }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 22px;
+      font-family: var(--display);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 0 9px;
+      border-radius: 0;
+      background: #fff;
+      color: var(--ink);
+    }
+    .tag::before { content: ""; width: 6px; height: 6px; background: currentColor; }
+    .tag.have { color: var(--have); }
+    .tag.need { color: var(--need); }
+    .tag.oncar { color: var(--oncar); }
+    .tag.optional { color: var(--steel); }
+    a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: var(--yellow);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+    }
     .notes {
-      margin-top: 20px;
-      padding: 14px 16px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
+      margin-top: 24px;
+      padding: 18px 20px;
+      border: 0;
+      border-radius: 0;
+      background: var(--grey);
       color: var(--steel);
       font-size: 13px;
     }
-    .notes strong { color: var(--paper); }
+    .notes strong { color: var(--ink); }
     @media print {
       body { background: #fff; color: #111; }
-      header p, .legend, .label-sm, .notes { color: #444; }
-      .sheet { border-color: #ccc; background: #fff; }
-      .node { fill: #f5f5f5; stroke: #333; }
-      .label { fill: #111; }
+      header { background: #000; }
+      header p, .legend, .notes { color: #444; }
+      .sheet { background: #000; }
       a { color: #06c; }
     }
   </style>
@@ -155,8 +213,8 @@
   <header>
     <h1>AN6 fuel redo — Locost 1442</h1>
     <p>
-      Tank bung measured <b style="color:#e8e2d4">1/4″ NPT</b> (thread OD ~13.70 mm).
-      Hard line OD ~8 mm ≈ <b style="color:#e8e2d4">5/16″</b>.
+      Tank bung measured <b style="color:#FDEF00">1/4″ NPT</b> (thread OD ~13.70 mm).
+      Hard line OD ~8 mm ≈ <b style="color:#FDEF00">5/16″</b>.
       Pump = Edelbrock 17302 (5/16″ barbs + screw-on prefilter).
       Carbs = dual Super E/G — leave bowl barbs, short rubber stubs only at the end.
       Path: tank → electric pump → filter → firewall → single-outlet 1–4 psi reg → Y → two carbs. Set reg ~2.5–3 psi.

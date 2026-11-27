@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-27T20:46:42.874Z",
+  "updatedAt": "2026-11-27T20:46:47.266Z",
   "projectDefs": {
     "brake-lock": {
       "id": "brake-lock",
@@ -63,7 +63,7 @@
           "body": "Which wheels were locked, whether the bleeder freed them, and what the fluid looked like (clear, dark, or chunky). Put it in the note below so the next session starts from the car, not from a guess."
         }
       ],
-      "updatedAt": "2026-11-27T20:46:42.874Z"
+      "updatedAt": "2026-11-27T20:46:47.266Z"
     }
   },
   "projects": {
@@ -80,12 +80,12 @@
       "notes": [
         {
           "id": "pn-mwzgc69m",
-          "at": "2026-11-27T20:46:42.874Z",
+          "at": "2026-11-27T20:46:47.266Z",
           "text": "Test notes"
         }
       ],
       "status": "open",
-      "updatedAt": "2026-11-27T20:46:42.874Z"
+      "updatedAt": "2026-11-27T20:46:47.266Z"
     }
   },
   "vehicle": {

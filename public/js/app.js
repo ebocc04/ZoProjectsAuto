@@ -828,7 +828,10 @@ function renderProject(id) {
             : `<h2 class="sheet-bar-title">${esc(job.title)}</h2>`}
         </div>
         <div class="sheet-actions">
-          <button type="button" class="btn-project-status" data-toggle-edit>${editing ? "Done editing" : "Edit project"}</button>
+          ${editing
+            ? `<button type="submit" class="btn-publish" form="projeditform">Save project</button>
+          <button type="button" class="btn-project-status" data-cancel-edit>Cancel</button>`
+            : `<button type="button" class="btn-project-status" data-toggle-edit>Edit project</button>`}
           <button type="button" class="btn-project-status" data-project-status="${st === "closed" ? "open" : "closed"}">${st === "closed" ? "Reopen" : "Mark closed"}</button>
           <button type="button" class="btn-close-sheet" data-close-sheet>Close</button>
         </div>
@@ -880,6 +883,8 @@ function renderProject(id) {
         <button type="button" class="btn-project-status" data-add-step>Add procedure</button>
         <div class="sheet-actions" style="margin-top:12px">
           <button type="submit" class="btn-publish">Save project</button>
+          <button type="button" class="btn-project-status" data-cancel-edit>Cancel</button>
+          <span class="hint-inline">Save keeps title, why, and procedures. Cancel throws away this edit.</span>
         </div>
       </form>`
         : `${job.summary ? `<p class="lede">${esc(job.summary)}</p>` : ""}
@@ -992,10 +997,12 @@ async function publishProjectChange(statusEl, okText) {
 function readProjectEditForm(form) {
   const job = (window.ZO_PROJECTS || []).find((p) => p.id === state.project);
   if (!job || !form) return null;
-  const titleEl = document.querySelector(".sheet-bar-title-input");
+  const titleEl = form.querySelector(".sheet-bar-title-input") || document.querySelector(".sheet-bar-title-input");
   const title = String(titleEl?.value || job.title || "").trim();
-  const system = String(form.system?.value || job.system || "").trim();
-  const summary = String(form.summary?.value || "").trim();
+  const systemEl = form.elements?.namedItem("system");
+  const summaryEl = form.elements?.namedItem("summary");
+  const system = String((systemEl && systemEl.value) || job.system || "").trim();
+  const summary = String((summaryEl && summaryEl.value) || "").trim();
   const why = [...form.querySelectorAll("[data-why-row]")]
     .map((row) => {
       const t = String(row.querySelector('[name="why-title"]')?.value || "").trim();
@@ -1035,11 +1042,28 @@ function readProjectEditForm(form) {
   };
 }
 
+function applyProjectDef(def) {
+  if (!def?.id) return null;
+  workshop = parseWorkbook(workshop);
+  workshop.projectDefs = workshop.projectDefs || {};
+  workshop.projectDefs[def.id] = def;
+  workshop.updatedAt = def.updatedAt || new Date().toISOString();
+  rememberWorkbook();
+  rebuildProjects(workshop.projectDefs);
+  return def;
+}
+
 function bindProject(host) {
   bindCloseSheet(host);
   host.querySelector("[data-toggle-edit]")?.addEventListener("click", () => {
-    state.projectEdit = !state.projectEdit;
+    state.projectEdit = true;
     renderStage();
+  });
+  host.querySelectorAll("[data-cancel-edit]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.projectEdit = false;
+      renderStage();
+    });
   });
   host.querySelector("[data-project-status]")?.addEventListener("click", (e) => {
     const next = e.currentTarget.dataset.projectStatus === "closed" ? "closed" : "open";
@@ -1066,16 +1090,13 @@ function bindProject(host) {
     const msg = host.querySelector("#projeditmsg");
     const def = readProjectEditForm(e.currentTarget);
     if (!def) {
-      if (msg) msg.textContent = "Need a title and at least one procedure.";
+      if (msg) msg.textContent = "Need a title and at least one procedure with a title.";
       return;
     }
-    workshop = parseWorkbook(workshop);
-    workshop.projectDefs = workshop.projectDefs || {};
-    workshop.projectDefs[def.id] = def;
-    rememberWorkbook();
-    rebuildProjects(workshop.projectDefs);
+    applyProjectDef(def);
     state.projectEdit = false;
-    await publishProjectChange(msg, "Project saved and published.");
+    if (msg) msg.textContent = "Saving…";
+    await publishProjectChange(msg, "Project saved" + (hasWriteToken() ? " and published." : " on this device."));
     renderRail();
     renderJobStrip();
     renderStage();
@@ -1865,6 +1886,19 @@ function workbookStatusLine() {
   return state.workbookMsg ? `<p class="hint-inline">${esc(state.workbookMsg)}</p>` : "";
 }
 
+function mergeProjectDefsInto(target, source) {
+  target.projectDefs = target.projectDefs || {};
+  const src = (source && source.projectDefs) || {};
+  Object.keys(src).forEach((id) => {
+    const row = src[id];
+    if (!row) return;
+    const local = target.projectDefs[id];
+    const localAt = local ? Date.parse(local.updatedAt) || 0 : 0;
+    const remoteAt = Date.parse(row.updatedAt) || 0;
+    if (!local || remoteAt >= localAt) target.projectDefs[id] = row;
+  });
+}
+
 async function loadWorkshop() {
   const found = [];
   try {
@@ -1883,6 +1917,9 @@ async function loadWorkshop() {
   if (local) found.push(parseWorkbook(local));
   found.sort((a, b) => workbookTime(b) - workbookTime(a));
   workshop = found[0] || emptyWorkbook();
+  found.forEach((wb) => {
+    if (wb !== workshop) mergeProjectDefsInto(workshop, wb);
+  });
   hydrateProjectsFromWorkbook(workshop);
   applyWorkshop(workshop);
 }
@@ -1962,14 +1999,7 @@ function mergeRemote(remote) {
     const remoteAt = row ? Date.parse(row.updatedAt) || 0 : 0;
     if (!local || remoteAt >= localAt) workshop.projects[id] = row;
   });
-  workshop.projectDefs = workshop.projectDefs || {};
-  Object.keys(remote.projectDefs || {}).forEach((id) => {
-    const local = workshop.projectDefs[id];
-    const row = remote.projectDefs[id];
-    const localAt = local ? Date.parse(local.updatedAt) || 0 : 0;
-    const remoteAt = row ? Date.parse(row.updatedAt) || 0 : 0;
-    if (!local || remoteAt >= localAt) workshop.projectDefs[id] = row;
-  });
+  mergeProjectDefsInto(workshop, remote);
   rebuildProjects(workshop.projectDefs);
 }
 

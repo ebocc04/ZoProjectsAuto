@@ -208,9 +208,21 @@ window.mergeProjectDefsMaps = function mergeProjectDefsMaps(...maps) {
       const row = map[id];
       if (!row) return;
       const cur = out[id];
-      const curAt = cur ? Date.parse(cur.updatedAt) || 0 : 0;
+      if (!cur) {
+        out[id] = row;
+        return;
+      }
+      const curEdited = !!(cur.whyEdited || cur.stepsEdited);
+      const rowEdited = !!(row.whyEdited || row.stepsEdited);
+      // Explicit user edits beat older stock-shaped overrides even if timestamps tie/skew.
+      if (rowEdited && !curEdited) {
+        out[id] = row;
+        return;
+      }
+      if (curEdited && !rowEdited) return;
+      const curAt = Date.parse(cur.updatedAt) || 0;
       const nextAt = Date.parse(row.updatedAt) || 0;
-      if (!cur || nextAt >= curAt) out[id] = row;
+      if (nextAt >= curAt) out[id] = row;
     });
   });
   return out;

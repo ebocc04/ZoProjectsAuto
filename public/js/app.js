@@ -827,7 +827,7 @@ function renderProject(id) {
         <div class="sheet-actions">
           ${editing
             ? `<button type="button" class="btn-publish" data-save-project>Save project</button>
-          <button type="button" class="btn-project-status" data-cancel-edit>Cancel</button>`
+          <button type="button" class="btn-project-status" data-cancel-edit>Close editor</button>`
             : `<button type="button" class="btn-project-status" data-toggle-edit>Edit project</button>`}
           <button type="button" class="btn-project-status" data-project-status="${st === "closed" ? "open" : "closed"}">${st === "closed" ? "Reopen" : "Mark closed"}</button>
           <button type="button" class="btn-close-sheet" data-close-sheet>Close</button>
@@ -883,7 +883,7 @@ function renderProject(id) {
         <button type="button" class="btn-project-status" data-add-step>Add procedure</button>
         <div class="sheet-actions" style="margin-top:12px">
           <button type="button" class="btn-publish" data-save-project>Save project</button>
-          <button type="button" class="btn-project-status" data-cancel-edit>Cancel</button>
+          <button type="button" class="btn-project-status" data-cancel-edit>Close editor</button>
         </div>
       </div>`
         : `${job.summary ? `<p class="lede">${esc(job.summary)}</p>` : ""}
@@ -1132,11 +1132,23 @@ function bindProject(host) {
     renderJobStrip();
     renderStage();
   });
+  const persistEditDraft = () => {
+    const def = readProjectEditForm(host.querySelector("#projeditform"));
+    if (!def || def.error) return;
+    applyProjectDef(def);
+    const msg = host.querySelector("#projeditmsg");
+    if (msg) {
+      msg.textContent =
+        "Draft saved · " + def.why.length + " why · " + def.steps.length + " procedures. Hit Save project to publish.";
+    }
+  };
   host.querySelector("[data-add-why]")?.addEventListener("click", () => {
     host.querySelector("[data-why-list]")?.insertAdjacentHTML("beforeend", whyRowHtml());
+    persistEditDraft();
   });
   host.querySelector("[data-add-step]")?.addEventListener("click", () => {
     host.querySelector("[data-step-list]")?.insertAdjacentHTML("beforeend", stepRowHtml());
+    persistEditDraft();
   });
   host.querySelector("[data-why-list]")?.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-del-why]");
@@ -1144,6 +1156,7 @@ function bindProject(host) {
     e.preventDefault();
     e.stopPropagation();
     btn.closest("[data-why-row]")?.remove();
+    persistEditDraft();
   });
   host.querySelector("[data-step-list]")?.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-del-step]");
@@ -1151,6 +1164,7 @@ function bindProject(host) {
     e.preventDefault();
     e.stopPropagation();
     btn.closest("[data-step-row]")?.remove();
+    persistEditDraft();
   });
   host.querySelectorAll("[data-step]").forEach((el) => {
     el.addEventListener("change", () => {
@@ -2037,7 +2051,7 @@ function b64ToUtf8(b64) {
   return new TextDecoder().decode(bytes);
 }
 
-function mergeRemote(remote) {
+function mergeRemote(remote, opts = {}) {
   remote = parseWorkbook(remote);
   const ids = new Set(workshop.log.map((n) => n.id));
   remote.log.forEach((n) => {
@@ -2055,10 +2069,13 @@ function mergeRemote(remote) {
     const remoteAt = row ? Date.parse(row.updatedAt) || 0 : 0;
     if (!local || remoteAt >= localAt) workshop.projects[id] = row;
   });
-  mergeProjectDefsInto(workshop, remote);
-  workshop.projectDefs = mergeProjectDefsMaps(readProjectDefsStore(), workshop.projectDefs || {});
-  Object.keys(workshop.projectDefs).forEach((id) => saveProjectDefLocal(workshop.projectDefs[id]));
-  rebuildProjects(workshop.projectDefs);
+  // During publish, never let remote projectDefs clobber in-progress local edits.
+  if (!opts.skipDefs) {
+    mergeProjectDefsInto(workshop, remote);
+    workshop.projectDefs = mergeProjectDefsMaps(readProjectDefsStore(), workshop.projectDefs || {});
+    Object.keys(workshop.projectDefs).forEach((id) => saveProjectDefLocal(workshop.projectDefs[id]));
+    rebuildProjects(workshop.projectDefs);
+  }
 }
 
 async function pushWorkbookToGit(token) {
@@ -2068,16 +2085,18 @@ async function pushWorkbookToGit(token) {
     "Content-Type": "application/json",
   };
   const url = `https://api.github.com/repos/${GH_REPO}/contents/${GH_FILE}`;
-  // Local project edits are source of truth for this write.
-  const localDefs = mergeProjectDefsMaps(readProjectDefsStore(), workshop.projectDefs || {});
-  const localProjects = { ...(workshop.projects || {}) };
+  // Snapshot local edits — these win the write, period.
+  const localDefs = JSON.parse(
+    JSON.stringify(mergeProjectDefsMaps(readProjectDefsStore(), workshop.projectDefs || {}))
+  );
+  const localProjects = JSON.parse(JSON.stringify(workshop.projects || {}));
   const got = await fetch(url + "?ref=main", { headers, cache: "no-store" });
   let sha;
   if (got.ok) {
     const meta = await got.json();
     sha = meta.sha;
     try {
-      mergeRemote(JSON.parse(b64ToUtf8(meta.content || "")));
+      mergeRemote(JSON.parse(b64ToUtf8(meta.content || "")), { skipDefs: true });
     } catch {
       /* keep the copy we already have */
     }
@@ -2085,13 +2104,9 @@ async function pushWorkbookToGit(token) {
     const err = await got.json().catch(() => ({}));
     throw new Error(err.message || "GitHub " + got.status);
   }
-  workshop.projectDefs = mergeProjectDefsMaps(localDefs, workshop.projectDefs || {});
+  workshop.projectDefs = localDefs;
   Object.keys(localProjects).forEach((id) => {
-    const local = localProjects[id];
-    const remote = workshop.projects[id];
-    const localAt = local ? Date.parse(local.updatedAt) || 0 : 0;
-    const remoteAt = remote ? Date.parse(remote.updatedAt) || 0 : 0;
-    if (!remote || localAt >= remoteAt) workshop.projects[id] = local;
+    workshop.projects[id] = localProjects[id];
   });
   Object.keys(workshop.projectDefs).forEach((id) => saveProjectDefLocal(workshop.projectDefs[id]));
   rebuildProjects(workshop.projectDefs);

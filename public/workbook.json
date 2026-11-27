@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-27T20:46:32.557Z",
+  "updatedAt": "2026-11-27T20:46:42.874Z",
   "projectDefs": {
     "brake-lock": {
       "id": "brake-lock",
@@ -63,7 +63,7 @@
           "body": "Which wheels were locked, whether the bleeder freed them, and what the fluid looked like (clear, dark, or chunky). Put it in the note below so the next session starts from the car, not from a guess."
         }
       ],
-      "updatedAt": "2026-11-27T20:46:32.557Z"
+      "updatedAt": "2026-11-27T20:46:42.874Z"
     }
   },
   "projects": {
@@ -76,10 +76,16 @@
         "drum": true,
         "which": true
       },
-      "note": "",
-      "notes": [],
+      "note": "Test notes",
+      "notes": [
+        {
+          "id": "pn-mwzgc69m",
+          "at": "2026-11-27T20:46:42.874Z",
+          "text": "Test notes"
+        }
+      ],
       "status": "open",
-      "updatedAt": "2026-11-27T20:46:32.557Z"
+      "updatedAt": "2026-11-27T20:46:42.874Z"
     }
   },
   "vehicle": {
@@ -1204,6 +1210,13 @@
       "at": "2026-11-26T20:00:00.000000+00:00",
       "system": "engine",
       "text": "Gearbox confirmed S10 5-speed. Case SKU still unread — need a case tag photo before ordering anything gearbox-side."
+    },
+    {
+      "id": "pn-mwzgc69m",
+      "at": "2026-11-27T20:46:42.874Z",
+      "system": "brakes",
+      "project": "brake-lock",
+      "text": "Test notes"
     }
   ]
 }

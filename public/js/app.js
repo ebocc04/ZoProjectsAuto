@@ -231,11 +231,12 @@ function renderRail() {
   if (jobs && window.ZO_PROJECTS) {
     jobs.innerHTML = ZO_PROJECTS.map((job) => {
       const count = projectDoneCount(job.id);
+      const st = projectStatus(job.id);
       const on = state.view === "project" && state.project === job.id ? "on" : "";
       return `
-        <button type="button" class="proj-btn ${on}" data-project="${job.id}">
-          <i class="dot watch"></i>
-          <span><b>${esc(job.title)}</b><small>${job.status === "open" ? "Open" : esc(job.status)} · ${count.n} of ${count.total} tried</small></span>
+        <button type="button" class="proj-btn ${on} ${st === "closed" ? "is-closed" : ""}" data-project="${job.id}">
+          <i class="dot ${st === "closed" ? "ok" : "watch"}"></i>
+          <span><b>${esc(job.title)}</b><small>${st === "closed" ? "Closed" : "Open"} · ${count.n} of ${count.total} tried</small></span>
         </button>`;
     }).join("");
     jobs.onclick = (e) => {
@@ -337,7 +338,7 @@ function renderJobStrip() {
     strip.innerHTML = "";
     return;
   }
-  strip.innerHTML = ZO_PROJECTS.filter((job) => job.status === "open")
+  strip.innerHTML = ZO_PROJECTS.filter((job) => projectStatus(job.id) === "open")
     .map((job) => {
       const count = projectDoneCount(job.id);
       return `<button type="button" class="jobchip" data-project="${job.id}"><span>Project</span> ${esc(job.title)} <small>${count.n} of ${count.total} tried</small></button>`;
@@ -539,12 +540,16 @@ function renderProject(id) {
   const job = ZO_PROJECTS.find((p) => p.id === id);
   if (!job) return "";
   const prog = projectProgress(id);
+  const st = projectStatus(id);
   const parts = job.parts.map((pid) => ZO.parts.find((p) => p.id === pid)).filter(Boolean);
   const done = projectDoneCount(id);
   return `
     <article class="project">
-      ${sheetChrome(job.title, `Project · ${done.n}/${done.total} tried`)}
-      <div class="badge watch">${esc(ZO.systems.find((s) => s.id === job.system)?.name || "Project")}</div>
+      ${sheetChrome(job.title, `Project · ${st === "closed" ? "Closed" : "Open"} · ${done.n}/${done.total} tried`)}
+      <div class="proj-status-bar">
+        <div class="badge ${st === "closed" ? "ok" : "watch"}">${esc(ZO.systems.find((s) => s.id === job.system)?.name || "Project")} · ${st === "closed" ? "Closed" : "Open"}</div>
+        <button type="button" class="btn-project-status" data-project-status="${st === "closed" ? "open" : "closed"}">${st === "closed" ? "Reopen project" : "Mark project closed"}</button>
+      </div>
       ${Array.isArray(job.photos) && job.photos.length
         ? `<div class="proj-photos">${job.photos
             .map(
@@ -595,6 +600,14 @@ function renderProject(id) {
 
 function bindProject(host) {
   bindCloseSheet(host);
+  host.querySelector("[data-project-status]")?.addEventListener("click", (e) => {
+    const next = e.currentTarget.dataset.projectStatus === "closed" ? "closed" : "open";
+    saveProjectStatus(state.project, next);
+    syncProjectToWorkbook(state.project);
+    renderRail();
+    renderJobStrip();
+    renderStage();
+  });
   host.querySelectorAll("[data-step]").forEach((el) => {
     el.addEventListener("change", () => {
       saveProjectCheck(state.project, el.dataset.step, el.checked);
@@ -1184,6 +1197,7 @@ function syncProjectToWorkbook(id, opts = {}) {
   workshop.projects[id] = {
     checks: prog.checks || {},
     note: prog.note || "",
+    status: prog.status === "closed" ? "closed" : "open",
     updatedAt: new Date().toISOString(),
   };
   workshop.updatedAt = workshop.projects[id].updatedAt;
@@ -1205,6 +1219,7 @@ function hydrateProjectsFromWorkbook(ws) {
         all[id] = {
           checks: row.checks || {},
           note: row.note || "",
+          status: row.status === "closed" ? "closed" : "open",
           updatedAt: row.updatedAt || null,
         };
       }

@@ -170,8 +170,30 @@ function writeProjectStore(all) {
 window.ZO_PROJECTS = ZO_PROJECTS;
 
 window.projectProgress = function projectProgress(id) {
+  const job = ZO_PROJECTS.find((p) => p.id === id);
   const row = readProjectStore()[id] || {};
-  return { checks: row.checks || {}, note: row.note || "" };
+  return {
+    checks: row.checks || {},
+    note: row.note || "",
+    status: row.status || job?.status || "open",
+    updatedAt: row.updatedAt || null
+  };
+};
+
+window.projectStatus = function projectStatus(id) {
+  return projectProgress(id).status === "closed" ? "closed" : "open";
+};
+
+window.saveProjectStatus = function saveProjectStatus(id, status) {
+  const all = readProjectStore();
+  const row = all[id] || { checks: {}, note: "" };
+  row.checks = row.checks || {};
+  row.note = row.note || "";
+  row.status = status === "closed" ? "closed" : "open";
+  row.updatedAt = new Date().toISOString();
+  all[id] = row;
+  writeProjectStore(all);
+  return row.status;
 };
 
 window.saveProjectCheck = function saveProjectCheck(id, step, on) {

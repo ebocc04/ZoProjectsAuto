@@ -388,7 +388,10 @@ svg.car { width: min(980px, 96%); height: auto; overflow: visible; }
   transition: background .2s;
 }
 .proj-btn:hover, .proj-btn.on { background: var(--paper); }
+.proj-btn.is-closed { opacity: .55; }
+.proj-btn.is-closed:hover, .proj-btn.is-closed.on { opacity: 1; }
 .proj-btn .dot { margin-top: 5px; background: var(--warn); }
+.proj-btn.is-closed .dot { background: var(--ok, #2f7a3e); }
 .proj-btn b {
   display: block; font-family: var(--display); font-weight: 300;
   font-size: 16px; letter-spacing: -.3px; text-transform: uppercase;
@@ -397,6 +400,17 @@ svg.car { width: min(980px, 96%); height: auto; overflow: visible; }
   display: block; color: var(--ink-mute); margin-top: 3px;
   font-family: var(--ui); font-size: 12px; letter-spacing: normal; text-transform: none;
 }
+.proj-status-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px; margin: 0 0 18px;
+}
+.btn-project-status {
+  height: 44px; padding: 0 18px; border: 1px solid var(--grey-2); border-radius: var(--r-ctl);
+  background: var(--paper); color: var(--ink);
+  font-family: var(--display); font-size: 12px; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer;
+}
+.btn-project-status:hover { background: var(--black); color: #fff; border-color: var(--black); }
 
 .jobstrip { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .jobchip {

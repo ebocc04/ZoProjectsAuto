@@ -777,18 +777,17 @@ function bindNewProject(host) {
       schematic: [],
       updatedAt: new Date().toISOString()
     };
+    applyProjectDef(def);
     workshop = parseWorkbook(workshop);
-    workshop.projectDefs = workshop.projectDefs || {};
-    workshop.projectDefs[id] = def;
     workshop.projects[id] = {
       checks: {},
       note: "",
+      notes: [],
       status: "open",
       updatedAt: def.updatedAt
     };
     workshop.updatedAt = def.updatedAt;
     rememberWorkbook();
-    rebuildProjects(workshop.projectDefs);
     saveProjectStatus(id, "open");
     if (msg) msg.textContent = "Publishing…";
     try {
@@ -819,17 +818,15 @@ function renderProject(id) {
     .map((s) => `<option value="${esc(s.id)}" ${s.id === job.system ? "selected" : ""}>${esc(s.name)}</option>`)
     .join("");
   return `
-    <article class="project ${editing ? "is-editing" : ""}">
+    <article class="project ${editing ? "is-editing" : ""}" data-project-id="${esc(job.id)}">
       <div class="sheet-bar">
         <div>
           <div class="diagram-kicker">Project · ${st === "closed" ? "Closed" : "Open"} · ${done.n}/${done.total} tried${job.custom ? " · Custom" : job.stockOverride ? " · Edited" : ""}</div>
-          ${editing
-            ? `<input class="sheet-bar-title-input" name="title" form="projeditform" value="${esc(job.title)}" maxlength="80" />`
-            : `<h2 class="sheet-bar-title">${esc(job.title)}</h2>`}
+          ${editing ? "" : `<h2 class="sheet-bar-title">${esc(job.title)}</h2>`}
         </div>
         <div class="sheet-actions">
           ${editing
-            ? `<button type="submit" class="btn-publish" form="projeditform">Save project</button>
+            ? `<button type="button" class="btn-publish" data-save-project>Save project</button>
           <button type="button" class="btn-project-status" data-cancel-edit>Cancel</button>`
             : `<button type="button" class="btn-project-status" data-toggle-edit>Edit project</button>`}
           <button type="button" class="btn-project-status" data-project-status="${st === "closed" ? "open" : "closed"}">${st === "closed" ? "Reopen" : "Mark closed"}</button>
@@ -840,7 +837,7 @@ function renderProject(id) {
         <div class="badge ${st === "closed" ? "ok" : "watch"}">${esc(ZO.systems.find((s) => s.id === job.system)?.name || "Project")} · ${st === "closed" ? "Closed" : "Open"}</div>
         <span class="hint-inline" id="projeditmsg">${canWrite ? "" : "Local edits stick here. Workbook token publishes to GitHub."}</span>
       </div>
-      ${Array.isArray(job.photos) && job.photos.length
+      ${!editing && Array.isArray(job.photos) && job.photos.length
         ? `<div class="proj-photos">${job.photos
             .map(
               (ph) =>
@@ -848,18 +845,21 @@ function renderProject(id) {
             )
             .join("")}</div>`
         : ""}
-      ${(Array.isArray(job.schematic) ? job.schematic : job.schematic ? [job.schematic] : [])
-        .map((sid) => `<div class="proj-schematic">${window.sketchSVG(sid)}</div>`)
-        .join("")}
+      ${!editing
+        ? (Array.isArray(job.schematic) ? job.schematic : job.schematic ? [job.schematic] : [])
+            .map((sid) => `<div class="proj-schematic">${window.sketchSVG(sid)}</div>`)
+            .join("")
+        : ""}
       ${editing
-        ? `<form id="projeditform" class="proj-edit-form">
+        ? `<div id="projeditform" class="proj-edit-form">
+        <label>Title<input class="sheet-bar-title-input" name="title" value="${esc(job.title)}" maxlength="80" /></label>
         <label>System<select name="system">${systems}</select></label>
         <label>Summary<textarea name="summary" rows="3">${esc(job.summary || "")}</textarea></label>
         <h2>Why</h2>
         <div class="edit-list" data-why-list>
           ${why
             .map(
-              (w, i) => `<div class="edit-row" data-why-row>
+              (w) => `<div class="edit-row" data-why-row>
             <input name="why-title" value="${esc(w.title || "")}" placeholder="Title" />
             <textarea name="why-body" rows="2" placeholder="Detail">${esc(w.body || "")}</textarea>
             <button type="button" class="btn-row-del" data-del-why>Remove</button>
@@ -882,11 +882,10 @@ function renderProject(id) {
         </div>
         <button type="button" class="btn-project-status" data-add-step>Add procedure</button>
         <div class="sheet-actions" style="margin-top:12px">
-          <button type="submit" class="btn-publish">Save project</button>
+          <button type="button" class="btn-publish" data-save-project>Save project</button>
           <button type="button" class="btn-project-status" data-cancel-edit>Cancel</button>
-          <span class="hint-inline">Save keeps title, why, and procedures. Cancel throws away this edit.</span>
         </div>
-      </form>`
+      </div>`
         : `${job.summary ? `<p class="lede">${esc(job.summary)}</p>` : ""}
       ${why.length
         ? `<h2>Why</h2>
@@ -994,16 +993,14 @@ async function publishProjectChange(statusEl, okText) {
   }
 }
 
-function readProjectEditForm(form) {
+function readProjectEditForm(root) {
   const job = (window.ZO_PROJECTS || []).find((p) => p.id === state.project);
-  if (!job || !form) return null;
-  const titleEl = form.querySelector(".sheet-bar-title-input") || document.querySelector(".sheet-bar-title-input");
-  const title = String(titleEl?.value || job.title || "").trim();
-  const systemEl = form.elements?.namedItem("system");
-  const summaryEl = form.elements?.namedItem("summary");
-  const system = String((systemEl && systemEl.value) || job.system || "").trim();
-  const summary = String((summaryEl && summaryEl.value) || "").trim();
-  const why = [...form.querySelectorAll("[data-why-row]")]
+  const box = root || document.getElementById("projeditform");
+  if (!job || !box) return null;
+  const title = String(box.querySelector('[name="title"]')?.value || job.title || "").trim();
+  const system = String(box.querySelector('[name="system"]')?.value || job.system || "").trim();
+  const summary = String(box.querySelector('[name="summary"]')?.value || "").trim();
+  const why = [...box.querySelectorAll("[data-why-row]")]
     .map((row) => {
       const t = String(row.querySelector('[name="why-title"]')?.value || "").trim();
       const b = String(row.querySelector('[name="why-body"]')?.value || "").trim();
@@ -1011,7 +1008,7 @@ function readProjectEditForm(form) {
       return { title: t || "Note", body: b };
     })
     .filter(Boolean);
-  const steps = [...form.querySelectorAll("[data-step-row]")]
+  const steps = [...box.querySelectorAll("[data-step-row]")]
     .map((row, i) => {
       const t = String(row.querySelector('[name="step-title"]')?.value || "").trim();
       const b = String(row.querySelector('[name="step-body"]')?.value || "").trim();
@@ -1023,7 +1020,8 @@ function readProjectEditForm(form) {
       };
     })
     .filter(Boolean);
-  if (!title || !steps.length) return null;
+  if (!title) return { error: "Need a title." };
+  if (!steps.length) return { error: "Need at least one procedure with a title." };
   return {
     id: job.id,
     title,
@@ -1044,13 +1042,35 @@ function readProjectEditForm(form) {
 
 function applyProjectDef(def) {
   if (!def?.id) return null;
+  saveProjectDefLocal(def);
   workshop = parseWorkbook(workshop);
-  workshop.projectDefs = workshop.projectDefs || {};
+  workshop.projectDefs = mergeProjectDefsMaps(workshop.projectDefs || {}, readProjectDefsStore());
   workshop.projectDefs[def.id] = def;
   workshop.updatedAt = def.updatedAt || new Date().toISOString();
   rememberWorkbook();
   rebuildProjects(workshop.projectDefs);
   return def;
+}
+
+async function saveOpenProject(host) {
+  const msg = host.querySelector("#projeditmsg");
+  const def = readProjectEditForm(host.querySelector("#projeditform"));
+  if (!def || def.error) {
+    if (msg) msg.textContent = def?.error || "Could not read the edit form.";
+    return false;
+  }
+  applyProjectDef(def);
+  state.projectEdit = false;
+  if (msg) msg.textContent = "Saving…";
+  await publishProjectChange(msg, "Project saved" + (hasWriteToken() ? " and published." : " on this device."));
+  const verify = (window.ZO_PROJECTS || []).find((p) => p.id === def.id);
+  if (!verify || verify.title !== def.title) {
+    if (msg) msg.textContent = "Save wrote storage, but the list did not update. Reload once.";
+  }
+  renderRail();
+  renderJobStrip();
+  renderStage();
+  return true;
 }
 
 function bindProject(host) {
@@ -1063,6 +1083,12 @@ function bindProject(host) {
     btn.addEventListener("click", () => {
       state.projectEdit = false;
       renderStage();
+    });
+  });
+  host.querySelectorAll("[data-save-project]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      saveOpenProject(host);
     });
   });
   host.querySelector("[data-project-status]")?.addEventListener("click", (e) => {
@@ -1084,22 +1110,6 @@ function bindProject(host) {
   });
   host.querySelector("[data-step-list]")?.addEventListener("click", (e) => {
     if (e.target.closest("[data-del-step]")) e.target.closest("[data-step-row]")?.remove();
-  });
-  host.querySelector("#projeditform")?.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const msg = host.querySelector("#projeditmsg");
-    const def = readProjectEditForm(e.currentTarget);
-    if (!def) {
-      if (msg) msg.textContent = "Need a title and at least one procedure with a title.";
-      return;
-    }
-    applyProjectDef(def);
-    state.projectEdit = false;
-    if (msg) msg.textContent = "Saving…";
-    await publishProjectChange(msg, "Project saved" + (hasWriteToken() ? " and published." : " on this device."));
-    renderRail();
-    renderJobStrip();
-    renderStage();
   });
   host.querySelectorAll("[data-step]").forEach((el) => {
     el.addEventListener("change", () => {
@@ -1771,8 +1781,8 @@ function syncProjectToWorkbook(id, opts = {}) {
     status: prog.status === "closed" ? "closed" : "open",
     updatedAt: new Date().toISOString(),
   };
-  if (job?.custom || job?.stockOverride || workshop.projectDefs[id]) {
-    workshop.projectDefs[id] = {
+  if (job && (job.custom || job.stockOverride || workshop.projectDefs[id] || readProjectDefsStore()[id])) {
+    const def = {
       id: job.id,
       title: job.title,
       system: job.system,
@@ -1788,6 +1798,8 @@ function syncProjectToWorkbook(id, opts = {}) {
       schematic: job.schematic || [],
       updatedAt: workshop.projects[id].updatedAt
     };
+    workshop.projectDefs[id] = def;
+    saveProjectDefLocal(def);
   }
   workshop.updatedAt = workshop.projects[id].updatedAt;
   rememberWorkbook();
@@ -1796,7 +1808,10 @@ function syncProjectToWorkbook(id, opts = {}) {
 
 function hydrateProjectsFromWorkbook(ws) {
   const data = parseWorkbook(ws);
-  rebuildProjects(data.projectDefs);
+  const defs = mergeProjectDefsMaps(readProjectDefsStore(), data.projectDefs || {});
+  workshop = parseWorkbook(workshop);
+  workshop.projectDefs = defs;
+  rebuildProjects(defs);
   const remote = data.projects || {};
   if (!Object.keys(remote).length) return;
   try {
@@ -2000,6 +2015,8 @@ function mergeRemote(remote) {
     if (!local || remoteAt >= localAt) workshop.projects[id] = row;
   });
   mergeProjectDefsInto(workshop, remote);
+  workshop.projectDefs = mergeProjectDefsMaps(readProjectDefsStore(), workshop.projectDefs || {});
+  Object.keys(workshop.projectDefs).forEach((id) => saveProjectDefLocal(workshop.projectDefs[id]));
   rebuildProjects(workshop.projectDefs);
 }
 

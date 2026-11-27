@@ -154,7 +154,16 @@ const ZO_PROJECTS = [
 ];
 
 const PROJECT_KEY = "zo-project-progress";
-const STOCK_PROJECTS = ZO_PROJECTS.map((job) => ({ ...job }));
+const PROJECT_DEFS_KEY = "zo-project-defs";
+const STOCK_PROJECTS = ZO_PROJECTS.map((job) => ({
+  ...job,
+  why: (job.why || []).map((w) => ({ ...w })),
+  steps: (job.steps || []).map((s) => ({ ...s })),
+  parts: [...(job.parts || [])],
+  evidence: [...(job.evidence || [])],
+  photos: (job.photos || []).map((p) => ({ ...p })),
+  schematic: Array.isArray(job.schematic) ? [...job.schematic] : job.schematic ? [job.schematic] : []
+}));
 
 function readProjectStore() {
   try {
@@ -167,6 +176,45 @@ function readProjectStore() {
 function writeProjectStore(all) {
   localStorage.setItem(PROJECT_KEY, JSON.stringify(all));
 }
+
+function readProjectDefsStore() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(PROJECT_DEFS_KEY) || "{}");
+    return raw && typeof raw === "object" ? raw : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeProjectDefsStore(defs) {
+  localStorage.setItem(PROJECT_DEFS_KEY, JSON.stringify(defs || {}));
+}
+
+window.readProjectDefsStore = readProjectDefsStore;
+
+window.saveProjectDefLocal = function saveProjectDefLocal(def) {
+  if (!def || !def.id) return null;
+  const all = readProjectDefsStore();
+  all[def.id] = def;
+  writeProjectDefsStore(all);
+  return def;
+};
+
+window.mergeProjectDefsMaps = function mergeProjectDefsMaps(...maps) {
+  const out = {};
+  maps.forEach((map) => {
+    if (!map || typeof map !== "object") return;
+    Object.keys(map).forEach((id) => {
+      const row = map[id];
+      if (!row) return;
+      const cur = out[id];
+      const curAt = cur ? Date.parse(cur.updatedAt) || 0 : 0;
+      const nextAt = Date.parse(row.updatedAt) || 0;
+      if (!cur || nextAt >= curAt) out[id] = row;
+    });
+  });
+  return out;
+};
 
 function normalizeProject(raw) {
   if (!raw || !raw.id || !raw.title) return null;
@@ -221,14 +269,35 @@ window.ZO_STOCK_PROJECTS = STOCK_PROJECTS;
 window.ZO_PROJECTS = STOCK_PROJECTS.map((job) => ({ ...job }));
 
 window.rebuildProjects = function rebuildProjects(defs) {
-  const map = defs && typeof defs === "object" ? defs : {};
+  const map = mergeProjectDefsMaps(readProjectDefsStore(), defs && typeof defs === "object" ? defs : {});
+  writeProjectDefsStore(map);
   const stockIds = new Set(STOCK_PROJECTS.map((j) => j.id));
   const stock = STOCK_PROJECTS.map((job) => {
     const over = map[job.id];
-    if (!over) return { ...job };
+    if (!over) {
+      return {
+        ...job,
+        why: (job.why || []).map((w) => ({ ...w })),
+        steps: (job.steps || []).map((s) => ({ ...s })),
+        parts: [...(job.parts || [])],
+        evidence: [...(job.evidence || [])],
+        photos: (job.photos || []).map((p) => ({ ...p })),
+        schematic: [...(job.schematic || [])]
+      };
+    }
+    // Override fields win; keep stock media/links unless override provides them.
     return normalizeProject({
       ...job,
-      ...over,
+      title: over.title != null ? over.title : job.title,
+      system: over.system != null ? over.system : job.system,
+      summary: over.summary != null ? over.summary : job.summary,
+      status: over.status != null ? over.status : job.status,
+      why: Array.isArray(over.why) ? over.why : job.why,
+      steps: Array.isArray(over.steps) ? over.steps : job.steps,
+      parts: Array.isArray(over.parts) ? over.parts : job.parts,
+      evidence: Array.isArray(over.evidence) ? over.evidence : job.evidence,
+      photos: Array.isArray(over.photos) ? over.photos : job.photos,
+      schematic: over.schematic != null ? over.schematic : job.schematic,
       id: job.id,
       custom: false,
       stockOverride: true

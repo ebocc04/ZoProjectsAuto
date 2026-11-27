@@ -827,7 +827,7 @@ function renderProject(id) {
         <div class="sheet-actions">
           ${editing
             ? `<button type="button" class="btn-publish" data-save-project>Save project</button>
-          <button type="button" class="btn-project-status" data-cancel-edit>Close editor</button>`
+          <button type="button" class="btn-project-status" data-cancel-edit>Done</button>`
             : `<button type="button" class="btn-project-status" data-toggle-edit>Edit project</button>`}
           <button type="button" class="btn-project-status" data-project-status="${st === "closed" ? "open" : "closed"}">${st === "closed" ? "Reopen" : "Mark closed"}</button>
           <button type="button" class="btn-close-sheet" data-close-sheet>Close</button>
@@ -883,7 +883,7 @@ function renderProject(id) {
         <button type="button" class="btn-project-status" data-add-step>Add procedure</button>
         <div class="sheet-actions" style="margin-top:12px">
           <button type="button" class="btn-publish" data-save-project>Save project</button>
-          <button type="button" class="btn-project-status" data-cancel-edit>Close editor</button>
+          <button type="button" class="btn-project-status" data-cancel-edit>Done</button>
         </div>
       </div>`
         : `${job.summary ? `<p class="lede">${esc(job.summary)}</p>` : ""}
@@ -1060,13 +1060,15 @@ function slimProjectDef(def) {
 function applyProjectDef(def) {
   const slim = slimProjectDef(def);
   if (!slim) return null;
+  slim.updatedAt = new Date().toISOString();
   saveProjectDefLocal(slim);
   workshop = parseWorkbook(workshop);
-  workshop.projectDefs = mergeProjectDefsMaps(workshop.projectDefs || {}, readProjectDefsStore());
+  workshop.projectDefs = workshop.projectDefs || {};
   workshop.projectDefs[slim.id] = slim;
   workshop.updatedAt = slim.updatedAt;
   rememberWorkbook();
-  rebuildProjects(workshop.projectDefs);
+  // Force this id over anything stale in localStorage.
+  rebuildProjects({ ...readProjectDefsStore(), [slim.id]: slim });
   return slim;
 }
 
@@ -1109,20 +1111,19 @@ function bindProject(host) {
     state.projectEdit = true;
     renderStage();
   });
-  host.querySelectorAll("[data-cancel-edit]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.projectEdit = false;
-      renderStage();
+  const runSaveProject = (e) => {
+    e?.preventDefault?.();
+    saveOpenProject(host).catch((err) => {
+      const msg = host.querySelector("#projeditmsg");
+      if (msg) msg.textContent = "Save failed: " + (err.message || "unknown error");
     });
+  };
+  // Close editor = save (same as Save project). Edits only stick when saved.
+  host.querySelectorAll("[data-cancel-edit]").forEach((btn) => {
+    btn.addEventListener("click", runSaveProject);
   });
   host.querySelectorAll("[data-save-project]").forEach((btn) => {
-    btn.addEventListener("click", (e) => {
-      e.preventDefault();
-      saveOpenProject(host).catch((err) => {
-        const msg = host.querySelector("#projeditmsg");
-        if (msg) msg.textContent = "Save failed: " + (err.message || "unknown error");
-      });
-    });
+    btn.addEventListener("click", runSaveProject);
   });
   host.querySelector("[data-project-status]")?.addEventListener("click", (e) => {
     const next = e.currentTarget.dataset.projectStatus === "closed" ? "closed" : "open";
@@ -1132,23 +1133,11 @@ function bindProject(host) {
     renderJobStrip();
     renderStage();
   });
-  const persistEditDraft = () => {
-    const def = readProjectEditForm(host.querySelector("#projeditform"));
-    if (!def || def.error) return;
-    applyProjectDef(def);
-    const msg = host.querySelector("#projeditmsg");
-    if (msg) {
-      msg.textContent =
-        "Draft saved · " + def.why.length + " why · " + def.steps.length + " procedures. Hit Save project to publish.";
-    }
-  };
   host.querySelector("[data-add-why]")?.addEventListener("click", () => {
     host.querySelector("[data-why-list]")?.insertAdjacentHTML("beforeend", whyRowHtml());
-    persistEditDraft();
   });
   host.querySelector("[data-add-step]")?.addEventListener("click", () => {
     host.querySelector("[data-step-list]")?.insertAdjacentHTML("beforeend", stepRowHtml());
-    persistEditDraft();
   });
   host.querySelector("[data-why-list]")?.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-del-why]");
@@ -1156,7 +1145,6 @@ function bindProject(host) {
     e.preventDefault();
     e.stopPropagation();
     btn.closest("[data-why-row]")?.remove();
-    persistEditDraft();
   });
   host.querySelector("[data-step-list]")?.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-del-step]");
@@ -1164,7 +1152,6 @@ function bindProject(host) {
     e.preventDefault();
     e.stopPropagation();
     btn.closest("[data-step-row]")?.remove();
-    persistEditDraft();
   });
   host.querySelectorAll("[data-step]").forEach((el) => {
     el.addEventListener("change", () => {
@@ -1838,6 +1825,16 @@ function syncProjectToWorkbook(id, opts = {}) {
   };
   if (job && (job.custom || job.stockOverride || workshop.projectDefs[id] || readProjectDefsStore()[id])) {
     const prev = workshop.projectDefs[id] || readProjectDefsStore()[id] || {};
+    const why = job.whyEdited
+      ? job.why || []
+      : Object.prototype.hasOwnProperty.call(prev, "why")
+        ? prev.why
+        : job.why || [];
+    const steps = job.stepsEdited
+      ? job.steps || []
+      : Object.prototype.hasOwnProperty.call(prev, "steps")
+        ? prev.steps
+        : job.steps || [];
     const def = slimProjectDef({
       id: job.id,
       title: job.title,
@@ -1846,11 +1843,12 @@ function syncProjectToWorkbook(id, opts = {}) {
       status: workshop.projects[id].status,
       custom: !!job.custom,
       stockOverride: !job.custom,
-      why: job.why || [],
-      steps: job.steps || [],
-      whyEdited: prev.whyEdited || job.whyEdited,
-      stepsEdited: prev.stepsEdited || job.stepsEdited,
-      updatedAt: workshop.projects[id].updatedAt
+      why,
+      steps,
+      whyEdited: !!(job.whyEdited || Object.prototype.hasOwnProperty.call(prev, "why")),
+      stepsEdited: !!(job.stepsEdited || Object.prototype.hasOwnProperty.call(prev, "steps")),
+      // Progress-only sync must not bump the def clock over a newer GitHub edit.
+      updatedAt: prev.updatedAt || workshop.projects[id].updatedAt
     });
     workshop.projectDefs[id] = def;
     saveProjectDefLocal(def);
@@ -1862,7 +1860,8 @@ function syncProjectToWorkbook(id, opts = {}) {
 
 function hydrateProjectsFromWorkbook(ws) {
   const data = parseWorkbook(ws);
-  const defs = mergeProjectDefsMaps(readProjectDefsStore(), data.projectDefs || {});
+  // Workbook defs first; localStorage only wins when its updatedAt is strictly newer.
+  const defs = mergeProjectDefsMaps(data.projectDefs || {}, readProjectDefsStore());
   workshop = parseWorkbook(workshop);
   workshop.projectDefs = defs;
   rebuildProjects(defs);
@@ -1970,9 +1969,13 @@ function mergeProjectDefsInto(target, source) {
 
 async function loadWorkshop() {
   const found = [];
+  let fromPages = null;
   try {
     const res = await fetch("workbook.json?t=" + Date.now(), { cache: "no-store" });
-    if (res.ok) found.push(parseWorkbook(await res.json()));
+    if (res.ok) {
+      fromPages = parseWorkbook(await res.json());
+      found.push(fromPages);
+    }
   } catch {
     /* static file missing */
   }
@@ -1989,6 +1992,18 @@ async function loadWorkshop() {
   found.forEach((wb) => {
     if (wb !== workshop) mergeProjectDefsInto(workshop, wb);
   });
+  // GitHub Pages workbook.json wins for every id it lists. Local-only custom
+  // projects (not on Pages yet) stay. This stops poisoned localStorage from
+  // resurrecting stock Why/Steps after a good publish.
+  if (fromPages && fromPages.projectDefs) {
+    workshop.projectDefs = workshop.projectDefs || {};
+    Object.keys(fromPages.projectDefs).forEach((id) => {
+      const page = fromPages.projectDefs[id];
+      if (!page) return;
+      workshop.projectDefs[id] = page;
+      saveProjectDefLocal(page);
+    });
+  }
   hydrateProjectsFromWorkbook(workshop);
   applyWorkshop(workshop);
 }

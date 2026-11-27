@@ -200,6 +200,7 @@ window.saveProjectDefLocal = function saveProjectDefLocal(def) {
   return def;
 };
 
+// Later maps win only when strictly newer.
 window.mergeProjectDefsMaps = function mergeProjectDefsMaps(...maps) {
   const out = {};
   maps.forEach((map) => {
@@ -212,17 +213,9 @@ window.mergeProjectDefsMaps = function mergeProjectDefsMaps(...maps) {
         out[id] = row;
         return;
       }
-      const curEdited = !!(cur.whyEdited || cur.stepsEdited);
-      const rowEdited = !!(row.whyEdited || row.stepsEdited);
-      // Explicit user edits beat older stock-shaped overrides even if timestamps tie/skew.
-      if (rowEdited && !curEdited) {
-        out[id] = row;
-        return;
-      }
-      if (curEdited && !rowEdited) return;
       const curAt = Date.parse(cur.updatedAt) || 0;
       const nextAt = Date.parse(row.updatedAt) || 0;
-      if (nextAt >= curAt) out[id] = row;
+      if (nextAt > curAt) out[id] = row;
     });
   });
   return out;
@@ -274,60 +267,70 @@ function normalizeProject(raw) {
     evidence: Array.isArray(raw.evidence) ? raw.evidence : [],
     custom: !!raw.custom,
     stockOverride: !!raw.stockOverride,
-    whyEdited: !!raw.whyEdited,
-    stepsEdited: !!raw.stepsEdited
+    whyEdited: Object.prototype.hasOwnProperty.call(raw, "why"),
+    stepsEdited: Object.prototype.hasOwnProperty.call(raw, "steps")
+  };
+}
+
+function cloneStockJob(job) {
+  return {
+    ...job,
+    why: (job.why || []).map((w) => ({ ...w })),
+    steps: (job.steps || []).map((s) => ({ ...s })),
+    parts: [...(job.parts || [])],
+    evidence: [...(job.evidence || [])],
+    photos: (job.photos || []).map((p) => (p && typeof p === "object" ? { ...p } : p)),
+    schematic: Array.isArray(job.schematic) ? [...job.schematic] : job.schematic ? [job.schematic] : []
   };
 }
 
 window.ZO_STOCK_PROJECTS = STOCK_PROJECTS;
-window.ZO_PROJECTS = STOCK_PROJECTS.map((job) => ({ ...job }));
+window.ZO_PROJECTS = STOCK_PROJECTS.map((job) => cloneStockJob(job));
 
 window.rebuildProjects = function rebuildProjects(defs) {
-  const map = mergeProjectDefsMaps(readProjectDefsStore(), defs && typeof defs === "object" ? defs : {});
+  // Caller-supplied defs win for shared ids; local storage fills gaps only.
+  const incoming = defs && typeof defs === "object" ? defs : {};
+  const map = { ...readProjectDefsStore(), ...incoming };
   writeProjectDefsStore(map);
   const stockIds = new Set(STOCK_PROJECTS.map((j) => j.id));
   const stock = STOCK_PROJECTS.map((job) => {
     const over = map[job.id];
-    if (!over) {
-      return {
-        ...job,
-        why: (job.why || []).map((w) => ({ ...w })),
-        steps: (job.steps || []).map((s) => ({ ...s })),
-        parts: [...(job.parts || [])],
-        evidence: [...(job.evidence || [])],
-        photos: (job.photos || []).map((p) => ({ ...p })),
-        schematic: [...(job.schematic || [])]
-      };
+    if (!over) return cloneStockJob(job);
+    const base = cloneStockJob(job);
+    if (over.title != null && String(over.title).trim()) base.title = String(over.title);
+    if (over.system != null && String(over.system).trim()) base.system = String(over.system);
+    if (over.summary != null) base.summary = String(over.summary);
+    if (over.status === "open" || over.status === "closed") base.status = over.status;
+    // Presence of the key means "use this list", including [].
+    if (Object.prototype.hasOwnProperty.call(over, "why") && Array.isArray(over.why)) {
+      base.why = over.why
+        .map((w) => {
+          if (typeof w === "string") {
+            const body = w.trim();
+            return body ? { title: "Note", body } : null;
+          }
+          if (!w || (!w.title && !w.body)) return null;
+          return { title: String(w.title || "Note"), body: String(w.body || "") };
+        })
+        .filter(Boolean);
+      base.whyEdited = true;
     }
-    // If the user saved an edit, trust their why/steps even when empty (intentional deletes).
-    const why = over.whyEdited && Array.isArray(over.why)
-      ? over.why
-      : Array.isArray(over.why) && over.why.length
-        ? over.why
-        : job.why;
-    const steps = over.stepsEdited && Array.isArray(over.steps)
-      ? over.steps
-      : Array.isArray(over.steps) && over.steps.length
-        ? over.steps
-        : job.steps;
-    return normalizeProject({
-      ...job,
-      title: over.title != null && String(over.title).trim() ? over.title : job.title,
-      system: over.system != null && String(over.system).trim() ? over.system : job.system,
-      summary: over.summary != null ? over.summary : job.summary,
-      status: over.status != null ? over.status : job.status,
-      why,
-      steps,
-      parts: job.parts,
-      evidence: job.evidence,
-      photos: job.photos,
-      schematic: job.schematic,
-      id: job.id,
-      custom: false,
-      stockOverride: true,
-      whyEdited: !!over.whyEdited,
-      stepsEdited: !!over.stepsEdited
-    });
+    if (Object.prototype.hasOwnProperty.call(over, "steps") && Array.isArray(over.steps)) {
+      base.steps = over.steps
+        .map((s, i) => {
+          if (typeof s === "string") {
+            const title = s.trim();
+            return title ? { id: `s${i + 1}`, title, body: "" } : null;
+          }
+          if (!s || !s.title) return null;
+          return { id: String(s.id || `s${i + 1}`), title: String(s.title), body: String(s.body || "") };
+        })
+        .filter(Boolean);
+      base.stepsEdited = true;
+    }
+    base.stockOverride = true;
+    base.custom = false;
+    return base;
   });
   const custom = [];
   Object.keys(map).forEach((id) => {

@@ -547,10 +547,84 @@ svg.car { width: min(980px, 96%); height: auto; overflow: visible; }
 }
 .proj-part small { display: block; color: var(--ink-mute); font-family: var(--display); font-size: 10px; font-weight: 600; letter-spacing: 1px; margin-top: 3px; text-transform: uppercase; }
 .proj-note {
-  width: 100%; min-height: 88px; resize: vertical;
+  width: 100%; min-height: 72px; resize: vertical; box-sizing: border-box;
   background: var(--paper); color: var(--ink); border: 1px solid var(--grey-2);
   border-radius: 0; padding: 10px 12px; font: 14px/1.45 var(--ui);
 }
+.proj-chat {
+  display: flex; flex-direction: column; gap: 2px;
+  margin: 0 0 10px; background: var(--grey-2); max-height: 320px; overflow: auto;
+}
+.proj-chat-msg {
+  background: var(--grey); padding: 12px 14px;
+}
+.proj-chat-msg time {
+  display: block; margin: 0 0 4px;
+  font-family: var(--display); font-size: 10px; font-weight: 600;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--ink-mute);
+}
+.proj-chat-msg p {
+  margin: 0; color: var(--ink-soft); font-size: 14px; line-height: 1.45;
+  white-space: pre-wrap;
+}
+.proj-chat-compose {
+  display: flex; flex-direction: column; gap: 8px;
+}
+.proj-chat-compose .sheet-actions {
+  justify-content: flex-start;
+}
+.proj-chat-head {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 8px; margin-bottom: 4px;
+}
+.proj-chat-head .sheet-actions { gap: 6px; }
+.proj-note-edit {
+  display: flex; flex-direction: column; gap: 8px; margin-top: 8px;
+}
+.proj-note-edit textarea {
+  width: 100%; box-sizing: border-box; min-height: 72px; resize: vertical;
+  border: 1px solid var(--grey-2); padding: 10px 12px;
+  background: var(--paper); color: var(--ink); font: 14px/1.45 var(--ui);
+}
+.sheet-bar-title-input {
+  width: min(100%, 520px); box-sizing: border-box;
+  margin: 0; padding: 4px 8px;
+  border: 1px solid var(--grey-2); border-radius: 0;
+  background: var(--paper); color: var(--ink);
+  font-family: var(--display); font-size: 22px; font-weight: 200;
+  letter-spacing: -1px; text-transform: uppercase; line-height: 1.05;
+}
+.proj-edit-form {
+  display: flex; flex-direction: column; gap: 10px; margin: 0 0 16px;
+}
+.proj-edit-form > label {
+  display: flex; flex-direction: column; gap: 6px;
+  font-family: var(--display); font-size: 11px; font-weight: 600;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--ink-mute);
+}
+.proj-edit-form input,
+.proj-edit-form select,
+.proj-edit-form textarea {
+  width: 100%; box-sizing: border-box;
+  border: 1px solid var(--grey-2); border-radius: 0;
+  padding: 10px 12px; background: var(--paper); color: var(--ink);
+  font-family: var(--ui); font-size: 14px; letter-spacing: normal; text-transform: none;
+}
+.edit-list { display: flex; flex-direction: column; gap: 2px; background: var(--grey-2); }
+.edit-row {
+  display: grid; grid-template-columns: 1fr auto; gap: 8px;
+  background: var(--grey); padding: 12px;
+}
+.edit-row input { grid-column: 1 / -1; }
+.edit-row textarea { grid-column: 1; }
+.edit-row .btn-row-del { grid-column: 2; align-self: start; }
+.btn-row-del {
+  height: 36px; padding: 0 12px; border: 1px solid var(--grey-2); border-radius: var(--r-ctl);
+  background: var(--paper); color: var(--ink);
+  font-family: var(--display); font-size: 10px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase; cursor: pointer;
+}
+.btn-row-del:hover { background: var(--black); color: #fff; border-color: var(--black); }
 
 .canvas-wrap.is-workbook {
   flex-direction: column; align-items: stretch; justify-content: flex-start;

@@ -14,6 +14,7 @@ const state = {
   catalogSys: "all",
   catalogQ: "",
   project: null,
+  projectEdit: false,
   workbookMsg: "",
 };
 let workshop = { log: [], parts: {}, systems: {}, vehicle: {} };
@@ -537,6 +538,7 @@ window.openProject = (id, force) => {
   if (!job) return;
   state.project = id;
   state.view = "project";
+  state.projectEdit = false;
   state.system = job.system;
   state.part = null;
   state.editing = null;
@@ -665,23 +667,31 @@ function renderProject(id) {
   const parts = (job.parts || []).map((pid) => ZO.parts.find((p) => p.id === pid)).filter(Boolean);
   const done = projectDoneCount(id);
   const why = Array.isArray(job.why) ? job.why : [];
+  const steps = Array.isArray(job.steps) ? job.steps : [];
   const evidence = Array.isArray(job.evidence) ? job.evidence : [];
   const canWrite = hasWriteToken();
+  const editing = !!state.projectEdit;
+  const systems = ZO.systems
+    .map((s) => `<option value="${esc(s.id)}" ${s.id === job.system ? "selected" : ""}>${esc(s.name)}</option>`)
+    .join("");
   return `
-    <article class="project">
+    <article class="project ${editing ? "is-editing" : ""}">
       <div class="sheet-bar">
         <div>
-          <div class="diagram-kicker">Project · ${st === "closed" ? "Closed" : "Open"} · ${done.n}/${done.total} tried${job.custom ? " · Custom" : ""}</div>
-          <h2 class="sheet-bar-title">${esc(job.title)}</h2>
+          <div class="diagram-kicker">Project · ${st === "closed" ? "Closed" : "Open"} · ${done.n}/${done.total} tried${job.custom ? " · Custom" : job.stockOverride ? " · Edited" : ""}</div>
+          ${editing
+            ? `<input class="sheet-bar-title-input" name="title" form="projeditform" value="${esc(job.title)}" maxlength="80" />`
+            : `<h2 class="sheet-bar-title">${esc(job.title)}</h2>`}
         </div>
         <div class="sheet-actions">
+          <button type="button" class="btn-project-status" data-toggle-edit>${editing ? "Done editing" : "Edit project"}</button>
           <button type="button" class="btn-project-status" data-project-status="${st === "closed" ? "open" : "closed"}">${st === "closed" ? "Reopen" : "Mark closed"}</button>
           <button type="button" class="btn-close-sheet" data-close-sheet>Close</button>
         </div>
       </div>
       <div class="proj-status-bar">
         <div class="badge ${st === "closed" ? "ok" : "watch"}">${esc(ZO.systems.find((s) => s.id === job.system)?.name || "Project")} · ${st === "closed" ? "Closed" : "Open"}</div>
-        ${canWrite ? "" : `<small class="hint-inline">Read-only on GitHub until a token is saved in Workbook. Local checks still stick on this device.</small>`}
+        <span class="hint-inline" id="projeditmsg">${canWrite ? "" : "Local edits stick here. Workbook token publishes to GitHub."}</span>
       </div>
       ${Array.isArray(job.photos) && job.photos.length
         ? `<div class="proj-photos">${job.photos
@@ -694,7 +704,41 @@ function renderProject(id) {
       ${(Array.isArray(job.schematic) ? job.schematic : job.schematic ? [job.schematic] : [])
         .map((sid) => `<div class="proj-schematic">${window.sketchSVG(sid)}</div>`)
         .join("")}
-      ${job.summary ? `<p class="lede">${esc(job.summary)}</p>` : ""}
+      ${editing
+        ? `<form id="projeditform" class="proj-edit-form">
+        <label>System<select name="system">${systems}</select></label>
+        <label>Summary<textarea name="summary" rows="3">${esc(job.summary || "")}</textarea></label>
+        <h2>Why</h2>
+        <div class="edit-list" data-why-list>
+          ${why
+            .map(
+              (w, i) => `<div class="edit-row" data-why-row>
+            <input name="why-title" value="${esc(w.title || "")}" placeholder="Title" />
+            <textarea name="why-body" rows="2" placeholder="Detail">${esc(w.body || "")}</textarea>
+            <button type="button" class="btn-row-del" data-del-why>Remove</button>
+          </div>`
+            )
+            .join("")}
+        </div>
+        <button type="button" class="btn-project-status" data-add-why>Add why</button>
+        <h2>Test procedures</h2>
+        <div class="edit-list" data-step-list>
+          ${steps
+            .map(
+              (s, i) => `<div class="edit-row" data-step-row data-step-id="${esc(s.id || `s${i + 1}`)}">
+            <input name="step-title" value="${esc(s.title || "")}" placeholder="Procedure title" />
+            <textarea name="step-body" rows="2" placeholder="How to do it">${esc(s.body || "")}</textarea>
+            <button type="button" class="btn-row-del" data-del-step>Remove</button>
+          </div>`
+            )
+            .join("")}
+        </div>
+        <button type="button" class="btn-project-status" data-add-step>Add procedure</button>
+        <div class="sheet-actions" style="margin-top:12px">
+          <button type="submit" class="btn-publish">Save project</button>
+        </div>
+      </form>`
+        : `${job.summary ? `<p class="lede">${esc(job.summary)}</p>` : ""}
       ${why.length
         ? `<h2>Why</h2>
       <ol class="why-list">
@@ -708,7 +752,7 @@ function renderProject(id) {
         : ""}
       <h2>Try this, in order</h2>
       <ol class="step-list">
-        ${(job.steps || [])
+        ${steps
           .map(
             (s, i) => `
           <li class="step-item ${prog.checks[s.id] ? "done" : ""}">
@@ -717,8 +761,8 @@ function renderProject(id) {
           </li>`
           )
           .join("")}
-      </ol>
-      ${parts.length
+      </ol>`}
+      ${!editing && parts.length
         ? `<h2>Parts on the paperwork</h2>
       <div class="proj-parts">
         ${parts
@@ -729,18 +773,165 @@ function renderProject(id) {
           .join("")}
       </div>`
         : ""}
-      ${evidence.length ? `<h2>Sheets</h2><div class="ev-row">${evidence.map(evCard).join("")}</div>` : ""}
-      <h2>Bench note</h2>
-      <textarea id="projnote" class="proj-note" placeholder="What you found on the car…">${esc(prog.note)}</textarea>
+      ${!editing && evidence.length ? `<h2>Sheets</h2><div class="ev-row">${evidence.map(evCard).join("")}</div>` : ""}
+      <h2>Bench notes</h2>
+      <div class="proj-chat" aria-live="polite">
+        ${(prog.notes || []).length
+          ? prog.notes
+              .slice()
+              .reverse()
+              .map(
+                (n) => `<article class="proj-chat-msg" data-note-id="${esc(n.id)}">
+            <div class="proj-chat-head">
+              <time datetime="${esc(n.at || "")}">${esc(fmtNoteTime(n.at))}</time>
+              <div class="sheet-actions">
+                <button type="button" class="btn-row-del" data-edit-note="${esc(n.id)}">Edit</button>
+                <button type="button" class="btn-row-del" data-del-note="${esc(n.id)}">Remove</button>
+              </div>
+            </div>
+            <p data-note-text>${esc(n.text)}</p>
+            <form class="proj-note-edit" hidden data-note-edit="${esc(n.id)}">
+              <textarea rows="3">${esc(n.text)}</textarea>
+              <div class="sheet-actions">
+                <button type="submit" class="btn-publish">Save note</button>
+                <button type="button" class="btn-project-status" data-cancel-note="${esc(n.id)}">Cancel</button>
+              </div>
+            </form>
+          </article>`
+              )
+              .join("")
+          : `<p class="hint-inline">No notes yet. Write what you found, then Save note.</p>`}
+      </div>
+      <form id="projnoteform" class="proj-chat-compose">
+        <textarea id="projnote" class="proj-note" rows="3" placeholder="What you found on the car…"></textarea>
+        <div class="sheet-actions">
+          <button type="submit" class="btn-publish">Save note</button>
+          <span class="hint-inline" id="projnotemsg">${canWrite ? "Saves here and publishes to the workbook." : "Saves on this device. Add a Workbook token to publish."}</span>
+        </div>
+      </form>
     </article>`;
+}
+
+function whyRowHtml() {
+  return `<div class="edit-row" data-why-row>
+    <input name="why-title" value="" placeholder="Title" />
+    <textarea name="why-body" rows="2" placeholder="Detail"></textarea>
+    <button type="button" class="btn-row-del" data-del-why>Remove</button>
+  </div>`;
+}
+
+function stepRowHtml() {
+  return `<div class="edit-row" data-step-row data-step-id="s${Date.now().toString(36)}">
+    <input name="step-title" value="" placeholder="Procedure title" />
+    <textarea name="step-body" rows="2" placeholder="How to do it"></textarea>
+    <button type="button" class="btn-row-del" data-del-step>Remove</button>
+  </div>`;
+}
+
+async function publishProjectChange(statusEl, okText) {
+  syncProjectToWorkbook(state.project, { silent: true });
+  if (!hasWriteToken()) {
+    if (statusEl) statusEl.textContent = "Saved on this device.";
+    return true;
+  }
+  if (statusEl) statusEl.textContent = "Publishing…";
+  try {
+    await pushWorkbookToGit(localStorage.getItem("zo-github-token") || "");
+    if (statusEl) statusEl.textContent = okText || "Published.";
+    return true;
+  } catch (err) {
+    if (statusEl) statusEl.textContent = "Saved here. GitHub said: " + (err.message || "could not write");
+    return false;
+  }
+}
+
+function readProjectEditForm(form) {
+  const job = (window.ZO_PROJECTS || []).find((p) => p.id === state.project);
+  if (!job || !form) return null;
+  const titleEl = document.querySelector(".sheet-bar-title-input");
+  const title = String(titleEl?.value || job.title || "").trim();
+  const system = String(form.system?.value || job.system || "").trim();
+  const summary = String(form.summary?.value || "").trim();
+  const why = [...form.querySelectorAll("[data-why-row]")]
+    .map((row) => {
+      const t = String(row.querySelector('[name="why-title"]')?.value || "").trim();
+      const b = String(row.querySelector('[name="why-body"]')?.value || "").trim();
+      if (!t && !b) return null;
+      return { title: t || "Note", body: b };
+    })
+    .filter(Boolean);
+  const steps = [...form.querySelectorAll("[data-step-row]")]
+    .map((row, i) => {
+      const t = String(row.querySelector('[name="step-title"]')?.value || "").trim();
+      const b = String(row.querySelector('[name="step-body"]')?.value || "").trim();
+      if (!t) return null;
+      return {
+        id: String(row.dataset.stepId || `s${i + 1}`),
+        title: t,
+        body: b
+      };
+    })
+    .filter(Boolean);
+  if (!title || !steps.length) return null;
+  return {
+    id: job.id,
+    title,
+    system,
+    summary,
+    status: projectStatus(job.id),
+    custom: !!job.custom,
+    stockOverride: !job.custom,
+    why,
+    steps,
+    parts: job.parts || [],
+    evidence: job.evidence || [],
+    photos: job.photos || [],
+    schematic: job.schematic || [],
+    updatedAt: new Date().toISOString()
+  };
 }
 
 function bindProject(host) {
   bindCloseSheet(host);
+  host.querySelector("[data-toggle-edit]")?.addEventListener("click", () => {
+    state.projectEdit = !state.projectEdit;
+    renderStage();
+  });
   host.querySelector("[data-project-status]")?.addEventListener("click", (e) => {
     const next = e.currentTarget.dataset.projectStatus === "closed" ? "closed" : "open";
     saveProjectStatus(state.project, next);
     syncProjectToWorkbook(state.project);
+    renderRail();
+    renderJobStrip();
+    renderStage();
+  });
+  host.querySelector("[data-add-why]")?.addEventListener("click", () => {
+    host.querySelector("[data-why-list]")?.insertAdjacentHTML("beforeend", whyRowHtml());
+  });
+  host.querySelector("[data-add-step]")?.addEventListener("click", () => {
+    host.querySelector("[data-step-list]")?.insertAdjacentHTML("beforeend", stepRowHtml());
+  });
+  host.querySelector("[data-why-list]")?.addEventListener("click", (e) => {
+    if (e.target.closest("[data-del-why]")) e.target.closest("[data-why-row]")?.remove();
+  });
+  host.querySelector("[data-step-list]")?.addEventListener("click", (e) => {
+    if (e.target.closest("[data-del-step]")) e.target.closest("[data-step-row]")?.remove();
+  });
+  host.querySelector("#projeditform")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const msg = host.querySelector("#projeditmsg");
+    const def = readProjectEditForm(e.currentTarget);
+    if (!def) {
+      if (msg) msg.textContent = "Need a title and at least one procedure.";
+      return;
+    }
+    workshop = parseWorkbook(workshop);
+    workshop.projectDefs = workshop.projectDefs || {};
+    workshop.projectDefs[def.id] = def;
+    rememberWorkbook();
+    rebuildProjects(workshop.projectDefs);
+    state.projectEdit = false;
+    await publishProjectChange(msg, "Project saved and published.");
     renderRail();
     renderJobStrip();
     renderStage();
@@ -764,15 +955,89 @@ function bindProject(host) {
   host.querySelectorAll("[data-ev]").forEach((el) => {
     el.addEventListener("click", () => openLight(el.dataset.ev));
   });
-  const note = host.querySelector("#projnote");
-  if (note) {
-    let t;
-    note.addEventListener("input", () => {
-      saveProjectNote(state.project, note.value);
-      clearTimeout(t);
-      t = setTimeout(() => syncProjectToWorkbook(state.project), 600);
+  host.querySelectorAll("[data-edit-note]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.editNote;
+      const card = host.querySelector(`[data-note-id="${id}"]`);
+      if (!card) return;
+      card.querySelector("[data-note-text]")?.setAttribute("hidden", "");
+      card.querySelector(`[data-note-edit="${id}"]`)?.removeAttribute("hidden");
     });
-  }
+  });
+  host.querySelectorAll("[data-cancel-note]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.cancelNote;
+      const card = host.querySelector(`[data-note-id="${id}"]`);
+      if (!card) return;
+      card.querySelector("[data-note-text]")?.removeAttribute("hidden");
+      card.querySelector(`[data-note-edit="${id}"]`)?.setAttribute("hidden", "");
+    });
+  });
+  host.querySelectorAll("[data-note-edit]").forEach((form) => {
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const noteId = form.dataset.noteEdit;
+      const text = form.querySelector("textarea")?.value || "";
+      const msg = host.querySelector("#projnotemsg");
+      if (!updateProjectNote(state.project, noteId, text)) {
+        if (msg) msg.textContent = "Could not update that note.";
+        return;
+      }
+      await publishProjectChange(msg, "Note updated.");
+      renderStage();
+    });
+  });
+  host.querySelectorAll("[data-del-note]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const msg = host.querySelector("#projnotemsg");
+      deleteProjectNote(state.project, btn.dataset.delNote);
+      await publishProjectChange(msg, "Note removed.");
+      renderStage();
+    });
+  });
+  const form = host.querySelector("#projnoteform");
+  const note = host.querySelector("#projnote");
+  const msg = host.querySelector("#projnotemsg");
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const text = note?.value || "";
+    const entry = addProjectNote(state.project, text);
+    if (!entry) {
+      if (msg) msg.textContent = "Type a note first.";
+      return;
+    }
+    if (note) note.value = "";
+    const job = (window.ZO_PROJECTS || []).find((p) => p.id === state.project);
+    workshop = parseWorkbook(workshop);
+    workshop.log = workshop.log || [];
+    workshop.log.push({
+      id: entry.id,
+      at: entry.at,
+      system: job?.system || null,
+      project: state.project,
+      text: entry.text
+    });
+    await publishProjectChange(msg, "Note saved and published.");
+    renderStage();
+  });
+  note?.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+      e.preventDefault();
+      form?.requestSubmit();
+    }
+  });
+}
+
+function fmtNoteTime(iso) {
+  if (!iso) return "Bench";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "Bench";
+  return d.toLocaleString(undefined, {
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit"
+  });
 }
 
 function catalogParts() {
@@ -1290,6 +1555,7 @@ const PROJECT_WB_KEY = "projects";
 function closeOverlay() {
   state.view = "hero";
   state.project = null;
+  state.projectEdit = false;
   state.part = null;
   state.editing = null;
   renderRail();
@@ -1336,17 +1602,19 @@ function syncProjectToWorkbook(id, opts = {}) {
   workshop.projects[id] = {
     checks: prog.checks || {},
     note: prog.note || "",
+    notes: prog.notes || [],
     status: prog.status === "closed" ? "closed" : "open",
     updatedAt: new Date().toISOString(),
   };
-  if (job?.custom) {
+  if (job?.custom || job?.stockOverride || workshop.projectDefs[id]) {
     workshop.projectDefs[id] = {
       id: job.id,
       title: job.title,
       system: job.system,
       summary: job.summary || "",
       status: workshop.projects[id].status,
-      custom: true,
+      custom: !!job.custom,
+      stockOverride: !job.custom,
       why: job.why || [],
       steps: job.steps || [],
       parts: job.parts || [],
@@ -1377,6 +1645,7 @@ function hydrateProjectsFromWorkbook(ws) {
         all[id] = {
           checks: row.checks || {},
           note: row.note || "",
+          notes: Array.isArray(row.notes) ? row.notes : [],
           status: row.status === "closed" ? "closed" : "open",
           updatedAt: row.updatedAt || null,
         };

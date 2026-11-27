@@ -212,7 +212,8 @@ function normalizeProject(raw) {
     photos: Array.isArray(raw.photos) ? raw.photos : [],
     parts: Array.isArray(raw.parts) ? raw.parts : [],
     evidence: Array.isArray(raw.evidence) ? raw.evidence : [],
-    custom: !!raw.custom
+    custom: !!raw.custom,
+    stockOverride: !!raw.stockOverride
   };
 }
 
@@ -220,16 +221,27 @@ window.ZO_STOCK_PROJECTS = STOCK_PROJECTS;
 window.ZO_PROJECTS = STOCK_PROJECTS.map((job) => ({ ...job }));
 
 window.rebuildProjects = function rebuildProjects(defs) {
-  const stockIds = new Set(STOCK_PROJECTS.map((j) => j.id));
-  const custom = [];
   const map = defs && typeof defs === "object" ? defs : {};
+  const stockIds = new Set(STOCK_PROJECTS.map((j) => j.id));
+  const stock = STOCK_PROJECTS.map((job) => {
+    const over = map[job.id];
+    if (!over) return { ...job };
+    return normalizeProject({
+      ...job,
+      ...over,
+      id: job.id,
+      custom: false,
+      stockOverride: true
+    });
+  });
+  const custom = [];
   Object.keys(map).forEach((id) => {
     if (stockIds.has(id)) return;
     const row = normalizeProject({ ...map[id], id, custom: true });
     if (row) custom.push(row);
   });
   custom.sort((a, b) => a.title.localeCompare(b.title));
-  window.ZO_PROJECTS = STOCK_PROJECTS.map((job) => ({ ...job })).concat(custom);
+  window.ZO_PROJECTS = stock.concat(custom);
   return window.ZO_PROJECTS;
 };
 
@@ -249,12 +261,40 @@ window.slugProjectId = function slugProjectId(title) {
   return id;
 };
 
+function normalizeNoteList(row) {
+  const notes = Array.isArray(row?.notes)
+    ? row.notes
+        .map((n, i) => {
+          if (!n) return null;
+          const text = String(n.text || n.body || "").trim();
+          if (!text) return null;
+          return {
+            id: String(n.id || `pn-${i + 1}`),
+            at: n.at || null,
+            text
+          };
+        })
+        .filter(Boolean)
+    : [];
+  const legacy = String(row?.note || "").trim();
+  if (legacy && !notes.some((n) => n.text === legacy)) {
+    notes.unshift({
+      id: "legacy-note",
+      at: row?.updatedAt || null,
+      text: legacy
+    });
+  }
+  return notes;
+}
+
 window.projectProgress = function projectProgress(id) {
   const job = ZO_PROJECTS.find((p) => p.id === id);
   const row = readProjectStore()[id] || {};
+  const notes = normalizeNoteList(row);
   return {
     checks: row.checks || {},
-    note: row.note || "",
+    note: notes.length ? notes[notes.length - 1].text : "",
+    notes,
     status: row.status || job?.status || "open",
     updatedAt: row.updatedAt || null
   };
@@ -266,9 +306,10 @@ window.projectStatus = function projectStatus(id) {
 
 window.saveProjectStatus = function saveProjectStatus(id, status) {
   const all = readProjectStore();
-  const row = all[id] || { checks: {}, note: "" };
+  const row = all[id] || { checks: {}, note: "", notes: [] };
   row.checks = row.checks || {};
-  row.note = row.note || "";
+  row.notes = normalizeNoteList(row);
+  row.note = row.notes.length ? row.notes[row.notes.length - 1].text : "";
   row.status = status === "closed" ? "closed" : "open";
   row.updatedAt = new Date().toISOString();
   all[id] = row;
@@ -278,8 +319,9 @@ window.saveProjectStatus = function saveProjectStatus(id, status) {
 
 window.saveProjectCheck = function saveProjectCheck(id, step, on) {
   const all = readProjectStore();
-  const row = all[id] || { checks: {}, note: "" };
+  const row = all[id] || { checks: {}, note: "", notes: [] };
   row.checks = row.checks || {};
+  row.notes = normalizeNoteList(row);
   row.checks[step] = !!on;
   row.updatedAt = new Date().toISOString();
   all[id] = row;
@@ -288,11 +330,59 @@ window.saveProjectCheck = function saveProjectCheck(id, step, on) {
 
 window.saveProjectNote = function saveProjectNote(id, note) {
   const all = readProjectStore();
-  const row = all[id] || { checks: {}, note: "" };
+  const row = all[id] || { checks: {}, note: "", notes: [] };
+  row.notes = normalizeNoteList(row);
   row.note = note;
   row.updatedAt = new Date().toISOString();
   all[id] = row;
   writeProjectStore(all);
+};
+
+window.addProjectNote = function addProjectNote(id, text) {
+  const body = String(text || "").trim();
+  if (!body) return null;
+  const all = readProjectStore();
+  const row = all[id] || { checks: {}, note: "", notes: [] };
+  row.notes = normalizeNoteList(row);
+  const entry = {
+    id: `pn-${Date.now().toString(36)}`,
+    at: new Date().toISOString(),
+    text: body
+  };
+  row.notes.push(entry);
+  row.note = body;
+  row.updatedAt = entry.at;
+  all[id] = row;
+  writeProjectStore(all);
+  return entry;
+};
+
+window.updateProjectNote = function updateProjectNote(id, noteId, text) {
+  const body = String(text || "").trim();
+  if (!body) return null;
+  const all = readProjectStore();
+  const row = all[id] || { checks: {}, note: "", notes: [] };
+  row.notes = normalizeNoteList(row);
+  const hit = row.notes.find((n) => n.id === noteId);
+  if (!hit) return null;
+  hit.text = body;
+  hit.at = new Date().toISOString();
+  row.note = row.notes.length ? row.notes[row.notes.length - 1].text : "";
+  row.updatedAt = hit.at;
+  all[id] = row;
+  writeProjectStore(all);
+  return hit;
+};
+
+window.deleteProjectNote = function deleteProjectNote(id, noteId) {
+  const all = readProjectStore();
+  const row = all[id] || { checks: {}, note: "", notes: [] };
+  row.notes = normalizeNoteList(row).filter((n) => n.id !== noteId);
+  row.note = row.notes.length ? row.notes[row.notes.length - 1].text : "";
+  row.updatedAt = new Date().toISOString();
+  all[id] = row;
+  writeProjectStore(all);
+  return true;
 };
 
 window.projectDoneCount = function projectDoneCount(id) {

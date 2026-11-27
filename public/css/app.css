@@ -137,6 +137,18 @@ a { color: inherit; }
   color: var(--ink-mute); margin: 18px 0 12px;
 }
 .rail h2:first-child { margin-top: 0; }
+.rail-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; margin: 18px 0 12px;
+}
+.rail-head h2 { margin: 0; }
+.btn-add-proj {
+  width: 32px; height: 32px; padding: 0; border: 0; border-radius: var(--r-ctl);
+  background: var(--black); color: #fff;
+  font-family: var(--display); font-size: 22px; font-weight: 300; line-height: 1;
+  cursor: pointer;
+}
+.btn-add-proj:hover { background: var(--yellow); color: #000; }
 
 .car-card {
   background: var(--yellow); color: #000;
@@ -401,16 +413,40 @@ svg.car { width: min(980px, 96%); height: auto; overflow: visible; }
   font-family: var(--ui); font-size: 12px; letter-spacing: normal; text-transform: none;
 }
 .proj-status-bar {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: 12px; margin: 0 0 18px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  margin: 0 0 12px;
+}
+.sheet-actions {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: flex-end;
 }
 .btn-project-status {
-  height: 44px; padding: 0 18px; border: 1px solid var(--grey-2); border-radius: var(--r-ctl);
+  height: 40px; padding: 0 14px; border: 1px solid var(--grey-2); border-radius: var(--r-ctl);
   background: var(--paper); color: var(--ink);
-  font-family: var(--display); font-size: 12px; font-weight: 700;
+  font-family: var(--display); font-size: 11px; font-weight: 700;
   letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer;
 }
 .btn-project-status:hover { background: var(--black); color: #fff; border-color: var(--black); }
+.new-proj-form {
+  display: flex; flex-direction: column; gap: 12px; max-width: 640px;
+}
+.new-proj-form label {
+  display: flex; flex-direction: column; gap: 6px;
+  font-family: var(--display); font-size: 11px; font-weight: 600;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--ink-mute);
+}
+.new-proj-form label small {
+  font-family: var(--ui); font-size: 12px; font-weight: 400;
+  letter-spacing: normal; text-transform: none; color: var(--ink-soft);
+}
+.new-proj-form input,
+.new-proj-form select,
+.new-proj-form textarea {
+  width: 100%; box-sizing: border-box;
+  border: 1px solid var(--grey-2); border-radius: 0;
+  padding: 10px 12px; background: var(--paper); color: var(--ink);
+  font-family: var(--ui); font-size: 14px; letter-spacing: normal; text-transform: none;
+}
+.new-proj-form textarea { resize: vertical; min-height: 72px; }
 
 .jobstrip { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .jobchip {
@@ -425,15 +461,15 @@ svg.car { width: min(980px, 96%); height: auto; overflow: visible; }
 .jobchip small { color: rgba(255,255,255,.6); font-family: var(--ui); font-size: 11px; }
 
 .sheet-bar {
-  display: flex; justify-content: space-between; align-items: flex-start;
-  gap: 16px; margin: 0 0 16px; padding-bottom: 14px;
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 12px; margin: 0 0 10px; padding-bottom: 10px;
   border-bottom: 1px solid var(--grey-2);
 }
 .sheet-bar .diagram-kicker {
-  color: var(--ink-mute); margin: 0 0 6px; padding: 0; border: 0;
+  color: var(--ink-mute); margin: 0 0 4px; padding: 0; border: 0;
 }
 .sheet-bar-title {
-  margin: 0; font-family: var(--display); font-size: 28px; font-weight: 200;
+  margin: 0; font-family: var(--display); font-size: 22px; font-weight: 200;
   letter-spacing: -1px; text-transform: uppercase; line-height: 1.05; color: var(--ink);
 }
 .canvas-wrap.is-3d .sheet-bar-title,
@@ -478,14 +514,18 @@ svg.car { width: min(980px, 96%); height: auto; overflow: visible; }
 }
 
 .canvas-wrap.is-project {
-  align-items: stretch; justify-content: flex-start; overflow: auto; padding: 0 0 16px;
-  background: var(--paper); color: var(--ink);
+  flex-direction: column; align-items: stretch; justify-content: flex-start;
+  overflow: auto; padding: 0; background: var(--paper); color: var(--ink);
 }
-.project { padding: 8px 18px 28px; max-width: 920px; }
+.project {
+  width: 100%; max-width: none; box-sizing: border-box;
+  padding: 10px 16px 20px; align-self: stretch; height: auto;
+}
+.project > .lede { margin: 0 0 12px; max-width: 72ch; }
 .project h2 {
   font-family: var(--display); font-size: 11px; font-weight: 600;
   letter-spacing: 3px; text-transform: uppercase;
-  color: var(--ink-mute); margin: 22px 0 10px;
+  color: var(--ink-mute); margin: 14px 0 8px;
 }
 .why-list, .step-list { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; background: var(--grey-2); }
 .why-item, .step-item {
@@ -513,14 +553,17 @@ svg.car { width: min(980px, 96%); height: auto; overflow: visible; }
 }
 
 .canvas-wrap.is-workbook {
-  align-items: stretch; justify-content: flex-start; overflow: auto; padding: 0 0 16px;
-  background: var(--paper); color: var(--ink);
+  flex-direction: column; align-items: stretch; justify-content: flex-start;
+  overflow: auto; padding: 0; background: var(--paper); color: var(--ink);
 }
-.workbook { padding: 8px 18px 28px; max-width: 920px; }
+.workbook {
+  width: 100%; max-width: none; box-sizing: border-box;
+  padding: 10px 16px 20px;
+}
 .workbook h2 {
   font-family: var(--display); font-size: 11px; font-weight: 600;
   letter-spacing: 3px; text-transform: uppercase;
-  color: var(--ink-mute); margin: 22px 0 10px;
+  color: var(--ink-mute); margin: 14px 0 8px;
 }
 .workbook .lede { color: var(--ink-soft); font-size: 14px; line-height: 1.45; }
 .wb-row {

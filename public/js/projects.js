@@ -154,6 +154,7 @@ const ZO_PROJECTS = [
 ];
 
 const PROJECT_KEY = "zo-project-progress";
+const STOCK_PROJECTS = ZO_PROJECTS.map((job) => ({ ...job }));
 
 function readProjectStore() {
   try {
@@ -167,7 +168,86 @@ function writeProjectStore(all) {
   localStorage.setItem(PROJECT_KEY, JSON.stringify(all));
 }
 
-window.ZO_PROJECTS = ZO_PROJECTS;
+function normalizeProject(raw) {
+  if (!raw || !raw.id || !raw.title) return null;
+  const steps = Array.isArray(raw.steps)
+    ? raw.steps
+        .map((s, i) => {
+          if (typeof s === "string") {
+            const title = s.trim();
+            if (!title) return null;
+            return { id: `s${i + 1}`, title, body: "" };
+          }
+          if (!s || !s.title) return null;
+          return {
+            id: String(s.id || `s${i + 1}`),
+            title: String(s.title),
+            body: String(s.body || "")
+          };
+        })
+        .filter(Boolean)
+    : [];
+  const why = Array.isArray(raw.why)
+    ? raw.why
+        .map((w) => {
+          if (typeof w === "string") {
+            const body = w.trim();
+            if (!body) return null;
+            return { title: "Note", body };
+          }
+          if (!w || (!w.title && !w.body)) return null;
+          return { title: String(w.title || "Note"), body: String(w.body || "") };
+        })
+        .filter(Boolean)
+    : [];
+  return {
+    id: String(raw.id),
+    title: String(raw.title),
+    status: raw.status === "closed" ? "closed" : "open",
+    system: String(raw.system || "chassis"),
+    summary: String(raw.summary || ""),
+    why,
+    steps,
+    schematic: Array.isArray(raw.schematic) ? raw.schematic : raw.schematic ? [raw.schematic] : [],
+    photos: Array.isArray(raw.photos) ? raw.photos : [],
+    parts: Array.isArray(raw.parts) ? raw.parts : [],
+    evidence: Array.isArray(raw.evidence) ? raw.evidence : [],
+    custom: !!raw.custom
+  };
+}
+
+window.ZO_STOCK_PROJECTS = STOCK_PROJECTS;
+window.ZO_PROJECTS = STOCK_PROJECTS.map((job) => ({ ...job }));
+
+window.rebuildProjects = function rebuildProjects(defs) {
+  const stockIds = new Set(STOCK_PROJECTS.map((j) => j.id));
+  const custom = [];
+  const map = defs && typeof defs === "object" ? defs : {};
+  Object.keys(map).forEach((id) => {
+    if (stockIds.has(id)) return;
+    const row = normalizeProject({ ...map[id], id, custom: true });
+    if (row) custom.push(row);
+  });
+  custom.sort((a, b) => a.title.localeCompare(b.title));
+  window.ZO_PROJECTS = STOCK_PROJECTS.map((job) => ({ ...job })).concat(custom);
+  return window.ZO_PROJECTS;
+};
+
+window.slugProjectId = function slugProjectId(title) {
+  const base = String(title || "project")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 40) || "project";
+  let id = base;
+  let n = 2;
+  const taken = new Set((window.ZO_PROJECTS || []).map((j) => j.id));
+  while (taken.has(id)) {
+    id = `${base}-${n}`;
+    n += 1;
+  }
+  return id;
+};
 
 window.projectProgress = function projectProgress(id) {
   const job = ZO_PROJECTS.find((p) => p.id === id);

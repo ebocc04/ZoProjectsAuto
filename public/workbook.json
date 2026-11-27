@@ -1,5 +1,7 @@
 {
-  "updatedAt": "2026-11-11T05:35:00.000000+00:00",
+  "updatedAt": "2026-11-27T20:20:00.000000+00:00",
+  "projectDefs": {},
+  "projects": {},
   "vehicle": {
     "vitals": {
       "Tires": "P185/60R14"
@@ -53,7 +55,36 @@
         "Enzo 13 Nov 2026: drove low speed, idle held ~1k. One hot stop: pops, rpm under 1k, recovered. Next fuel test 3.5 psi. Gasket leaking sides and rear — redo dry, reuse 17900.",
         "Enzo 13 Nov 2026: 3.5 psi held stop idle after a drive. Two cracks, kept running. Restart dip is bowls filling. Leave 3.5. Do not go to 4.",
         "Enzo 13 Nov 2026 road test: no oil leak, no overheat. Floods moments after driving at 3.5 psi. Clears only at ~5k. Coming down dies rich / choking. Needles 11-2195 / seats 11-2465 / o-ring 50-8009 both. Leave A and C.",
-        "Enzo 13 Nov 2026: transmission is an S10 5-speed. Case SKU not read. Upshifts fine; down into 2/1 often walls while moving; 1st/2nd at a stop go in. Clutch and linkage first."
+        "Enzo 13 Nov 2026: transmission is an S10 5-speed. Case SKU not read. Upshifts fine; down into 2/1 often walls while moving; 1st/2nd at a stop go in. Clutch and linkage first.",
+        "Flood history: sticky float ~2 mm; bowls replaced with 11-2388P x2. Overflow hose 0.120 in ID x 0.250 in OD (19-0262-S / 27369-76).",
+        "Bowl assemblies replaced with S&S 11-2388P x2 (full bowl). Sticky float was ~2 mm. Missing accel-pump pin on one carb and O-rings on both — addressed at install. Overflow hose is 0.120 in ID x 0.250 in OD (19-0262-S / 27369-76). Overflow is not bypass.",
+        "Fel-Pro 17900 cork road-test dry / OK after the reseat. Do not buy a second gasket or a kei cover.",
+        "Starter bolt shear on the 181: Chevy starter uses 3/8-16 into the block with ~1/4 in knurl pilot before the threads. Pilot must be cut/reamed clean before chasing threads. Cutaway logged at public/starter-bolt-hole.html. MerCruiser 181 / Chevy 181 — not an S10 engine; Iron Duke is a different donor path.",
+        "Gearbox confirmed S10 5-speed. Case SKU still unread — need a case tag photo before ordering anything gearbox-side."
+      ]
+    },
+    "fuel": {
+      "notes": [
+        "AN6 fuel redo locked. Tank bung measured 1/4 in NPT (thread OD ~13.70 mm). Old hard line OD ~8 mm ~ 5/16 in. Top bung + dip tube to floor; Edelbrock 17302 gravity-fed — mount pump below fuel level, short primed inlet (siphon path). Path: tank 1/4 NPT->-6 -> PTFE -> Chase 5/16->-6 -> 17302 -> Chase -> PTFE -> Evil Energy 10 um inline (-6) -> firewall -> 3/8 NPT->-6 -> single-outlet 1-4 psi reg set ~2.5-3 -> 3/8 NPT->-6 -> PTFE -> -6 Y -> -6->barb + short rubber -> Super E/G #7. Cap/block mechanical pump when electric is on. Sheet: public/fuel-an6-redo.html.",
+        "HAVE on the AN6 path: Evil Energy PTFE -6 kit B0CQT1S1X8 (E10 OK — do not use CPE nylon kit), Chase Bays 5/16->-6 x2, Edelbrock 17302 (4-7 psi, 38 GPH, 5/16 barbs + screw-on prefilter; diesel SKU, gas twin 17301), Evil Energy 10 um AN6 inline filter + -6 adapters, 1/4 NPT->-6 tank adapter. Rejected: Evil Energy 75 psi deadhead pump; CPE kit for pump gas.",
+        "AN6 redo HAVE: PTFE B0CQT1S1X8, Chase 5/16->-6 x2, Edelbrock 17302 + prefilter, Evil Energy 10 um -6 filter, 1/4 NPT->-6 tank adapter. Reg target ~2.5-3 psi. Cap mechanical pump when electric is live."
+      ]
+    },
+    "driveline": {
+      "notes": [
+        "Clutch incomplete release — grind in reverse and on downshifts. Bleed and adjust first; do not chase air noise. Throttle sticky return was mechanical — return spring + free linkage.",
+        "Clutch incomplete release (grind reverse + downshifts) — bleed/adjust first. Throttle return spring + free linkage."
+      ]
+    },
+    "electrical": {
+      "notes": [
+        "Cracked plug wire can arc to ground — fire risk with fuel vapor. Replace the whole set. Stamp GMC 907901 did not resolve as wires (Monroe strut). Closest store hit Duralast 9079. Match HEI vs EST + lengths for the 181 (marine EST: Quicksilver 84-816761Q14 / Sierra 18-8833-1).",
+        "Cracked plug wire fire risk with fuel vapor — replace whole set. GMC 907901 is not wires."
+      ]
+    },
+    "body": {
+      "notes": [
+        "Budget seats: target ~18.5 in width. Amazon brown seats too wide. Prefer used Miata; skip $500 Cobras. Bare metal no. Cognac vinyl sheets discussed for DIY upholstery."
       ]
     }
   },
@@ -1037,6 +1068,62 @@
           }
         }
       }
+    },
+    {
+      "id": "n40",
+      "at": "2026-11-20T18:00:00.000000+00:00",
+      "system": "engine",
+      "part": "carb",
+      "text": "Bowl assemblies replaced with S&S 11-2388P x2 (full bowl). Sticky float was ~2 mm. Missing accel-pump pin on one carb and O-rings on both — addressed at install. Overflow hose is 0.120 in ID x 0.250 in OD (19-0262-S / 27369-76). Overflow is not bypass."
+    },
+    {
+      "id": "n41",
+      "at": "2026-11-20T19:00:00.000000+00:00",
+      "system": "fuel",
+      "text": "AN6 fuel redo locked. Tank bung measured 1/4 in NPT (thread OD ~13.70 mm). Old hard line OD ~8 mm ~ 5/16 in. Top bung + dip tube to floor; Edelbrock 17302 gravity-fed — mount pump below fuel level, short primed inlet (siphon path). Path: tank 1/4 NPT->-6 -> PTFE -> Chase 5/16->-6 -> 17302 -> Chase -> PTFE -> Evil Energy 10 um inline (-6) -> firewall -> 3/8 NPT->-6 -> single-outlet 1-4 psi reg set ~2.5-3 -> 3/8 NPT->-6 -> PTFE -> -6 Y -> -6->barb + short rubber -> Super E/G #7. Cap/block mechanical pump when electric is on. Sheet: public/fuel-an6-redo.html."
+    },
+    {
+      "id": "n42",
+      "at": "2026-11-20T19:30:00.000000+00:00",
+      "system": "fuel",
+      "text": "HAVE on the AN6 path: Evil Energy PTFE -6 kit B0CQT1S1X8 (E10 OK — do not use CPE nylon kit), Chase Bays 5/16->-6 x2, Edelbrock 17302 (4-7 psi, 38 GPH, 5/16 barbs + screw-on prefilter; diesel SKU, gas twin 17301), Evil Energy 10 um AN6 inline filter + -6 adapters, 1/4 NPT->-6 tank adapter. Rejected: Evil Energy 75 psi deadhead pump; CPE kit for pump gas."
+    },
+    {
+      "id": "n43",
+      "at": "2026-11-21T16:00:00.000000+00:00",
+      "system": "engine",
+      "part": "valve-cover-gasket",
+      "text": "Fel-Pro 17900 cork road-test dry / OK after the reseat. Do not buy a second gasket or a kei cover."
+    },
+    {
+      "id": "n44",
+      "at": "2026-11-22T17:00:00.000000+00:00",
+      "system": "engine",
+      "text": "Starter bolt shear on the 181: Chevy starter uses 3/8-16 into the block with ~1/4 in knurl pilot before the threads. Pilot must be cut/reamed clean before chasing threads. Cutaway logged at public/starter-bolt-hole.html. MerCruiser 181 / Chevy 181 — not an S10 engine; Iron Duke is a different donor path."
+    },
+    {
+      "id": "n45",
+      "at": "2026-11-23T15:00:00.000000+00:00",
+      "system": "driveline",
+      "text": "Clutch incomplete release — grind in reverse and on downshifts. Bleed and adjust first; do not chase air noise. Throttle sticky return was mechanical — return spring + free linkage."
+    },
+    {
+      "id": "n46",
+      "at": "2026-11-24T18:00:00.000000+00:00",
+      "system": "electrical",
+      "text": "Cracked plug wire can arc to ground — fire risk with fuel vapor. Replace the whole set. Stamp GMC 907901 did not resolve as wires (Monroe strut). Closest store hit Duralast 9079. Match HEI vs EST + lengths for the 181 (marine EST: Quicksilver 84-816761Q14 / Sierra 18-8833-1)."
+    },
+    {
+      "id": "n47",
+      "at": "2026-11-25T16:00:00.000000+00:00",
+      "system": "body",
+      "text": "Budget seats: target ~18.5 in width. Amazon brown seats too wide. Prefer used Miata; skip $500 Cobras. Bare metal no. Cognac vinyl sheets discussed for DIY upholstery."
+    },
+    {
+      "id": "n48",
+      "at": "2026-11-26T20:00:00.000000+00:00",
+      "system": "engine",
+      "text": "Gearbox confirmed S10 5-speed. Case SKU still unread — need a case tag photo before ordering anything gearbox-side."
     }
   ]
 }

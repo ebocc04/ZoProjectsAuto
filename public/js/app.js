@@ -54,10 +54,11 @@ async function init() {
     }
     if (e.key === "Escape") {
       if ($("#lightbox")?.classList.contains("on")) closeLight();
-      else if (["project", "workbook", "guide", "catalog"].includes(state.view)) closeOverlay();
+      else if (["project", "project-new", "workbook", "guide", "catalog"].includes(state.view)) closeOverlay();
       else if (state.view === "diagram") clearSelection();
     }
   });
+  $("#addproj")?.addEventListener("click", () => openNewProject());
   $("#lightbox").addEventListener("click", closeLight);
   $("#askForm").addEventListener("submit", (e) => {
     e.preventDefault();
@@ -334,7 +335,7 @@ function showModel(kind) {
 function renderJobStrip() {
   const strip = $("#jobstrip");
   if (!strip) return;
-  if (state.view === "project" || !window.ZO_PROJECTS) {
+  if (state.view === "project" || state.view === "project-new" || !window.ZO_PROJECTS) {
     strip.innerHTML = "";
     return;
   }
@@ -357,20 +358,24 @@ function renderStage() {
   const job = state.view === "project" ? ZO_PROJECTS.find((p) => p.id === state.project) : null;
   $("#stageTitle").textContent = job
     ? job.title
-    : state.view === "catalog"
-      ? "Parts catalog"
-      : state.view === "workbook"
-        ? "Workbook"
-        : ZO.vehicle.name;
+    : state.view === "project-new"
+      ? "New project"
+      : state.view === "catalog"
+        ? "Parts catalog"
+        : state.view === "workbook"
+          ? "Workbook"
+          : ZO.vehicle.name;
   $("#stageSub").textContent = job
     ? job.summary
-    : state.view === "catalog"
-      ? "Click a photo to spin that part. Prices under it are the invoice figures."
-      : state.view === "workbook"
-        ? "Every note and field change, newest first."
-        : state.view === "diagram" && sys
-          ? `${sys.name} — click a piece on the sketch`
-          : ZO.vehicle.identity;
+    : state.view === "project-new"
+      ? "Basic job card — publishes into the workbook when a GitHub token is set."
+      : state.view === "catalog"
+        ? "Click a photo to spin that part. Prices under it are the invoice figures."
+        : state.view === "workbook"
+          ? "Every note and field change, newest first."
+          : state.view === "diagram" && sys
+            ? `${sys.name} — click a piece on the sketch`
+            : ZO.vehicle.identity;
   renderJobStrip();
   $$(".views button").forEach((b) => b.classList.toggle("on", b.dataset.view === state.view));
   syncPhoneLabel();
@@ -403,7 +408,7 @@ function renderStage() {
     return;
   }
   host.classList.remove("is-workbook");
-  if (state.view === "project") {
+  if (state.view === "project" || state.view === "project-new") {
     if (studio) {
       studio.dispose();
       studio = null;
@@ -411,8 +416,13 @@ function renderStage() {
     $("#tag")?.classList.remove("on");
     host.classList.remove("is-3d", "is-diagram", "is-catalog");
     host.classList.add("is-project");
-    host.innerHTML = renderProject(state.project);
-    bindProject(host);
+    if (state.view === "project-new") {
+      host.innerHTML = renderNewProject();
+      bindNewProject(host);
+    } else {
+      host.innerHTML = renderProject(state.project);
+      bindProject(host);
+    }
     return;
   }
   host.classList.remove("is-project");
@@ -536,19 +546,142 @@ window.openProject = (id, force) => {
   showPhone("stage");
 };
 
+window.openNewProject = () => {
+  state.view = "project-new";
+  state.project = null;
+  state.part = null;
+  state.editing = null;
+  renderRail();
+  renderStage();
+  showPhone("stage");
+};
+
+function hasWriteToken() {
+  return !!(localStorage.getItem("zo-github-token") || "");
+}
+
+function renderNewProject() {
+  const canWrite = hasWriteToken();
+  const systems = ZO.systems
+    .map((s) => `<option value="${esc(s.id)}">${esc(s.name)}</option>`)
+    .join("");
+  return `
+    <article class="project project-new">
+      ${sheetChrome("New project", canWrite ? "Writes into workbook.json on GitHub" : "Needs a GitHub token")}
+      ${canWrite
+        ? `<p class="lede">Title, system, short summary, then one step per line. Publish uses the same Workbook token.</p>`
+        : `<p class="lede">Read-only here — paste a repo token under Workbook first, then come back to add a project.</p>
+           <button type="button" class="btn-publish" data-goto-workbook>Open Workbook</button>`}
+      <form id="newprojform" class="new-proj-form" ${canWrite ? "" : "hidden"}>
+        <label>Title<input name="title" required maxlength="80" placeholder="Starter bolt hole" /></label>
+        <label>System<select name="system" required>${systems}</select></label>
+        <label>Summary<textarea name="summary" rows="3" placeholder="What is wrong and what you are chasing…"></textarea></label>
+        <label>Why <small>(optional, one idea per line)</small><textarea name="why" rows="3" placeholder="Cups dried in the bore&#10;Master not releasing"></textarea></label>
+        <label>Steps <small>(one per line)</small><textarea name="steps" rows="6" required placeholder="Find which wheels will not turn&#10;Crack a bleeder on a locked wheel&#10;Write down what you found"></textarea></label>
+        <div class="sheet-actions">
+          <button type="submit" class="btn-publish">Create + publish</button>
+          <button type="button" class="btn-close-sheet" data-close-sheet>Cancel</button>
+        </div>
+        <p class="hint-inline" id="newprojmsg"></p>
+      </form>
+    </article>`;
+}
+
+function bindNewProject(host) {
+  bindCloseSheet(host);
+  host.querySelector("[data-goto-workbook]")?.addEventListener("click", () => openWorkbook());
+  const form = host.querySelector("#newprojform");
+  if (!form) return;
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const msg = host.querySelector("#newprojmsg");
+    if (!hasWriteToken()) {
+      if (msg) msg.textContent = "Add a GitHub token in Workbook first.";
+      return;
+    }
+    const fd = new FormData(form);
+    const title = String(fd.get("title") || "").trim();
+    const system = String(fd.get("system") || "").trim();
+    const summary = String(fd.get("summary") || "").trim();
+    const whyLines = String(fd.get("why") || "")
+      .split(/\r?\n/)
+      .map((l) => l.trim())
+      .filter(Boolean);
+    const stepLines = String(fd.get("steps") || "")
+      .split(/\r?\n/)
+      .map((l) => l.trim())
+      .filter(Boolean);
+    if (!title || !stepLines.length) {
+      if (msg) msg.textContent = "Need a title and at least one step.";
+      return;
+    }
+    const id = slugProjectId(title);
+    const def = {
+      id,
+      title,
+      system,
+      summary,
+      status: "open",
+      custom: true,
+      why: whyLines.map((line) => ({ title: line, body: "" })),
+      steps: stepLines.map((line, i) => ({ id: `s${i + 1}`, title: line, body: "" })),
+      parts: [],
+      evidence: [],
+      photos: [],
+      schematic: [],
+      updatedAt: new Date().toISOString()
+    };
+    workshop = parseWorkbook(workshop);
+    workshop.projectDefs = workshop.projectDefs || {};
+    workshop.projectDefs[id] = def;
+    workshop.projects[id] = {
+      checks: {},
+      note: "",
+      status: "open",
+      updatedAt: def.updatedAt
+    };
+    workshop.updatedAt = def.updatedAt;
+    rememberWorkbook();
+    rebuildProjects(workshop.projectDefs);
+    saveProjectStatus(id, "open");
+    if (msg) msg.textContent = "Publishing…";
+    try {
+      await pushWorkbookToGit(localStorage.getItem(TOKEN_KEY) || "");
+      state.workbookMsg = "Project published to the repo.";
+      openProject(id, true);
+    } catch (err) {
+      if (msg) msg.textContent = "Saved here. GitHub said: " + (err.message || "could not write");
+      rebuildProjects(workshop.projectDefs);
+      renderRail();
+    }
+  });
+}
+
 function renderProject(id) {
   const job = ZO_PROJECTS.find((p) => p.id === id);
   if (!job) return "";
   const prog = projectProgress(id);
   const st = projectStatus(id);
-  const parts = job.parts.map((pid) => ZO.parts.find((p) => p.id === pid)).filter(Boolean);
+  const parts = (job.parts || []).map((pid) => ZO.parts.find((p) => p.id === pid)).filter(Boolean);
   const done = projectDoneCount(id);
+  const why = Array.isArray(job.why) ? job.why : [];
+  const evidence = Array.isArray(job.evidence) ? job.evidence : [];
+  const canWrite = hasWriteToken();
   return `
     <article class="project">
-      ${sheetChrome(job.title, `Project · ${st === "closed" ? "Closed" : "Open"} · ${done.n}/${done.total} tried`)}
+      <div class="sheet-bar">
+        <div>
+          <div class="diagram-kicker">Project · ${st === "closed" ? "Closed" : "Open"} · ${done.n}/${done.total} tried${job.custom ? " · Custom" : ""}</div>
+          <h2 class="sheet-bar-title">${esc(job.title)}</h2>
+        </div>
+        <div class="sheet-actions">
+          <button type="button" class="btn-project-status" data-project-status="${st === "closed" ? "open" : "closed"}">${st === "closed" ? "Reopen" : "Mark closed"}</button>
+          <button type="button" class="btn-close-sheet" data-close-sheet>Close</button>
+        </div>
+      </div>
       <div class="proj-status-bar">
         <div class="badge ${st === "closed" ? "ok" : "watch"}">${esc(ZO.systems.find((s) => s.id === job.system)?.name || "Project")} · ${st === "closed" ? "Closed" : "Open"}</div>
-        <button type="button" class="btn-project-status" data-project-status="${st === "closed" ? "open" : "closed"}">${st === "closed" ? "Reopen project" : "Mark project closed"}</button>
+        ${canWrite ? "" : `<small class="hint-inline">Read-only on GitHub until a token is saved in Workbook. Local checks still stick on this device.</small>`}
       </div>
       ${Array.isArray(job.photos) && job.photos.length
         ? `<div class="proj-photos">${job.photos
@@ -561,28 +694,32 @@ function renderProject(id) {
       ${(Array.isArray(job.schematic) ? job.schematic : job.schematic ? [job.schematic] : [])
         .map((sid) => `<div class="proj-schematic">${window.sketchSVG(sid)}</div>`)
         .join("")}
-      <h2>Why a sit does this</h2>
+      ${job.summary ? `<p class="lede">${esc(job.summary)}</p>` : ""}
+      ${why.length
+        ? `<h2>Why</h2>
       <ol class="why-list">
-        ${job.why
+        ${why
           .map(
             (w, i) =>
               `<li class="why-item"><b>${i + 1}. ${esc(w.title)}</b><p>${esc(w.body)}</p></li>`
           )
           .join("")}
-      </ol>
+      </ol>`
+        : ""}
       <h2>Try this, in order</h2>
       <ol class="step-list">
-        ${job.steps
+        ${(job.steps || [])
           .map(
             (s, i) => `
           <li class="step-item ${prog.checks[s.id] ? "done" : ""}">
             <input type="checkbox" data-step="${s.id}" ${prog.checks[s.id] ? "checked" : ""} />
-            <div><b>${i + 1}. ${esc(s.title)}</b><p>${esc(s.body)}</p></div>
+            <div><b>${i + 1}. ${esc(s.title)}</b>${s.body ? `<p>${esc(s.body)}</p>` : ""}</div>
           </li>`
           )
           .join("")}
       </ol>
-      <h2>Parts on the paperwork</h2>
+      ${parts.length
+        ? `<h2>Parts on the paperwork</h2>
       <div class="proj-parts">
         ${parts
           .map(
@@ -590,11 +727,11 @@ function renderProject(id) {
               `<button type="button" class="proj-part" data-jump="${p.id}">${esc(p.name)}<small>${esc(p.pn)}</small></button>`
           )
           .join("")}
-      </div>
-      <h2>Sheets</h2>
-      <div class="ev-row">${job.evidence.map(evCard).join("")}</div>
+      </div>`
+        : ""}
+      ${evidence.length ? `<h2>Sheets</h2><div class="ev-row">${evidence.map(evCard).join("")}</div>` : ""}
       <h2>Bench note</h2>
-      <textarea id="projnote" class="proj-note" placeholder="Which wheels were locked, what the fluid looked like…">${esc(prog.note)}</textarea>
+      <textarea id="projnote" class="proj-note" placeholder="What you found on the car…">${esc(prog.note)}</textarea>
     </article>`;
 }
 
@@ -1177,7 +1314,7 @@ function bindCloseSheet(host) {
 }
 
 function emptyWorkbook() {
-  return { updatedAt: null, vehicle: {}, systems: {}, parts: {}, projects: {}, log: [] };
+  return { updatedAt: null, vehicle: {}, systems: {}, parts: {}, projects: {}, projectDefs: {}, log: [] };
 }
 
 function parseWorkbook(raw) {
@@ -1186,6 +1323,7 @@ function parseWorkbook(raw) {
   data.systems = data.systems || {};
   data.parts = data.parts || {};
   data.projects = data.projects || {};
+  data.projectDefs = data.projectDefs || {};
   data.log = Array.isArray(data.log) ? data.log : [];
   return data;
 }
@@ -1194,19 +1332,39 @@ function syncProjectToWorkbook(id, opts = {}) {
   if (!id || !workshop) return;
   workshop = parseWorkbook(workshop);
   const prog = projectProgress(id);
+  const job = (window.ZO_PROJECTS || []).find((p) => p.id === id);
   workshop.projects[id] = {
     checks: prog.checks || {},
     note: prog.note || "",
     status: prog.status === "closed" ? "closed" : "open",
     updatedAt: new Date().toISOString(),
   };
+  if (job?.custom) {
+    workshop.projectDefs[id] = {
+      id: job.id,
+      title: job.title,
+      system: job.system,
+      summary: job.summary || "",
+      status: workshop.projects[id].status,
+      custom: true,
+      why: job.why || [],
+      steps: job.steps || [],
+      parts: job.parts || [],
+      evidence: job.evidence || [],
+      photos: job.photos || [],
+      schematic: job.schematic || [],
+      updatedAt: workshop.projects[id].updatedAt
+    };
+  }
   workshop.updatedAt = workshop.projects[id].updatedAt;
   rememberWorkbook();
   if (!opts.silent) scheduleWorkbookPublish();
 }
 
 function hydrateProjectsFromWorkbook(ws) {
-  const remote = (ws && ws.projects) || {};
+  const data = parseWorkbook(ws);
+  rebuildProjects(data.projectDefs);
+  const remote = data.projects || {};
   if (!Object.keys(remote).length) return;
   try {
     const all = JSON.parse(localStorage.getItem("zo-project-progress") || "{}");
@@ -1391,6 +1549,15 @@ function mergeRemote(remote) {
     const remoteAt = row ? Date.parse(row.updatedAt) || 0 : 0;
     if (!local || remoteAt >= localAt) workshop.projects[id] = row;
   });
+  workshop.projectDefs = workshop.projectDefs || {};
+  Object.keys(remote.projectDefs || {}).forEach((id) => {
+    const local = workshop.projectDefs[id];
+    const row = remote.projectDefs[id];
+    const localAt = local ? Date.parse(local.updatedAt) || 0 : 0;
+    const remoteAt = row ? Date.parse(row.updatedAt) || 0 : 0;
+    if (!local || remoteAt >= localAt) workshop.projectDefs[id] = row;
+  });
+  rebuildProjects(workshop.projectDefs);
 }
 
 async function pushWorkbookToGit(token) {

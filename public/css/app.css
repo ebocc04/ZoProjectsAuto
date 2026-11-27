@@ -607,20 +607,62 @@ svg.car { width: min(980px, 96%); height: auto; overflow: visible; }
 .diagram-kicker {
   font-family: var(--display); font-size: 10px; font-weight: 600;
   letter-spacing: 3px; text-transform: uppercase;
-  color: rgba(255,255,255,.55); margin-bottom: 8px; flex: 0 0 auto;
+  color: var(--yellow); margin: 12px 12px 6px; flex: 0 0 auto;
+}
+.diagram-sys-title {
+  font-family: var(--display); font-size: 22px; font-weight: 200;
+  letter-spacing: -1px; text-transform: uppercase; line-height: 1.05;
+  color: #fff; margin: 0 12px 12px; padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255,255,255,.12);
 }
 .branch-map {
   width: 100%; height: auto; flex: 1 1 auto; min-height: 0;
   max-width: 100%; max-height: 100%; object-fit: contain;
 }
 .sketch-map { background: transparent; }
+.sketch-map.zo2 { filter: none; }
 .sketch-map .paper { fill: #000; stroke: none; }
-.sketch-map .sheetgrid { fill: url(#sheetgrid); opacity: .35; }
+.sketch-map .sheetgrid { pointer-events: none; }
+.sketch-map .zo-cut {
+  fill: #FDEF00; stroke: none; opacity: 1;
+  pointer-events: none;
+}
+.sketch-map .zo-hair {
+  stroke: rgba(255,255,255,.12); stroke-width: 1; fill: none; pointer-events: none;
+}
+.sketch-map .zo-mark {
+  fill: #FDEF00; font-family: var(--display); font-size: 10px; font-weight: 700;
+  letter-spacing: 3px; stroke: none; pointer-events: none;
+}
+.sketch-map .zo-mark-dim { fill: rgba(255,255,255,.45); font-weight: 600; }
+.sketch-map .sketch-body {
+  animation: rise .55s var(--ease-in) both;
+}
+.sketch-map .call-empty {
+  fill: rgba(255,255,255,.55); font-family: var(--display); font-size: 14px; font-weight: 200;
+  letter-spacing: 2px; text-transform: uppercase; stroke: none;
+}
+.sketch-map .call-tag {
+  fill: #fff; stroke: none;
+}
+.sketch-map .call-tag.on { fill: #FDEF00; }
+.sketch-map .call-tag.replace { fill: #fff; }
+.sketch-map .hot.on .call-tag, .sketch-map .call-g.on .call-tag { fill: #FDEF00; }
+.sketch-map .hot.replace .call-tag { fill: #fff; }
+.sketch-map .hot.replace.on .call-tag { fill: #FDEF00; }
+.sketch-map .pin {
+  fill: #FDEF00; stroke: none;
+}
 .sketch-map line, .sketch-map path, .sketch-map rect, .sketch-map circle, .sketch-map ellipse, .sketch-map polygon {
-  stroke: rgba(255,255,255,.7); stroke-width: 1.35; fill: none; stroke-linejoin: round; stroke-linecap: round;
+  stroke: rgba(255,255,255,.72); stroke-width: 1.4; fill: none; stroke-linejoin: miter; stroke-linecap: square;
 }
 .sketch-map .ink { fill: none; }
-.sketch-map .arm { fill: rgba(255,255,255,.08); stroke: rgba(255,255,255,.75); stroke-width: 1.45; }
+.sketch-map .arm { fill: rgba(255,255,255,.07); stroke: rgba(255,255,255,.78); stroke-width: 1.5; }
+.sketch-map .hot.on .arm, .sketch-map .hot.on .body, .sketch-map .hot.on .block,
+.sketch-map .hot.on .cover, .sketch-map .hot.on .tank, .sketch-map .hot.on .reg,
+.sketch-map .hot.on .box, .sketch-map .hot.on .rail {
+  stroke: #FDEF00; stroke-width: 1.85;
+}
 .sketch-map .rail, .sketch-map .upright, .sketch-map .axle, .sketch-map .block, .sketch-map .head,
 .sketch-map .cover, .sketch-map .bell, .sketch-map .box, .sketch-map .adapter, .sketch-map .shaft,
 .sketch-map .tube, .sketch-map .panel {
@@ -692,21 +734,24 @@ svg.car { width: min(980px, 96%); height: auto; overflow: visible; }
 .sketch-map .hot.on .mc, .sketch-map .hot.on ellipse, .sketch-map .hot.on circle {
   stroke: var(--yellow); stroke-width: 1.8;
 }
-.sketch-map .leader { stroke: rgba(255,255,255,.4); stroke-width: 1; fill: none; }
-.sketch-map .pin { fill: var(--yellow); stroke: none; }
+.sketch-map .leader { stroke: rgba(255,255,255,.35); stroke-width: 1; fill: none; }
 .sketch-map .call {
   fill: rgba(255,255,255,.85); font-size: 11px;
-  font-family: var(--display); font-weight: 600; letter-spacing: 1px;
-  stroke: none;
+  font-family: var(--display); font-weight: 600; letter-spacing: 1.5px;
+  text-transform: uppercase; stroke: none; pointer-events: none;
 }
-.sketch-map .hot.on .call { fill: var(--yellow); font-weight: 700; }
+.sketch-map .call-g .call {
+  fill: #000; font-size: 10px; font-weight: 700;
+}
+.sketch-map .call-g.on .call { fill: #000; }
 .sketch-map .stamp, .sketch-map .panel-title {
-  fill: var(--yellow); font-size: 11px; font-family: var(--display); font-weight: 600;
-  letter-spacing: 2px; text-transform: uppercase; stroke: none;
+  fill: #FDEF00; font-size: 18px; font-family: var(--display); font-weight: 200;
+  letter-spacing: -1px; font-variant-numeric: tabular-nums;
+  text-transform: uppercase; stroke: none;
 }
-.sketch-map .panel-title { font-size: 12px; letter-spacing: 3px; }
+.sketch-map .panel-title { font-size: 12px; font-weight: 600; letter-spacing: 3px; }
 .sketch-map .title-note {
-  fill: rgba(255,255,255,.45); font-size: 10px; font-family: var(--ui); stroke: none; letter-spacing: 0.02em;
+  fill: rgba(255,255,255,.5); font-size: 11px; font-family: var(--ui); stroke: none; letter-spacing: 0.01em;
 }
 .sketch-map .thick { stroke-width: 3.2; }
 .sketch-map .faint { opacity: 0.35; }

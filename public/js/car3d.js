@@ -1,11 +1,13 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
-const INK = 0xd9cfb8;
-const BAY = 0x141914;
-const BAY_FAR = 0x0c100c;
-const GRID_A = 0x2f6a48;
-const GRID_B = 0x1e2a22;
+/* ZO-2 Hethel — near-black fills, faint white ink, yellow selection */
+const INK = 0xffffff;
+const BAY = 0x000000;
+const BAY_FAR = 0x101724;
+const GRID_A = 0x393c41;
+const GRID_B = 0x171a20;
+const YELLOW = 0xfdef00;
 
 const LABELS = {
   "front-suspension": "Front wishbones · 135 POLY",
@@ -55,33 +57,33 @@ const RX = -WB / 2;
 const FZ = TRACK / 2;
 
 const BASE_COLOR = {
-  body: 0x3d6b4e,
-  chassis: 0x6d737a,
-  "front-suspension": 0x8a9098,
-  "front-dampers": 0xb9c2c8,
-  steering: 0x7a8088,
-  "rear-suspension": 0x8a9098,
-  brakes: 0x5c4034,
-  engine: 0x4a4e52,
-  cooling: 0x6a3228,
-  driveline: 0x6a6e74,
-  electrical: 0xe8dcc8,
-  wheels: 0x2a2a2a,
+  body: 0x141414,
+  chassis: 0x2a2a2a,
+  "front-suspension": 0x3a3a3a,
+  "front-dampers": 0x4a4a4a,
+  steering: 0x3a3a3a,
+  "rear-suspension": 0x3a3a3a,
+  brakes: 0x2a2a2a,
+  engine: 0x222222,
+  cooling: 0x1a1a1a,
+  driveline: 0x2e2e2e,
+  electrical: 0x3a3a3a,
+  wheels: 0x111111,
 };
 
 const BASE_OPACITY = {
-  body: 0.5,
-  chassis: 0.42,
-  "front-suspension": 0.62,
-  "front-dampers": 0.7,
-  steering: 0.58,
-  "rear-suspension": 0.58,
-  brakes: 0.55,
-  engine: 0.62,
-  cooling: 0.6,
-  driveline: 0.5,
-  electrical: 0.82,
-  wheels: 0.58,
+  body: 0.55,
+  chassis: 0.5,
+  "front-suspension": 0.68,
+  "front-dampers": 0.72,
+  steering: 0.64,
+  "rear-suspension": 0.64,
+  brakes: 0.6,
+  engine: 0.66,
+  cooling: 0.62,
+  driveline: 0.55,
+  electrical: 0.75,
+  wheels: 0.7,
 };
 
 const fillMats = {};
@@ -99,7 +101,7 @@ function fillMat(sys) {
     inkMats[sys] = new THREE.LineBasicMaterial({
       color: INK,
       transparent: true,
-      opacity: 0.88,
+      opacity: 0.55,
     });
   }
   return fillMats[sys];
@@ -564,20 +566,20 @@ function applyHighlight(current, hover) {
     const hovered = sys === hover && sys !== current;
     const dim = current && !selected && !hovered;
     if (selected) {
-      fill.color.setHex(sys === "front-suspension" ? 0xc45a2a : 0xd98a2b);
-      fill.opacity = 0.72;
-      line.color.setHex(sys === "front-suspension" ? 0xf0b45a : 0xf4c56a);
+      fill.color.setHex(0x2a2a2a);
+      fill.opacity = 0.82;
+      line.color.setHex(YELLOW);
       line.opacity = 1;
     } else if (hovered) {
       fill.color.setHex(BASE_COLOR[sys]);
-      fill.opacity = Math.min(0.7, (BASE_OPACITY[sys] ?? 0.4) + 0.22);
-      line.color.setHex(0xd98a2b);
-      line.opacity = 1;
+      fill.opacity = Math.min(0.78, (BASE_OPACITY[sys] ?? 0.4) + 0.2);
+      line.color.setHex(YELLOW);
+      line.opacity = 0.95;
     } else {
       fill.color.setHex(BASE_COLOR[sys]);
-      fill.opacity = dim ? (BASE_OPACITY[sys] ?? 0.4) * 0.22 : BASE_OPACITY[sys] ?? 0.4;
+      fill.opacity = dim ? (BASE_OPACITY[sys] ?? 0.4) * 0.18 : BASE_OPACITY[sys] ?? 0.4;
       line.color.setHex(INK);
-      line.opacity = dim ? 0.18 : 0.88;
+      line.opacity = dim ? 0.12 : 0.5;
     }
   }
 }
@@ -616,23 +618,23 @@ export function mountStudio(container) {
   controls.enablePan = true;
   controls.screenSpacePanning = true;
 
-  scene.add(new THREE.AmbientLight(0xb7c4b4, 0.95));
-  const key = new THREE.DirectionalLight(0xe7f0e4, 0.4);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+  const key = new THREE.DirectionalLight(0xffffff, 0.55);
   key.position.set(3, 6, 4);
   scene.add(key);
-  const fill = new THREE.DirectionalLight(0x3d6b4e, 0.22);
+  const fill = new THREE.DirectionalLight(0xfdef00, 0.08);
   fill.position.set(-3, 2, -2);
   scene.add(fill);
 
   const grid = new THREE.GridHelper(9, 28, GRID_A, GRID_B);
   grid.position.y = 0;
   grid.material.transparent = true;
-  grid.material.opacity = 0.28;
+  grid.material.opacity = 0.22;
   scene.add(grid);
 
   const pad = new THREE.Mesh(
     new THREE.CircleGeometry(3.2, 64),
-    new THREE.MeshBasicMaterial({ color: 0x1a221c, transparent: true, opacity: 0.55 })
+    new THREE.MeshBasicMaterial({ color: 0x101724, transparent: true, opacity: 0.7 })
   );
   pad.rotation.x = -Math.PI / 2;
   pad.position.y = -0.002;

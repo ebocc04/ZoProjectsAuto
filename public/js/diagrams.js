@@ -1,4 +1,4 @@
-/** Workshop-style 2D sketches for each Locost system. Clickable groups use data-part. */
+/** ZO-2 Hethel workshop sketches — chassis 1442. Clickable groups use data-part. */
 
 let BOX = { w: 640, h: 420 };
 
@@ -24,12 +24,38 @@ function sheetLabel(id, fallback) {
   return fallback;
 }
 
+function sketchDefs(w, h) {
+  const cutL = Math.round(w * 0.62);
+  const cutT = Math.round(h * 0.58);
+  return `
+    <defs>
+      <pattern id="zoGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+        <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="1" />
+      </pattern>
+      <clipPath id="zoStage">
+        <rect x="0" y="0" width="${w}" height="${h}" />
+      </clipPath>
+      <marker id="zoArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 Z" fill="#FDEF00" />
+      </marker>
+    </defs>
+    <rect class="paper" x="0" y="0" width="${w}" height="${h}" />
+    <rect class="sheetgrid" x="0" y="0" width="${w}" height="${h}" fill="url(#zoGrid)" />
+    <path class="zo-cut" d="M${cutL} ${h} H${w} V${cutT} Z" />
+    <line class="zo-hair" x1="0" y1="${h - 28}" x2="${w}" y2="${h - 28}" />
+    <text class="zo-mark" x="14" y="18">ZO-2</text>
+    <text class="zo-mark zo-mark-dim" x="52" y="18">HETHEL</text>
+    <text class="zo-mark zo-mark-dim" x="${w - 14}" y="18" text-anchor="end">CHASSIS 1442</text>
+  `;
+}
+
 function callout(x1, y1, x2, y2, label, partId, active, extra = "", gotoSys = "") {
   const goto = gotoSys ? `data-goto="${gotoSys}"` : "";
-  const tw = Math.min(label.length * 6.7 + 8, 230);
-  const pad = 22;
+  const tw = Math.min(Math.max(label.length * 7.1 + 18, 56), 248);
+  const th = 22;
+  const pad = 18;
   const maxX = BOX.w - pad;
-  const ly = Math.min(Math.max(y2, 20), BOX.h - 22);
+  const ly = Math.min(Math.max(y2, 36), BOX.h - 40);
   let anchor = "start";
   let lx = x2;
   const leftFits = x2 - tw >= pad;
@@ -41,14 +67,17 @@ function callout(x1, y1, x2, y2, label, partId, active, extra = "", gotoSys = ""
     anchor = "start";
     lx = Math.min(Math.max(Math.max(x2, x1), pad), maxX - tw);
   }
-  const textX = anchor === "start" ? lx + 6 : lx - 6;
-  const hitX = anchor === "start" ? lx : lx - tw;
+  const tagX = anchor === "start" ? lx : lx - tw;
+  const textX = tagX + tw / 2;
+  const isOn = partId === active;
+  const isReplace = String(extra).includes("replace");
   return `
-    <g class="hot ${onCls(partId, active)} ${extra}" data-part="${partId}" ${goto}>
-      <rect class="hit" x="${hitX}" y="${ly - 12}" width="${tw + 8}" height="18" />
-      <line class="leader" x1="${x1}" y1="${y1}" x2="${lx}" y2="${ly}" />
-      <circle class="pin" cx="${x1}" cy="${y1}" r="4" />
-      <text class="call" x="${textX}" y="${ly + 4}" text-anchor="${anchor}">${label}</text>
+    <g class="hot call-g ${onCls(partId, active)} ${extra}" data-part="${partId}" ${goto}>
+      <rect class="hit" x="${tagX - 2}" y="${ly - th / 2 - 2}" width="${tw + 4}" height="${th + 4}" />
+      <line class="leader" x1="${x1}" y1="${y1}" x2="${tagX + (anchor === "start" ? 0 : tw)}" y2="${ly}" />
+      <rect class="pin" x="${x1 - 3}" y="${y1 - 3}" width="6" height="6" />
+      <rect class="call-tag${isOn ? " on" : ""}${isReplace ? " replace" : ""}" x="${tagX}" y="${ly - th / 2}" width="${tw}" height="${th}" />
+      <text class="call" x="${textX}" y="${ly + 4}" text-anchor="middle">${label}</text>
     </g>`;
 }
 
@@ -325,16 +354,16 @@ const SKETCH = {
   fuel(active) {
     const arr = (x, y = 168) => `<polygon class="arrow-head" points="${x - 5},${y - 5} ${x},${y} ${x - 5},${y + 5}" />`;
     return `
-      <text class="title-note" x="16" y="22">AN6 redo — PTFE ethanol hose · full take-apart BOM: fuel-an6-redo.html</text>
-      <text class="title-note" x="16" y="38">Tank bung 1/4 NPT · pump 17302 5/16 · reg 3/8 NPT 1–4 psi · rubber stubs only at #7</text>
+      <text class="title-note" x="16" y="42">AN6 redo — PTFE ethanol hose · full BOM: fuel-an6-redo.html</text>
+      <text class="title-note" x="16" y="58">Tank 1/4 NPT · 17302 5/16 · reg 3/8 NPT 1–4 psi · rubber only at #7</text>
 
       <g class="hot ${onCls("fuel-hardware", active)}" data-part="fuel-hardware">
-        <rect class="tank" x="12" y="100" width="58" height="72" rx="6" />
+        <rect class="tank" x="12" y="100" width="58" height="72" rx="0" />
         <text class="call" x="41" y="132" text-anchor="middle">TANK</text>
         <text class="call" x="41" y="148" text-anchor="middle">1/4 NPT</text>
       </g>
       <text class="stamp" x="41" y="190" text-anchor="middle">1</text>
-      <rect class="box" x="74" y="126" width="22" height="20" rx="2" />
+      <rect class="box" x="74" y="126" width="22" height="20" rx="0" />
       <text class="stamp" x="85" y="190" text-anchor="middle">2</text>
       <path class="hose" d="M96 136 H118" />
       ${arr(118, 136)}
@@ -343,23 +372,23 @@ const SKETCH = {
         <path class="hose" d="M118 136 H148" />
       </g>
       <text class="stamp" x="133" y="190" text-anchor="middle">3</text>
-      <rect class="box" x="150" y="126" width="28" height="20" rx="2" />
+      <rect class="box" x="150" y="126" width="28" height="20" rx="0" />
       <text class="stamp" x="164" y="190" text-anchor="middle">4</text>
 
       <g>
-        <rect class="reg" x="184" y="108" width="52" height="56" rx="6" />
+        <rect class="reg" x="184" y="108" width="52" height="56" rx="0" />
         <text class="call" x="210" y="132" text-anchor="middle">17302</text>
-        <text class="call" x="210" y="148" text-anchor="middle">+ pre</text>
+        <text class="call" x="210" y="148" text-anchor="middle">+ PRE</text>
       </g>
       <text class="stamp" x="210" y="190" text-anchor="middle">5</text>
-      <rect class="box" x="242" y="126" width="28" height="20" rx="2" />
+      <rect class="box" x="242" y="126" width="28" height="20" rx="0" />
       <text class="stamp" x="256" y="190" text-anchor="middle">6</text>
       <path class="hose" d="M270 136 H298" />
       ${arr(298, 136)}
       <text class="stamp" x="284" y="190" text-anchor="middle">7</text>
 
       <g class="hot ${onCls("fuel-filter", active)}" data-part="fuel-filter">
-        <rect class="cover" x="300" y="112" width="36" height="48" rx="10" />
+        <rect class="cover" x="300" y="112" width="36" height="48" rx="0" />
         <text class="call" x="318" y="132" text-anchor="middle">Evil</text>
         <text class="call" x="318" y="146" text-anchor="middle">10µm</text>
       </g>
@@ -737,16 +766,18 @@ window.sketchSVG = function sketchSVG(systemId, activePart) {
   const useTune = systemId === "carb-tune" || (systemId === "engine" && activePart === "ss-carb-notes");
   const useFuel = !useTune && (systemId === "fuel" || (systemId === "engine" && fuelParts.includes(activePart)));
   const wide = systemId === "electrical";
-  BOX = { w: wide ? 720 : useFuel ? 740 : 640, h: useTune ? 460 : useFuel ? 290 : wide ? 460 : 420 };
+  BOX = { w: wide ? 760 : useFuel ? 780 : 680, h: useTune ? 480 : useFuel ? 300 : wide ? 480 : 440 };
   const draw = useTune ? SKETCH.carbTune : useFuel ? SKETCH.fuel : SKETCH[systemId];
   const inner = draw
     ? draw(activePart)
-    : `<text x="320" y="200" text-anchor="middle" class="call">No sketch for this system yet</text>`;
+    : `<text x="${BOX.w / 2}" y="${BOX.h / 2}" text-anchor="middle" class="call-empty">NO SKETCH FOR THIS SYSTEM YET</text>`;
   const w = BOX.w;
   const h = BOX.h;
   return `
-    <svg class="branch-map sketch-map" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet" role="img">
-      <rect class="paper" x="0" y="0" width="${w}" height="${h}" />
-      ${inner}
+    <svg class="branch-map sketch-map zo2" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet" role="img">
+      ${sketchDefs(w, h)}
+      <g class="sketch-body" clip-path="url(#zoStage)">
+        ${inner}
+      </g>
     </svg>`;
 };

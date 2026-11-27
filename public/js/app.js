@@ -866,7 +866,8 @@ function renderDiagram(systemId) {
     <div class="diagram">
       <div class="diagram-sheet">
         <aside class="diagram-key" aria-label="Parts on this sheet">
-          <div class="diagram-kicker">${esc(sys.name)}</div>
+          <div class="diagram-kicker">System</div>
+          <div class="diagram-sys-title">${esc(sys.name)}</div>
           ${key || `<p class="lede">No parts filed on this sheet.</p>`}
           <button type="button" class="ghost back-sketch" data-back>Back to the car</button>
         </aside>

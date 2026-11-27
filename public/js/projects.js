@@ -179,6 +179,7 @@ window.saveProjectCheck = function saveProjectCheck(id, step, on) {
   const row = all[id] || { checks: {}, note: "" };
   row.checks = row.checks || {};
   row.checks[step] = !!on;
+  row.updatedAt = new Date().toISOString();
   all[id] = row;
   writeProjectStore(all);
 };
@@ -187,6 +188,7 @@ window.saveProjectNote = function saveProjectNote(id, note) {
   const all = readProjectStore();
   const row = all[id] || { checks: {}, note: "" };
   row.note = note;
+  row.updatedAt = new Date().toISOString();
   all[id] = row;
   writeProjectStore(all);
 };

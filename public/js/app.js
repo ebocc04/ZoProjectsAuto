@@ -52,7 +52,11 @@ async function init() {
       e.preventDefault();
       $("#ask").focus();
     }
-    if (e.key === "Escape") closeLight();
+    if (e.key === "Escape") {
+      if ($("#lightbox")?.classList.contains("on")) closeLight();
+      else if (["project", "workbook", "guide", "catalog"].includes(state.view)) closeOverlay();
+      else if (state.view === "diagram") clearSelection();
+    }
   });
   $("#lightbox").addEventListener("click", closeLight);
   $("#askForm").addEventListener("submit", (e) => {
@@ -431,6 +435,7 @@ function renderStage() {
     }
     host.classList.remove("is-3d", "is-diagram");
     host.innerHTML = renderGuide();
+    bindCloseSheet(host);
     host.querySelectorAll(".chapter").forEach((el) => {
       el.addEventListener("click", () => {
         const ch = ZO.guide.chapters.find((c) => c.id === el.dataset.id);
@@ -478,6 +483,10 @@ window.setView = (v) => {
 };
 
 function openWorkbook() {
+  if (state.view === "workbook") {
+    closeOverlay();
+    return;
+  }
   state.view = "workbook";
   state.project = null;
   renderRail();
@@ -488,10 +497,11 @@ window.openWorkbook = openWorkbook;
 
 window.openCatalog = () => {
   if (state.view === "catalog") {
-    clearSelection();
+    closeOverlay();
     return;
   }
   state.view = "catalog";
+  state.project = null;
   state.part = null;
   renderRail();
   renderStage();
@@ -509,11 +519,7 @@ window.openCatalog = () => {
 
 window.openProject = (id, force) => {
   if (!force && state.view === "project" && state.project === id) {
-    state.view = "hero";
-    renderRail();
-    renderStage();
-    renderPanel(state.system);
-    showPhone("stage");
+    closeOverlay();
     return;
   }
   const job = (window.ZO_PROJECTS || []).find((p) => p.id === id);
@@ -534,9 +540,11 @@ function renderProject(id) {
   if (!job) return "";
   const prog = projectProgress(id);
   const parts = job.parts.map((pid) => ZO.parts.find((p) => p.id === pid)).filter(Boolean);
+  const done = projectDoneCount(id);
   return `
     <article class="project">
-      <div class="badge watch">Open · ${esc(ZO.systems.find((s) => s.id === job.system)?.name || "Project")}</div>
+      ${sheetChrome(job.title, `Project · ${done.n}/${done.total} tried`)}
+      <div class="badge watch">${esc(ZO.systems.find((s) => s.id === job.system)?.name || "Project")}</div>
       ${Array.isArray(job.photos) && job.photos.length
         ? `<div class="proj-photos">${job.photos
             .map(
@@ -586,10 +594,12 @@ function renderProject(id) {
 }
 
 function bindProject(host) {
+  bindCloseSheet(host);
   host.querySelectorAll("[data-step]").forEach((el) => {
     el.addEventListener("change", () => {
       saveProjectCheck(state.project, el.dataset.step, el.checked);
       el.closest(".step-item")?.classList.toggle("done", el.checked);
+      syncProjectToWorkbook(state.project);
       renderRail();
       renderJobStrip();
     });
@@ -606,7 +616,12 @@ function bindProject(host) {
   });
   const note = host.querySelector("#projnote");
   if (note) {
-    note.addEventListener("input", () => saveProjectNote(state.project, note.value));
+    let t;
+    note.addEventListener("input", () => {
+      saveProjectNote(state.project, note.value);
+      clearTimeout(t);
+      t = setTimeout(() => syncProjectToWorkbook(state.project), 600);
+    });
   }
 }
 
@@ -665,6 +680,7 @@ function renderCatalog() {
     .join("");
   return `
     <div class="catalog">
+      ${sheetChrome("Parts catalog", "Every known part")}
       <div class="cat-tools">
         <input id="catq" type="search" placeholder="Filter by part, vendor, or price…" value="${esc(state.catalogQ)}" />
         <div class="cat-chips">${chips}</div>
@@ -683,6 +699,7 @@ function refreshCatalogList(host) {
 }
 
 function bindCatalog(host) {
+  bindCloseSheet(host);
   const q = host.querySelector("#catq");
   if (q) {
     q.addEventListener("input", () => {
@@ -749,10 +766,11 @@ function bindCatalogCards(host) {
 
 window.openGuide = () => {
   if (state.view === "guide") {
-    clearSelection();
+    closeOverlay();
     return;
   }
   state.view = "guide";
+  state.project = null;
   renderRail();
   renderStage();
   showPhone("stage");
@@ -976,6 +994,7 @@ function renderGuide() {
   const g = ZO.guide;
   return `
     <div class="guide">
+      ${sheetChrome(g.title || "Build book", g.kicker || "Guide")}
       <div class="guide-note"><b>${g.title}.</b> ${g.note}</div>
       ${g.chapters
         .map(
@@ -1112,13 +1131,40 @@ function editForm(p) {
     </form>`;
 }
 
-const GH_REPO = "ebocc09/ZoProjectsAuto";
+const GH_REPO = "ebocc04/ZoProjectsAuto";
 const GH_FILE = "public/workbook.json";
 const TOKEN_KEY = "zo-github-token";
 const LOCAL_KEY = "zo-workbook";
+const PROJECT_WB_KEY = "projects";
+
+function closeOverlay() {
+  state.view = "hero";
+  state.project = null;
+  state.part = null;
+  state.editing = null;
+  renderRail();
+  renderStage();
+  renderPanel(state.system);
+  showPhone("stage");
+}
+window.closeOverlay = closeOverlay;
+
+function sheetChrome(title, kicker) {
+  return `<div class="sheet-bar">
+    <div>
+      <div class="diagram-kicker">${esc(kicker || "Sheet")}</div>
+      <h2 class="sheet-bar-title">${esc(title)}</h2>
+    </div>
+    <button type="button" class="btn-close-sheet" data-close-sheet>Close</button>
+  </div>`;
+}
+
+function bindCloseSheet(host) {
+  host.querySelector("[data-close-sheet]")?.addEventListener("click", () => closeOverlay());
+}
 
 function emptyWorkbook() {
-  return { updatedAt: null, vehicle: {}, systems: {}, parts: {}, log: [] };
+  return { updatedAt: null, vehicle: {}, systems: {}, parts: {}, projects: {}, log: [] };
 }
 
 function parseWorkbook(raw) {
@@ -1126,8 +1172,85 @@ function parseWorkbook(raw) {
   data.vehicle = data.vehicle || {};
   data.systems = data.systems || {};
   data.parts = data.parts || {};
+  data.projects = data.projects || {};
   data.log = Array.isArray(data.log) ? data.log : [];
   return data;
+}
+
+function syncProjectToWorkbook(id, opts = {}) {
+  if (!id || !workshop) return;
+  workshop = parseWorkbook(workshop);
+  const prog = projectProgress(id);
+  workshop.projects[id] = {
+    checks: prog.checks || {},
+    note: prog.note || "",
+    updatedAt: new Date().toISOString(),
+  };
+  workshop.updatedAt = workshop.projects[id].updatedAt;
+  rememberWorkbook();
+  if (!opts.silent) scheduleWorkbookPublish();
+}
+
+function hydrateProjectsFromWorkbook(ws) {
+  const remote = (ws && ws.projects) || {};
+  if (!Object.keys(remote).length) return;
+  try {
+    const all = JSON.parse(localStorage.getItem("zo-project-progress") || "{}");
+    Object.keys(remote).forEach((id) => {
+      const row = remote[id] || {};
+      const local = all[id] || { checks: {}, note: "" };
+      const localAt = Date.parse(local.updatedAt) || 0;
+      const remoteAt = Date.parse(row.updatedAt) || 0;
+      if (remoteAt >= localAt) {
+        all[id] = {
+          checks: row.checks || {},
+          note: row.note || "",
+          updatedAt: row.updatedAt || null,
+        };
+      }
+    });
+    localStorage.setItem("zo-project-progress", JSON.stringify(all));
+  } catch {
+    /* private mode */
+  }
+}
+
+let publishTimer = null;
+function scheduleWorkbookPublish() {
+  const token = localStorage.getItem(TOKEN_KEY) || "";
+  if (!token) {
+    state.workbookMsg = "Saved on this device. Add a GitHub token in Workbook to publish into the repo.";
+    return;
+  }
+  clearTimeout(publishTimer);
+  publishTimer = setTimeout(async () => {
+    try {
+      await pushWorkbookToGit(token);
+      state.workbookMsg = "Published to the repo. Pages will catch up in a minute.";
+    } catch (err) {
+      state.workbookMsg = "Saved here. GitHub said: " + (err.message || "could not write");
+    }
+    if (state.view === "workbook") renderStage();
+  }, 900);
+}
+
+async function publishWorkbookNow() {
+  const token = localStorage.getItem(TOKEN_KEY) || "";
+  if (!token) {
+    state.workbookMsg = "Paste a GitHub token below first — then Publish writes public/workbook.json on main.";
+    renderStage();
+    return;
+  }
+  state.workbookMsg = "Publishing…";
+  renderStage();
+  try {
+    (window.ZO_PROJECTS || []).forEach((job) => syncProjectToWorkbook(job.id, { silent: true }));
+    await pushWorkbookToGit(token);
+    state.workbookMsg = "Published to the repo. Site updates when Pages finishes.";
+  } catch (err) {
+    state.workbookMsg = "GitHub said: " + (err.message || "could not write the file");
+  }
+  renderStage();
 }
 
 function workbookTime(ws) {
@@ -1174,6 +1297,7 @@ async function loadWorkshop() {
   if (local) found.push(parseWorkbook(local));
   found.sort((a, b) => workbookTime(b) - workbookTime(a));
   workshop = found[0] || emptyWorkbook();
+  hydrateProjectsFromWorkbook(workshop);
   applyWorkshop(workshop);
 }
 
@@ -1243,6 +1367,14 @@ function mergeRemote(remote) {
   workshop.log.sort((a, b) => String(a.at).localeCompare(String(b.at)));
   Object.keys(remote.parts).forEach((id) => {
     if (!workshop.parts[id]) workshop.parts[id] = remote.parts[id];
+  });
+  workshop.projects = workshop.projects || {};
+  Object.keys(remote.projects || {}).forEach((id) => {
+    const local = workshop.projects[id];
+    const row = remote.projects[id];
+    const localAt = local ? Date.parse(local.updatedAt) || 0 : 0;
+    const remoteAt = row ? Date.parse(row.updatedAt) || 0 : 0;
+    if (!local || remoteAt >= localAt) workshop.projects[id] = row;
   });
 }
 
@@ -1438,11 +1570,12 @@ function renderWorkbook() {
         .join("")
     : `<p class="lede">No notes yet. Save one from a part and it shows up here.</p>`;
   return `<div class="workbook">
+    ${sheetChrome("Workbook", "Save · publish")}
     <h2>Git</h2>
     <p class="lede">${
       hasToken
-        ? "A token is saved in this browser. The next note commits public/workbook.json on main. The token never goes into the repo."
-        : "Paste a GitHub token with contents access to ZoProjectsAuto. It stays in this browser. Without it, notes stay on this phone."
+        ? "Token is in this browser. Publish writes public/workbook.json on ebocc04/ZoProjectsAuto (main). Notes and project checklists go with it."
+        : "Paste a GitHub token with Contents access to ebocc04/ZoProjectsAuto. It stays in this browser. Without it, notes stay on this device only."
     }</p>
     ${state.workbookMsg ? `<p class="hint-inline">${esc(state.workbookMsg)}</p>` : ""}
     <form class="token-form" id="tokenform">
@@ -1451,6 +1584,7 @@ function renderWorkbook() {
       </label>
       <button type="submit">Save token</button>
       ${hasToken ? `<button type="button" id="cleartoken">Clear</button>` : ""}
+      <button type="button" id="publishnow" class="btn-publish">Publish now</button>
     </form>
     <h2>Changes · ${notes.length}</h2>
     ${rows}
@@ -1458,12 +1592,13 @@ function renderWorkbook() {
 }
 
 function bindWorkbook(host) {
+  bindCloseSheet(host);
   host.querySelector("#tokenform")?.addEventListener("submit", (e) => {
     e.preventDefault();
     const value = String(new FormData(e.target).get("token") || "").trim();
     if (!value) return;
     localStorage.setItem(TOKEN_KEY, value);
-    state.workbookMsg = "Token saved in this browser. The next note writes the workbook into the repo.";
+    state.workbookMsg = "Token saved. Hit Publish now (or save a note) to write the workbook into the repo.";
     renderStage();
   });
   host.querySelector("#cleartoken")?.addEventListener("click", () => {
@@ -1471,6 +1606,7 @@ function bindWorkbook(host) {
     state.workbookMsg = "Token cleared from this browser.";
     renderStage();
   });
+  host.querySelector("#publishnow")?.addEventListener("click", () => publishWorkbookNow());
 }
 
 function uniqueEvidence(parts) {

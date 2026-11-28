@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-11-28T02:03:20.101Z",
+  "updatedAt": "2026-11-28T02:08:10.187Z",
   "projectDefs": {
     "brake-lock": {
       "id": "brake-lock",
       "title": "Brake lockup",
       "system": "brakes",
       "summary": "The brakes are locked. The car has been sitting, and the tires and wishbone poly have already dried out.",
-      "status": "open",
+      "status": "closed",
       "custom": false,
       "stockOverride": true,
       "why": [
@@ -53,7 +53,16 @@
       ],
       "whyEdited": true,
       "stepsEdited": true,
-      "updatedAt": "2026-11-28T02:03:20.100Z"
+      "updatedAt": "2026-11-28T02:08:10.187Z"
+    },
+    "carb-flood": {
+      "id": "carb-flood",
+      "title": "Carb floods",
+      "system": "engine",
+      "status": "closed",
+      "custom": false,
+      "stockOverride": true,
+      "updatedAt": "2026-11-28T02:08:10.187Z"
     }
   },
   "projects": {
@@ -74,8 +83,15 @@
           "text": "Test notes"
         }
       ],
-      "status": "open",
-      "updatedAt": "2026-11-28T02:03:20.101Z"
+      "status": "closed",
+      "updatedAt": "2026-11-28T02:08:10.187Z"
+    },
+    "carb-flood": {
+      "checks": {},
+      "note": "",
+      "notes": [],
+      "status": "closed",
+      "updatedAt": "2026-11-28T02:08:10.187Z"
     }
   },
   "vehicle": {

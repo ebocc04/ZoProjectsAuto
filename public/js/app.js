@@ -827,7 +827,7 @@ function renderProject(id) {
         <div class="sheet-actions">
           ${editing
             ? `<button type="button" class="btn-publish" data-save-project>Save project</button>
-          <button type="button" class="btn-project-status" data-cancel-edit>Done</button>`
+          <button type="button" class="btn-project-status" data-cancel-edit>Cancel</button>`
             : `<button type="button" class="btn-project-status" data-toggle-edit>Edit project</button>`}
           <button type="button" class="btn-project-status" data-project-status="${st === "closed" ? "open" : "closed"}">${st === "closed" ? "Reopen" : "Mark closed"}</button>
           <button type="button" class="btn-close-sheet" data-close-sheet>Close</button>
@@ -883,7 +883,7 @@ function renderProject(id) {
         <button type="button" class="btn-project-status" data-add-step>Add procedure</button>
         <div class="sheet-actions" style="margin-top:12px">
           <button type="button" class="btn-publish" data-save-project>Save project</button>
-          <button type="button" class="btn-project-status" data-cancel-edit>Done</button>
+          <button type="button" class="btn-project-status" data-cancel-edit>Cancel</button>
         </div>
       </div>`
         : `${job.summary ? `<p class="lede">${esc(job.summary)}</p>` : ""}
@@ -1111,19 +1111,20 @@ function bindProject(host) {
     state.projectEdit = true;
     renderStage();
   });
-  const runSaveProject = (e) => {
-    e?.preventDefault?.();
-    saveOpenProject(host).catch((err) => {
-      const msg = host.querySelector("#projeditmsg");
-      if (msg) msg.textContent = "Save failed: " + (err.message || "unknown error");
-    });
-  };
-  // Close editor = save (same as Save project). Edits only stick when saved.
   host.querySelectorAll("[data-cancel-edit]").forEach((btn) => {
-    btn.addEventListener("click", runSaveProject);
+    btn.addEventListener("click", () => {
+      state.projectEdit = false;
+      renderStage();
+    });
   });
   host.querySelectorAll("[data-save-project]").forEach((btn) => {
-    btn.addEventListener("click", runSaveProject);
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      saveOpenProject(host).catch((err) => {
+        const msg = host.querySelector("#projeditmsg");
+        if (msg) msg.textContent = "Save failed: " + (err.message || "unknown error");
+      });
+    });
   });
   host.querySelector("[data-project-status]")?.addEventListener("click", (e) => {
     const next = e.currentTarget.dataset.projectStatus === "closed" ? "closed" : "open";

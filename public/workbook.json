@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-27T20:52:55.747Z",
+  "updatedAt": "2026-11-28T02:01:29.543Z",
   "projectDefs": {
     "brake-lock": {
       "id": "brake-lock",
@@ -11,6 +11,10 @@
       "stockOverride": true,
       "why": [
         {
+          "title": "A hose that lets fluid out and not back",
+          "body": "The line on the receipts is hard line: 3/16 steel 91031810, AN3 stainless 91031840, tees, and a 10 mm banjo kit 6172960. No rubber brake hose was bought on these tickets. If you find one on the car, a collapsed hose is the usual “one pedal stroke and it stays locked” failure. Cracking the bleeder frees that wheel. The next pedal stroke locks it again."
+        },
+        {
           "title": "A handbrake left on",
           "body": "No handbrake cable is on these sheets. If one was fitted later and left applied, the shoes seize on through a sit. Look for it before you pull the master off."
         }
@@ -19,7 +23,7 @@
         {
           "id": "which",
           "title": "Find which wheels will not turn",
-          "body": "Leave it off the road. Jack it and turn each wheel by hand. Write down the locked ones. The two 37625 cylinders are one axle ΓÇö find that axle first. The other axle is not on a receipt, so note what is actually out there (cylinder, caliper, or nothing hydraulic)."
+          "body": "Leave it off the road. Jack it and turn each wheel by hand. Write down the locked ones. The two 37625 cylinders are one axle — find that axle first. The other axle is not on a receipt, so note what is actually out there (cylinder, caliper, or nothing hydraulic)."
         },
         {
           "id": "pedal",
@@ -34,7 +38,7 @@
         {
           "id": "drum",
           "title": "Pull the drum on a locked cylinder wheel",
-          "body": "If the piston will not go back in, that 37625 cup has dried to the bore. If the piston moves and the shoe is rusted to the drum, free the shoe ΓÇö the cylinder may still be usable. Bore size is not on the Burton ticket."
+          "body": "If the piston will not go back in, that 37625 cup has dried to the bore. If the piston moves and the shoe is rusted to the drum, free the shoe — the cylinder may still be usable. Bore size is not on the Burton ticket."
         },
         {
           "id": "master",
@@ -49,7 +53,7 @@
       ],
       "whyEdited": true,
       "stepsEdited": true,
-      "updatedAt": "2026-11-27T20:52:55.747Z"
+      "updatedAt": "2026-11-28T02:01:29.543Z"
     }
   },
   "projects": {
@@ -71,7 +75,7 @@
         }
       ],
       "status": "open",
-      "updatedAt": "2026-11-27T20:52:55.747Z"
+      "updatedAt": "2026-11-28T02:01:29.543Z"
     }
   },
   "vehicle": {
@@ -87,7 +91,7 @@
     },
     "brakes": {
       "notes": [
-        "Front calipers read on the car. Passenger/right GM 19141004 (ACDelco 18FR755). Driver/left GM 19141005 (ACDelco 18FR756). Single piston, S10 1983ΓÇô1997. 19141914 is a rear number and is not these. Not on an invoice."
+        "Front calipers read on the car. Passenger/right GM 19141004 (ACDelco 18FR755). Driver/left GM 19141005 (ACDelco 18FR756). Single piston, S10 1983–1997. 19141914 is a rear number and is not these. Not on an invoice."
       ]
     },
     "steering": {
@@ -97,7 +101,7 @@
     },
     "cooling": {
       "notes": [
-        "Official solution. Gates Green Stripe Vulco-Flex 26502, 1-3/4 both ends ├ù 16-1/2 in. Perfect match for the burst radiator-to-block hose. O'Reilly https://www.oreillyauto.com/detail/c/green-stripe-vulco-flex/gates-green-stripe-vulco-flex-coolant-hose/gaa7/26502 Earlier 1-1/2 flex, molded SKUs, elbows, and the 1-1/2 ├ù 1-3/4 step were failed research. Not bought yet.",
+        "Official solution. Gates Green Stripe Vulco-Flex 26502, 1-3/4 both ends × 16-1/2 in. Perfect match for the burst radiator-to-block hose. O'Reilly https://www.oreillyauto.com/detail/c/green-stripe-vulco-flex/gates-green-stripe-vulco-flex-coolant-hose/gaa7/26502 Earlier 1-1/2 flex, molded SKUs, elbows, and the 1-1/2 × 1-3/4 step were failed research. Not bought yet.",
         "Thermostat kit is on the 9 Nov 2026 buy list: Sierra 18-3650 / NAPA SME183650.",
         "No full housing-plus-all-hoses street kit. Marine housing is 861493A07 / Sierra 18-1910. Pump hose 18-70931 is boat. Radiator hose stays 26502.",
         "Opened 9 Nov 2026. No thermostat in the housing. Hollow, straight into the engine. 18-3650 is not the lock.",
@@ -116,42 +120,42 @@
         "Enzo 9 Nov 2026: after a few minutes of driving, fuel spills from the carburetor, idle dies unless you keep giving it throttle, then it shuts off. Tag not read.",
         "Enzo: two S&S carbs, custom on the 181. Easy path: measure pressure, Holley 12-804 if high, needle 11-2195 and seat 11-2465 both sides.",
         "Enzo 10 Nov 2026: previous owner took the electric pump off. Mechanical (engine-driven) pump now, not a hand lever.",
-        "Enzo 10 Nov 2026: car starts. Regulator at 2 psi, leak fixed. Tune both Super E/G the same. IMG_5936 / 5937: idle mixture 1-1/4 turns out, idle speed 1/2 turn from catch, accel 2 turns out. Enrichment down on both after start. 900ΓÇô1100 rpm is idle. Do not blip.",
-        "Enzo 10 Nov 2026: current carb screws are not the print baseline ΓÇö tweaked earlier while chasing other problems. Overheat then was no cooling fan; fan is on now. Do not mix that in. Reset both carbs to the print numbers, then judge idle and spill.",
+        "Enzo 10 Nov 2026: car starts. Regulator at 2 psi, leak fixed. Tune both Super E/G the same. IMG_5936 / 5937: idle mixture 1-1/4 turns out, idle speed 1/2 turn from catch, accel 2 turns out. Enrichment down on both after start. 900–1100 rpm is idle. Do not blip.",
+        "Enzo 10 Nov 2026: current carb screws are not the print baseline — tweaked earlier while chasing other problems. Overheat then was no cooling fan; fan is on now. Do not mix that in. Reset both carbs to the print numbers, then judge idle and spill.",
         "Enzo 10 Nov 2026 night: 1-1/4 is mixture (side screw) only, not idle speed. 5-1/4 turns of idle speed started at 3k and held. Later ~2k cold, no choke, no blip, exhaust pop, then rpm dropped and it died. Letting it cool.",
-        "Idle held at about 1.5k on 1-3/4 mixture with the choke down. Stopped ΓÇö valve cover gasket leaking oil, a little smoke. New gasket due 11 Nov 2026. Next: gasket on, then lower idle speed toward 900ΓÇô1100. Leave mixture at 1-3/4.",
-        "Enzo 12 Nov 2026: 2 psi starved the bowls (dry plugs, no squirt). 4 psi started it. Running 3 psi, held about 1.5k at 1-3/4. Exhaust crack was lean. First cork gasket wept after a short run. Cover kept. OΓÇÖReilly Fel-Pro 17900 cork-rubber going on ΓÇö same 153/181 as Sierra 18-0347 / GM 14096154. RTV layer on the cover flange and edges because the lid is old. No red thread locker. 40 in-lb, not 40 ft-lb.",
+        "Idle held at about 1.5k on 1-3/4 mixture with the choke down. Stopped — valve cover gasket leaking oil, a little smoke. New gasket due 11 Nov 2026. Next: gasket on, then lower idle speed toward 900–1100. Leave mixture at 1-3/4.",
+        "Enzo 12 Nov 2026: 2 psi starved the bowls (dry plugs, no squirt). 4 psi started it. Running 3 psi, held about 1.5k at 1-3/4. Exhaust crack was lean. First cork gasket wept after a short run. Cover kept. O’Reilly Fel-Pro 17900 cork-rubber going on — same 153/181 as Sierra 18-0347 / GM 14096154. RTV layer on the cover flange and edges because the lid is old. No red thread locker. 40 in-lb, not 40 ft-lb.",
         "Enzo 12 Nov 2026 night: cold, 3 psi, B up, died with pops at 1-3/4. Out 1/4 to 2 turns both. Fired, held 1.5k, one crack then ran. Leave A there. Do not open C.",
-        "Enzo 12 Nov 2026 night: idle about 1.3k, targeting 1k. Sounds good. Smoke from the exhaust-manifold flange ΓÇö that spot is blacker, gasket thin, old RTV cooking. Do not blob more silicone. Snug the nuts cold. Muffler cement is the no-pull band-aid. No exhaust-gasket PN on paperwork.",
+        "Enzo 12 Nov 2026 night: idle about 1.3k, targeting 1k. Sounds good. Smoke from the exhaust-manifold flange — that spot is blacker, gasket thin, old RTV cooking. Do not blob more silicone. Snug the nuts cold. Muffler cement is the no-pull band-aid. No exhaust-gasket PN on paperwork.",
         "Enzo 12 Nov 2026 night IMG_6228: Super Tach II on 1. Dipped to about 950. Two pops, stayed running. A 2 turns, 3 psi. Leave A and C.",
-        "Enzo 13 Nov 2026: drove low speed, idle held ~1k. One hot stop: pops, rpm under 1k, recovered. Next fuel test 3.5 psi. Gasket leaking sides and rear ΓÇö redo dry, reuse 17900.",
+        "Enzo 13 Nov 2026: drove low speed, idle held ~1k. One hot stop: pops, rpm under 1k, recovered. Next fuel test 3.5 psi. Gasket leaking sides and rear — redo dry, reuse 17900.",
         "Enzo 13 Nov 2026: 3.5 psi held stop idle after a drive. Two cracks, kept running. Restart dip is bowls filling. Leave 3.5. Do not go to 4.",
         "Enzo 13 Nov 2026 road test: no oil leak, no overheat. Floods moments after driving at 3.5 psi. Clears only at ~5k. Coming down dies rich / choking. Needles 11-2195 / seats 11-2465 / o-ring 50-8009 both. Leave A and C.",
         "Enzo 13 Nov 2026: transmission is an S10 5-speed. Case SKU not read. Upshifts fine; down into 2/1 often walls while moving; 1st/2nd at a stop go in. Clutch and linkage first.",
         "Flood history: sticky float ~2 mm; bowls replaced with 11-2388P x2. Overflow hose 0.120 in ID x 0.250 in OD (19-0262-S / 27369-76).",
-        "Bowl assemblies replaced with S&S 11-2388P x2 (full bowl). Sticky float was ~2 mm. Missing accel-pump pin on one carb and O-rings on both ΓÇö addressed at install. Overflow hose is 0.120 in ID x 0.250 in OD (19-0262-S / 27369-76). Overflow is not bypass.",
+        "Bowl assemblies replaced with S&S 11-2388P x2 (full bowl). Sticky float was ~2 mm. Missing accel-pump pin on one carb and O-rings on both — addressed at install. Overflow hose is 0.120 in ID x 0.250 in OD (19-0262-S / 27369-76). Overflow is not bypass.",
         "Fel-Pro 17900 cork road-test dry / OK after the reseat. Do not buy a second gasket or a kei cover.",
-        "Starter bolt shear on the 181: Chevy starter uses 3/8-16 into the block with ~1/4 in knurl pilot before the threads. Pilot must be cut/reamed clean before chasing threads. Cutaway logged at public/starter-bolt-hole.html. MerCruiser 181 / Chevy 181 ΓÇö not an S10 engine; Iron Duke is a different donor path.",
-        "Gearbox confirmed S10 5-speed. Case SKU still unread ΓÇö need a case tag photo before ordering anything gearbox-side."
+        "Starter bolt shear on the 181: Chevy starter uses 3/8-16 into the block with ~1/4 in knurl pilot before the threads. Pilot must be cut/reamed clean before chasing threads. Cutaway logged at public/starter-bolt-hole.html. MerCruiser 181 / Chevy 181 — not an S10 engine; Iron Duke is a different donor path.",
+        "Gearbox confirmed S10 5-speed. Case SKU still unread — need a case tag photo before ordering anything gearbox-side."
       ]
     },
     "fuel": {
       "notes": [
-        "AN6 fuel redo locked. Tank bung measured 1/4 in NPT (thread OD ~13.70 mm). Old hard line OD ~8 mm ~ 5/16 in. Top bung + dip tube to floor; Edelbrock 17302 gravity-fed ΓÇö mount pump below fuel level, short primed inlet (siphon path). Path: tank 1/4 NPT->-6 -> PTFE -> Chase 5/16->-6 -> 17302 -> Chase -> PTFE -> Evil Energy 10 um inline (-6) -> firewall -> 3/8 NPT->-6 -> single-outlet 1-4 psi reg set ~2.5-3 -> 3/8 NPT->-6 -> PTFE -> -6 Y -> -6->barb + short rubber -> Super E/G #7. Cap/block mechanical pump when electric is on. Sheet: public/fuel-an6-redo.html.",
-        "HAVE on the AN6 path: Evil Energy PTFE -6 kit B0CQT1S1X8 (E10 OK ΓÇö do not use CPE nylon kit), Chase Bays 5/16->-6 x2, Edelbrock 17302 (4-7 psi, 38 GPH, 5/16 barbs + screw-on prefilter; diesel SKU, gas twin 17301), Evil Energy 10 um AN6 inline filter + -6 adapters, 1/4 NPT->-6 tank adapter. Rejected: Evil Energy 75 psi deadhead pump; CPE kit for pump gas.",
+        "AN6 fuel redo locked. Tank bung measured 1/4 in NPT (thread OD ~13.70 mm). Old hard line OD ~8 mm ~ 5/16 in. Top bung + dip tube to floor; Edelbrock 17302 gravity-fed — mount pump below fuel level, short primed inlet (siphon path). Path: tank 1/4 NPT->-6 -> PTFE -> Chase 5/16->-6 -> 17302 -> Chase -> PTFE -> Evil Energy 10 um inline (-6) -> firewall -> 3/8 NPT->-6 -> single-outlet 1-4 psi reg set ~2.5-3 -> 3/8 NPT->-6 -> PTFE -> -6 Y -> -6->barb + short rubber -> Super E/G #7. Cap/block mechanical pump when electric is on. Sheet: public/fuel-an6-redo.html.",
+        "HAVE on the AN6 path: Evil Energy PTFE -6 kit B0CQT1S1X8 (E10 OK — do not use CPE nylon kit), Chase Bays 5/16->-6 x2, Edelbrock 17302 (4-7 psi, 38 GPH, 5/16 barbs + screw-on prefilter; diesel SKU, gas twin 17301), Evil Energy 10 um AN6 inline filter + -6 adapters, 1/4 NPT->-6 tank adapter. Rejected: Evil Energy 75 psi deadhead pump; CPE kit for pump gas.",
         "AN6 redo HAVE: PTFE B0CQT1S1X8, Chase 5/16->-6 x2, Edelbrock 17302 + prefilter, Evil Energy 10 um -6 filter, 1/4 NPT->-6 tank adapter. Reg target ~2.5-3 psi. Cap mechanical pump when electric is live."
       ]
     },
     "driveline": {
       "notes": [
-        "Clutch incomplete release ΓÇö grind in reverse and on downshifts. Bleed and adjust first; do not chase air noise. Throttle sticky return was mechanical ΓÇö return spring + free linkage.",
-        "Clutch incomplete release (grind reverse + downshifts) ΓÇö bleed/adjust first. Throttle return spring + free linkage."
+        "Clutch incomplete release — grind in reverse and on downshifts. Bleed and adjust first; do not chase air noise. Throttle sticky return was mechanical — return spring + free linkage.",
+        "Clutch incomplete release (grind reverse + downshifts) — bleed/adjust first. Throttle return spring + free linkage."
       ]
     },
     "electrical": {
       "notes": [
-        "Cracked plug wire can arc to ground ΓÇö fire risk with fuel vapor. Replace the whole set. Stamp GMC 907901 did not resolve as wires (Monroe strut). Closest store hit Duralast 9079. Match HEI vs EST + lengths for the 181 (marine EST: Quicksilver 84-816761Q14 / Sierra 18-8833-1).",
-        "Cracked plug wire fire risk with fuel vapor ΓÇö replace whole set. GMC 907901 is not wires."
+        "Cracked plug wire can arc to ground — fire risk with fuel vapor. Replace the whole set. Stamp GMC 907901 did not resolve as wires (Monroe strut). Closest store hit Duralast 9079. Match HEI vs EST + lengths for the 181 (marine EST: Quicksilver 84-816761Q14 / Sierra 18-8833-1).",
+        "Cracked plug wire fire risk with fuel vapor — replace whole set. GMC 907901 is not wires."
       ]
     },
     "body": {
@@ -183,13 +187,13 @@
       ],
       "pn": "H350A / 28594",
       "status": "replace",
-      "sheet": "3/8 ├ù ~4 in",
+      "sheet": "3/8 × ~4 in",
       "spec": {
-        "On sheet": "3/8 ├ù ~4 in",
-        "This one": "Two ~4 in stubs of 3/8 fuel hose on the Wix 33003 barbs. No packaged 4 in SKU. Ask NAPA for 1 ft of 3/8 off the reel ΓÇö NAPA H350A Barricade MPI, priced per foot. Cut two 4 in pieces. https://www.napaonline.com/en/p/NBHH350A",
+        "On sheet": "3/8 × ~4 in",
+        "This one": "Two ~4 in stubs of 3/8 fuel hose on the Wix 33003 barbs. No packaged 4 in SKU. Ask NAPA for 1 ft of 3/8 off the reel — NAPA H350A Barricade MPI, priced per foot. Cut two 4 in pieces. https://www.napaonline.com/en/p/NBHH350A",
         "Also": "Same 3/8 cut from Gates 27004 / NAPA H-177 at the counter if they have the reel. H-172 2 ft pegboard is more than needed.",
         "Line size": "Enzo: the main fuel line is a bit smaller than 3/8. NAPA H-176 catalogs as 5/16 in, ID .3125. Leftover H-176 can cover the 5/16 side.",
-        "Step": "Join 3/8 stubs to 5/16 hose with Gates 28594, 5/16ΓÇô3/8 nylon reducer. Two, in and out. O'Reilly: https://www.oreillyauto.com/detail/c/gates/gates-5-16-3-8-inch-hose-connector/gat0/28594",
+        "Step": "Join 3/8 stubs to 5/16 hose with Gates 28594, 5/16–3/8 nylon reducer. Two, in and out. O'Reilly: https://www.oreillyauto.com/detail/c/gates/gates-5-16-3-8-inch-hose-connector/gat0/28594",
         "If 1/4": "Speedway 91011429-10 on the 2010 AN ticket is 1/4 in aluminum. Measure the hard line before buying 28594.",
         "Not": "Not a 4 in packaged hose. Not the 2 ft H-172 pegboard. Not Wix 33033. Not stretching 5/16 onto a 3/8 barb."
       }
@@ -201,24 +205,24 @@
         "Enzo 10 Nov 2026: previous owner took the electric pump off. Mechanical (engine-driven) pump now. No pump SKU on a ticket.",
         "Re-read folder prints 10 Nov 2026. IMG_5937 labels #7 Fuel Inlet on the bowl. Circled on IMG_5949: 11-2195, 11-2465, and o-ring 50-8009."
       ],
-      "pn": "2├ù S&S Super E/G",
+      "pn": "2× S&S Super E/G",
       "name": "Carburetors",
       "status": "replace",
-      "sheet": "2├ù S&S ┬╖ floods",
+      "sheet": "2× S&S · floods",
       "spec": {
-        "On sheet": "2├ù S&S ┬╖ floods",
+        "On sheet": "2× S&S · floods",
         "This one": "Enzo 9 Nov 2026. Two S&S carbs, custom on the 181. Drives a few minutes, then fuel spills, idle dies unless you keep giving it throttle, then it shuts off. Look for E or G cast under S&S SUPER on each body. Super E is 1-7/8 in, Super G is 2-1/16 in.",
         "Means": "Bowls overfilling. S&S Super E/G are Harley shorty carbs. They were built for a petcock, not a car pump. Extra fuel dumps into the intake so idle goes full rich. Throttle adds air until the overflow wins.",
-        "Pump": "Enzo 10 Nov 2026: previous owner took the electric pump off. The car is on a mechanical pump ΓÇö cam-driven by the engine, not a hand lever. No pump SKU on any ticket. Do not lock a marine mechanical-pump number until the tag is read.",
+        "Pump": "Enzo 10 Nov 2026: previous owner took the electric pump off. The car is on a mechanical pump — cam-driven by the engine, not a hand lever. No pump SKU on any ticket. Do not lock a marine mechanical-pump number until the tag is read.",
         "Line": "Enzo 10 Nov 2026: one fuel line splits into two right at the carbs. Regulator goes on that single line after the filter, before the tee.",
         "Inlet on paper": "IMG_5937 (R SIDE) labels #7 Fuel Inlet. It is the brass barb on the float bowl. Fuel hose clamps onto it. Do not open the bowl to measure pressure. Also on that page: #6 Overflow Tube Fitting, #8 Bowl Vent Hole, #9 Bowl Plug.",
-        "Easy": "Keep them. Do not rip the custom manifold off for a Rochester. First: measure fuel pressure with the engine running. Tee a gauge into the hose that feeds #7 Fuel Inlet. A mechanical pump does not run key-on / engine-off. Shop practice on Super E/G is about 1.5ΓÇô2 psi. A typical carb mechanical pump is 4ΓÇô7 psi, still too much for these Harley needles. Taking the electric off does not fix the flood by itself. Holley 12-804 is 1ΓÇô4 psi, two outlets (one per carb), page $51.95, preset 2.8 ΓÇö turn it down. Inlet to that regulator is limited to 7 psi. A stock mechanical carb pump is usually in that band; if the reading is hotter, 12-804 is the wrong style. https://www.holley.com/products/fuel_systems/fuel_pumps_regulators_and_filters/regulators/carbureted_regulators/parts/12-804",
+        "Easy": "Keep them. Do not rip the custom manifold off for a Rochester. First: measure fuel pressure with the engine running. Tee a gauge into the hose that feeds #7 Fuel Inlet. A mechanical pump does not run key-on / engine-off. Shop practice on Super E/G is about 1.5–2 psi. A typical carb mechanical pump is 4–7 psi, still too much for these Harley needles. Taking the electric off does not fix the flood by itself. Holley 12-804 is 1–4 psi, two outlets (one per carb), page $51.95, preset 2.8 — turn it down. Inlet to that regulator is limited to 7 psi. A stock mechanical carb pump is usually in that band; if the reading is hotter, 12-804 is the wrong style. https://www.holley.com/products/fuel_systems/fuel_pumps_regulators_and_filters/regulators/carbureted_regulators/parts/12-804",
         "Needle": "S&S 11-2195, already circled on IMG_5949. Fits Super E and G. Page $19.95. Need two. https://autoplicity.com/8595253-ss-cycle-float-needle",
         "Seat": "S&S 11-2465 .160 in inlet seat, already circled on IMG_5949. Fits Super E and G with 11-2195. Page $18.95. Need two. https://www.sscycle.com/shop-by-products/replacement-parts/carburetor-replacement-parts/",
         "O-ring": "Seat/bowl plug o-ring 50-8009 is also circled on IMG_5949. Replace it when the seat comes out.",
-        "Float": "S&S 11-2187 on the same parts list. Shake both ΓÇö if it sloshes, replace. Page $26.95 each. S&S sheet: top of float 1/8ΓÇô3/16 in below the bowl gasket surface with the needle spring compressed.",
-        "Enrichment": "Big red lever on each carb ΓÇö not the long red bar. Up to start. Down once it is running. If a lever stays up while hot, it stays rich.",
-        "Tune": "Mixture A is 2 turns out on both. Leave A. C at ~1k. Regulator was 3.5 for stop idle. Road test 13 Nov: floods moments after driving at 3.5 ΓÇö clears only at ~5k, then dies rich coming down. That is needles overpowered, not mixture. Do not open C. Do not go to 4. Next: 11-2195 / 11-2465 / 50-8009 both carbs.",
+        "Float": "S&S 11-2187 on the same parts list. Shake both — if it sloshes, replace. Page $26.95 each. S&S sheet: top of float 1/8–3/16 in below the bowl gasket surface with the needle spring compressed.",
+        "Enrichment": "Big red lever on each carb — not the long red bar. Up to start. Down once it is running. If a lever stays up while hot, it stays rich.",
+        "Tune": "Mixture A is 2 turns out on both. Leave A. C at ~1k. Regulator was 3.5 for stop idle. Road test 13 Nov: floods moments after driving at 3.5 — clears only at ~5k, then dies rich coming down. That is needles overpowered, not mixture. Do not open C. Do not go to 4. Next: 11-2195 / 11-2465 / 50-8009 both carbs.",
         "Not easy": "One marine Rochester 2-barrel is the stock 181 carb. That needs the original intake back. Custom dual S&S manifold means that is not a bolt-off/bolt-on.",
         "Not": "Not an electric pump. Not a locked mechanical pump SKU. Not a locked Rochester / Mercarb / Weber. Not Wix 33003 causing a spill out of the bowl. S&S racing seat 11-2466 is not the circled 11-2465."
       }
@@ -244,18 +248,18 @@
       "notes": [
         "On the 9 Nov 2026 buy list with the fuel filter and thermostat kit. Sierra 18-0347 / NAPA SME180347. https://www.napaonline.com/en/p/SME180347",
         "Old gasket is leaking oil and smoking a little. Stopped the run. New gasket due 11 Nov 2026. Do not run it until that is on.",
-        "Enzo 12 Nov 2026: OΓÇÖReilly Fel-Pro 17900 cork-rubber going on. 11 Nov gasket was not torn ΓÇö extra precaution. Cover kept. 40 in-lb, no red locker. RTV layer on the cover flange and edges because the lid is old.",
+        "Enzo 12 Nov 2026: O’Reilly Fel-Pro 17900 cork-rubber going on. 11 Nov gasket was not torn — extra precaution. Cover kept. 40 in-lb, no red locker. RTV layer on the cover flange and edges because the lid is old.",
         "Enzo 12 Nov 2026 night: still weeps oil at the back of the cover only. Front rail dry. Idle held at 1.5k / 2 turns / 3 psi.",
-        "Enzo 12 Nov 2026 night: gasket fixed. Rear weep stopped. Next: nibble C toward 900ΓÇô1100. A stays 2 turns. 3 psi.",
+        "Enzo 12 Nov 2026 night: gasket fixed. Rear weep stopped. Next: nibble C toward 900–1100. A stays 2 turns. 3 psi.",
         "Enzo 13 Nov 2026: after the drive, leaking sides and rear. Reuse Fel-Pro 17900. Install clean and dry. Pea of RTV at the four head corners only. 40 in-lb, re-snug after a heat cycle. No PermaDry for this 181.",
         "Enzo 13 Nov 2026 road test: no oil leak at the cover."
       ],
       "pn": "17900",
       "status": "ok",
-      "sheet": "17900 ┬╖ 18-0347",
+      "sheet": "17900 · 18-0347",
       "spec": {
-        "On sheet": "17900 ┬╖ 18-0347",
-        "This one": "Fel-Pro Marine 17900 cork-rubber on the car 12 Nov 2026, from OΓÇÖReilly. Same 153/181 gasket as Sierra 18-0347 / NAPA SME180347 / GM 14096154. Cork bits in a rubber binder ΓÇö not a molded silicone lid. NAPA FPG17900: https://www.napaonline.com/en/p/FPG17900",
+        "On sheet": "17900 · 18-0347",
+        "This one": "Fel-Pro Marine 17900 cork-rubber on the car 12 Nov 2026, from O’Reilly. Same 153/181 gasket as Sierra 18-0347 / NAPA SME180347 / GM 14096154. Cork bits in a rubber binder — not a molded silicone lid. NAPA FPG17900: https://www.napaonline.com/en/p/FPG17900",
         "OEM": "Mercury 27-52145, 27-806452, 27-851040, 27-34041. OMC 913277 / 912981 / 3852693. Volvo Penta 3852693. GLM 32210. Fel-Pro Marine 17900.",
         "GM analog": "Marine Engine Depot lists authentic GM 14096154 for the 181 / 3.0L valve cover. https://marineenginedepot.com/gasket-181-30l-valve-cover-authentic-gm",
         "2010 set": "DET59565AS on eBasicPower 82085 is the old 2.5/3.0L set, $30.95. That invoice is not this dedicated gasket.",
@@ -265,7 +269,7 @@
     },
     "thermostat": {
       "notes": [
-        "On the 9 Nov 2026 buy list with the fuel filter and cover gasket. Sierra 18-3650 / NAPA SME183650 140┬░F kit. https://www.napaonline.com/en/p/SME183650 Not bought yet.",
+        "On the 9 Nov 2026 buy list with the fuel filter and cover gasket. Sierra 18-3650 / NAPA SME183650 140°F kit. https://www.napaonline.com/en/p/SME183650 Not bought yet.",
         "Housing kit Mercury 861493A07 / Sierra 18-1910 is the cast marine housing, not a bolt-on with all hoses. Pump hose 18-70931 is boat. This car's radiator hose is 26502. Look at this housing first. Not bought.",
         "Opened 9 Nov 2026. No thermostat. Housing hollow, straight into the engine. 18-3650 marine analog is not this housing. Measure the seat.",
         "Housing inside is corroded. Replace it. Sierra 18-1910 / Mercury 861493A07 if marine bosses. Barr MC-29-47587 lower only. Gasket 18-0164. Neck must take 26502. Not bought.",
@@ -274,19 +278,19 @@
         "Same coolant in the iron jackets. Scale likely. Not a dead block. Light down the outlet, flush, see what comes out.",
         "Enzo 10 Nov 2026: housing pulled off, cleaned, corrosion came off. Keeping this casting. Waiting on Sierra 18-0164-9. Lid gasket 18-2831 already on hand. 18-1910 not bought."
       ],
-      "pn": "reuse ┬╖ 18-0164",
+      "pn": "reuse · 18-0164",
       "name": "Thermostat housing",
       "status": "watch",
-      "sheet": "cleaned ┬╖ gasket",
+      "sheet": "cleaned · gasket",
       "spec": {
-        "On sheet": "cleaned ┬╖ gasket",
+        "On sheet": "cleaned · gasket",
         "This one": "Enzo 10 Nov 2026. Housing pulled off the block. Gave it a clean. Corrosion came off with a screwdriver. Keeping this casting. Waiting on Sierra 18-0164-9 to reinstall. Lid gasket 18-2831 already on hand from the thermostat kit.",
-        "Marine": "Cooling parts are boat. 861493A07 / 18-1910 / Barr 47587 + 60372 are the analog. Buck's EPS print still says industrial/irrigation ΓÇö that is the paperwork in the folder, not the housing family on the car.",
+        "Marine": "Cooling parts are boat. 861493A07 / 18-1910 / Barr 47587 + 60372 are the analog. Buck's EPS print still says industrial/irrigation — that is the paperwork in the folder, not the housing family on the car.",
         "Clean": "Done 10 Nov 2026. Finger the gasket path and the thermostat ledge before the new gasket goes on. A screwdriver can leave a groove that will leak. 18-1910 only if a pit still crosses the seal.",
         "Jacket": "Housing is off now. Light down the block outlet. Flush if junk comes out. Flakes can clog the JEGS radiator. Coolant type was never invoiced.",
-        "Fail": "Pits still across the gasket path, eaten thermostat ledge, thin or cracked hose neck ΓåÆ Sierra 18-1910 / Mercury 861493A07. Not the current plan. Not bought.",
+        "Fail": "Pits still across the gasket path, eaten thermostat ledge, thin or cracked hose neck → Sierra 18-1910 / Mercury 861493A07. Not the current plan. Not bought.",
         "Two pieces": "Marine 181 housing is a lower body plus a top cover. Thermostat sits between them. The MarineEngine photo is the lower body only. The lid is a separate casting, in the kit.",
-        "Kit": "18-1910 is off the buy list unless the seal face is still pitted through. Mercury 861493A07 / Sierra 18-1910. Page $122ΓÇô$193. https://www.marineengine.com/newparts/part_details.php?pnum=MER861493A07",
+        "Kit": "18-1910 is off the buy list unless the seal face is still pitted through. Mercury 861493A07 / Sierra 18-1910. Page $122–$193. https://www.marineengine.com/newparts/part_details.php?pnum=MER861493A07",
         "Lower": "This casting. Bolts to the block. Barr MC-29-47587 is the replacement lower if this one fails later.",
         "Cover": "Top lid stayed with the engine. Lid gasket 18-2831 is already on hand.",
         "Gasket": "Body-to-block: Sierra 18-0164 / 18-0164-9 2-pack, Mercury 27-8146801. AutoZone SKU 1064979. Waiting. Not bought until a receipt. Lid gasket 18-2831 already in the thermostat kit. https://www.autozone.com/p/sierra-marine-engine-coolant-thermostat-housing-gasket-18-0164-9/1064979",
@@ -298,15 +302,15 @@
     },
     "rad-hose": {
       "notes": [
-        "Official solution. Gates Green Stripe Vulco-Flex 26502, 1-3/4 both ends ├ù 16-1/2 in. Perfect match for the burst radiator-to-block hose. O'Reilly https://www.oreillyauto.com/detail/c/green-stripe-vulco-flex/gates-green-stripe-vulco-flex-coolant-hose/gaa7/26502 Earlier 1-1/2 flex, molded SKUs, elbows, and the 1-1/2 ├ù 1-3/4 step were failed research. Not bought yet."
+        "Official solution. Gates Green Stripe Vulco-Flex 26502, 1-3/4 both ends × 16-1/2 in. Perfect match for the burst radiator-to-block hose. O'Reilly https://www.oreillyauto.com/detail/c/green-stripe-vulco-flex/gates-green-stripe-vulco-flex-coolant-hose/gaa7/26502 Earlier 1-1/2 flex, molded SKUs, elbows, and the 1-1/2 × 1-3/4 step were failed research. Not bought yet."
       ],
       "pn": "26502",
       "status": "replace",
-      "sheet": "26502 ┬╖ 1-3/4",
+      "sheet": "26502 · 1-3/4",
       "spec": {
-        "On sheet": "26502 ┬╖ 1-3/4",
-        "This one": "Gates Green Stripe Vulco-Flex 26502. 1-3/4 in both ends ├ù 16-1/2 in. Official. Perfect match. O'Reilly: https://www.oreillyauto.com/detail/c/green-stripe-vulco-flex/gates-green-stripe-vulco-flex-coolant-hose/gaa7/26502",
-        "Size": "1-3/4 in both ends ├ù 16-1/2 in. Official. Not 1-1/2 / 38 mm.",
+        "On sheet": "26502 · 1-3/4",
+        "This one": "Gates Green Stripe Vulco-Flex 26502. 1-3/4 in both ends × 16-1/2 in. Official. Perfect match. O'Reilly: https://www.oreillyauto.com/detail/c/green-stripe-vulco-flex/gates-green-stripe-vulco-flex-coolant-hose/gaa7/26502",
+        "Size": "1-3/4 in both ends × 16-1/2 in. Official. Not 1-1/2 / 38 mm.",
         "Lengths": "Same 1-3/4 even family: 26601 is 6 in, 26602 8-1/2, 26603 11, 26501 13-1/2, 26502 16-1/2, 26611 19, 26612 23-1/2. Trim the plain cuffs.",
         "Clamps": "Size 32 on 1-3/4. Gates 32032.",
         "Failed": "Not 25478 (1-1/2 Vulco-Flex II). Not 24024 stick. Not molded 22039 / 22476 / 05-3093 / 20121. Not elbows 555-511176 / 511181 / 511171. Not step hose 25530."
@@ -340,7 +344,7 @@
       "pn": "P185/60R14",
       "spec": {
         "As-built size": "P205/75R14",
-        "Camber / caster": "ΓêÆ1┬░ / +5┬░",
+        "Camber / caster": "−1° / +5°",
         "Current size": "P205/75R14"
       }
     }
@@ -355,7 +359,7 @@
       "patch": {
         "spec": {
           "As-built size": "P205/75R14",
-          "Camber / caster": "ΓêÆ1┬░ / +5┬░",
+          "Camber / caster": "−1° / +5°",
           "Current size": "P205/75R14"
         },
         "pn": "P185/60R14",
@@ -370,7 +374,7 @@
       "at": "2026-11-05T01:50:00.000000+00:00",
       "system": "brakes",
       "part": "caliper-front-rh",
-      "text": "Front calipers read on the car. Passenger/right GM 19141004 (ACDelco 18FR755). Driver/left GM 19141005 (ACDelco 18FR756). Single piston, S10 1983ΓÇô1997. 19141914 is a rear number and is not these. Not on an invoice.",
+      "text": "Front calipers read on the car. Passenger/right GM 19141004 (ACDelco 18FR755). Driver/left GM 19141005 (ACDelco 18FR756). Single piston, S10 1983–1997. 19141914 is a rear number and is not these. Not on an invoice.",
       "patch": {}
     },
     {
@@ -386,7 +390,7 @@
       "at": "2026-11-07T13:30:00.000000+00:00",
       "system": "cooling",
       "part": "rad-hose",
-      "text": "Failed attempt. Tried Gates Vulco-Flex II 25478, 1-1/2 in ├ù 17 in, after ruling out straight stick 24024. Wrong size. Not the hose.",
+      "text": "Failed attempt. Tried Gates Vulco-Flex II 25478, 1-1/2 in × 17 in, after ruling out straight stick 24024. Wrong size. Not the hose.",
       "patch": {
         "pn": "25478",
         "status": "replace",
@@ -411,7 +415,7 @@
         "status": "replace",
         "spec": {
           "Build": "Metal tube OD equals hose ID. Bead on each metal end. Clamp behind the bead. Two clamps per joint.",
-          "Hose": "Gates 24024, 1-1/2 in ├ù 3 ft. Cut into short legs. Do not run the whole stick around the bend. O'Reilly: https://www.oreillyauto.com/detail/c/vulco/gates-vulco-coolant-hose/gatg/24024",
+          "Hose": "Gates 24024, 1-1/2 in × 3 ft. Cut into short legs. Do not run the whole stick around the bend. O'Reilly: https://www.oreillyauto.com/detail/c/vulco/gates-vulco-coolant-hose/gatg/24024",
           "Radiator": "This radiator's barb is 1-1/4 in. 1-1/2 hose needs JEGS 555-511285, the 8 in 1-1/2 to 1-1/4 reducer, on that end.",
           "Clamps": "Worm size 28 on 1-1/2 hose. Gates 32028. Two per joint.",
           "Skip": "Spectre 5166 is a clamp, not an elbow. Spectre intake tubing and PVC are not coolant."
@@ -423,14 +427,14 @@
       "at": "2026-11-08T18:04:00.000000+00:00",
       "system": "cooling",
       "part": "rad-hose",
-      "text": "Failed attempt. Listed two flex candidates at once: Green Stripe 1-3/4 even, and Vulco-Flex II 25530 1-1/2 ├ù 1-3/4 step. The step hose is not it.",
+      "text": "Failed attempt. Listed two flex candidates at once: Green Stripe 1-3/4 even, and Vulco-Flex II 25530 1-1/2 × 1-3/4 step. The step hose is not it.",
       "patch": {
         "pn": "26502",
         "status": "replace",
         "spec": {
           "Plan": "One flex hose. Not elbows and cut legs. Trim the plain cuffs.",
           "1-3/4 even": "Gates Green Stripe Vulco-Flex, 1-3/4 both ends. US Vulco-Flex II has no even 1-3/4. 26601 is 6 in, 26602 8-1/2, 26603 11, 26501 13-1/2, 26502 16-1/2 (the 17 in analog), 26611 19, 26612 23-1/2. O'Reilly: https://www.oreillyauto.com/detail/c/green-stripe-vulco-flex/gates-green-stripe-vulco-flex-coolant-hose/gaa7/26502",
-          "1-1/2 ├ù 1-3/4": "Gates Vulco-Flex II step hose. 25526 is 13.2 in, 25527 15, 25528 16-1/2, 25530 20, 25532 22, 25535 27. O'Reilly: https://www.oreillyauto.com/detail/c/vulco-flex-ii/gates-vulco-flex-ii-coolant-hose/gatc/25530",
+          "1-1/2 × 1-3/4": "Gates Vulco-Flex II step hose. 25526 is 13.2 in, 25527 15, 25528 16-1/2, 25530 20, 25532 22, 25535 27. O'Reilly: https://www.oreillyauto.com/detail/c/vulco-flex-ii/gates-vulco-flex-ii-coolant-hose/gatc/25530",
           "Radiator": "This radiator's barb is still 1-1/4 in, JEGS 555-53082. A 1-3/4 or 1-1/2 cuff is loose on that barb.",
           "Clamps": "Size 32 on 1-3/4, Gates 32032. Size 28 on 1-1/2, Gates 32028."
         }
@@ -441,15 +445,15 @@
       "at": "2026-11-09T02:15:00.000000+00:00",
       "system": "cooling",
       "part": "rad-hose",
-      "text": "Official solution. Gates Green Stripe Vulco-Flex 26502, 1-3/4 both ends ├ù 16-1/2 in. Perfect match for the burst radiator-to-block hose. O'Reilly https://www.oreillyauto.com/detail/c/green-stripe-vulco-flex/gates-green-stripe-vulco-flex-coolant-hose/gaa7/26502 Other even 1-3/4 lengths: 26601 6, 26602 8-1/2, 26603 11, 26501 13-1/2, 26611 19, 26612 23-1/2. Size 32 clamp, Gates 32032. Earlier 1-1/2 flex, molded SKUs, elbows, and the 25530 step were failed research. Not bought yet.",
+      "text": "Official solution. Gates Green Stripe Vulco-Flex 26502, 1-3/4 both ends × 16-1/2 in. Perfect match for the burst radiator-to-block hose. O'Reilly https://www.oreillyauto.com/detail/c/green-stripe-vulco-flex/gates-green-stripe-vulco-flex-coolant-hose/gaa7/26502 Other even 1-3/4 lengths: 26601 6, 26602 8-1/2, 26603 11, 26501 13-1/2, 26611 19, 26612 23-1/2. Size 32 clamp, Gates 32032. Earlier 1-1/2 flex, molded SKUs, elbows, and the 25530 step were failed research. Not bought yet.",
       "patch": {
         "pn": "26502",
         "status": "replace",
-        "sheet": "26502 ┬╖ 1-3/4",
+        "sheet": "26502 · 1-3/4",
         "spec": {
-          "On sheet": "26502 ┬╖ 1-3/4",
-          "This one": "Gates Green Stripe Vulco-Flex 26502. 1-3/4 in both ends ├ù 16-1/2 in. Official. Perfect match. O'Reilly: https://www.oreillyauto.com/detail/c/green-stripe-vulco-flex/gates-green-stripe-vulco-flex-coolant-hose/gaa7/26502",
-          "Size": "1-3/4 in both ends ├ù 16-1/2 in. Official. Not 1-1/2 / 38 mm.",
+          "On sheet": "26502 · 1-3/4",
+          "This one": "Gates Green Stripe Vulco-Flex 26502. 1-3/4 in both ends × 16-1/2 in. Official. Perfect match. O'Reilly: https://www.oreillyauto.com/detail/c/green-stripe-vulco-flex/gates-green-stripe-vulco-flex-coolant-hose/gaa7/26502",
+          "Size": "1-3/4 in both ends × 16-1/2 in. Official. Not 1-1/2 / 38 mm.",
           "Lengths": "Same 1-3/4 even family: 26601 is 6 in, 26602 8-1/2, 26603 11, 26501 13-1/2, 26502 16-1/2, 26611 19, 26612 23-1/2. Trim the plain cuffs.",
           "Clamps": "Size 32 on 1-3/4. Gates 32032.",
           "Failed": "Not 25478 (1-1/2 Vulco-Flex II). Not 24024 stick. Not molded 22039 / 22476 / 05-3093 / 20121. Not elbows 555-511176 / 511181 / 511171. Not step hose 25530."
@@ -505,7 +509,7 @@
           "Gasket": "Z101488. Same sheet also lists Z103152.",
           "Other 3.0L": "WINCO row 350002-13 is Z32000435. That row also takes PF-25. Same gasket.",
           "Temp": "Opening temperature is not printed on that sheet or any invoice.",
-          "Not": "Not the marine 140┬░ / 160┬░ boat stat. Not TDL 5216 (C/HOUSING on the 2011 heater-hose ticket). Not the Flex-a-lite fan 'adjustable thermostat' on 400-110."
+          "Not": "Not the marine 140° / 160° boat stat. Not TDL 5216 (C/HOUSING on the 2011 heater-hose ticket). Not the Flex-a-lite fan 'adjustable thermostat' on 400-110."
         }
       }
     },
@@ -554,18 +558,18 @@
       "at": "2026-11-09T19:17:00.000000+00:00",
       "system": "cooling",
       "part": "thermostat",
-      "text": "Marine 181 CID 3.0L thermostat analog is Sierra 18-3550 / NAPA SME183550, 140┬░F, Mercury 59078. Same NAPA small-engine line as the cover gasket. Kit is Sierra 18-3650. Closed-cooling 160┬░ is Sierra 18-3649 / SME183649. WINCO Z33001814 has no printed temp and no catalog cross. 140┬░ is boat raw-water OEM; this car has a JEGS street radiator. Not bought yet. https://www.napaonline.com/en/p/SME183550",
+      "text": "Marine 181 CID 3.0L thermostat analog is Sierra 18-3550 / NAPA SME183550, 140°F, Mercury 59078. Same NAPA small-engine line as the cover gasket. Kit is Sierra 18-3650. Closed-cooling 160° is Sierra 18-3649 / SME183649. WINCO Z33001814 has no printed temp and no catalog cross. 140° is boat raw-water OEM; this car has a JEGS street radiator. Not bought yet. https://www.napaonline.com/en/p/SME183550",
       "patch": {
         "pn": "18-3550",
         "status": "replace",
-        "sheet": "18-3550 ┬╖ 140┬░",
+        "sheet": "18-3550 · 140°",
         "spec": {
-          "On sheet": "18-3550 ┬╖ 140┬░",
-          "This one": "Sierra 18-3550, NAPA SME183550. 140┬░F thermostat for Mercruiser 140 / 3.0L GM 181 (s/n 0L340999 and below) and 165. Replaces Mercury 59078. NAPA: https://www.napaonline.com/en/p/SME183550",
-          "Kit": "Sierra 18-3650 is the 140┬░ kit: 18-3550 plus cover gasket 18-2831. Replaces Mercury 59078T3 / 59078Q3.",
-          "160┬░ closed": "Later closed / fresh-water GM marine cooling uses Sierra 18-3649, NAPA SME183649, 160┬░F, Mercury 8072522 / 807252T2. NAPA: https://www.napaonline.com/en/p/SME183649",
+          "On sheet": "18-3550 · 140°",
+          "This one": "Sierra 18-3550, NAPA SME183550. 140°F thermostat for Mercruiser 140 / 3.0L GM 181 (s/n 0L340999 and below) and 165. Replaces Mercury 59078. NAPA: https://www.napaonline.com/en/p/SME183550",
+          "Kit": "Sierra 18-3650 is the 140° kit: 18-3550 plus cover gasket 18-2831. Replaces Mercury 59078T3 / 59078Q3.",
+          "160° closed": "Later closed / fresh-water GM marine cooling uses Sierra 18-3649, NAPA SME183649, 160°F, Mercury 8072522 / 807252T2. NAPA: https://www.napaonline.com/en/p/SME183649",
           "WINCO sheet": "PSI Z33001814 was the industrial number on the WINCO GM 3.0L sheet. Opening temp is not printed. No catalog cross to 18-3550. One WINCO reseller titles Z33001814 as a belt, so that number is not locked.",
-          "Street note": "140┬░ is the boat raw-water 181 OEM. This Locost has a JEGS street radiator, closed glycol. It may run cool. Not confirmed on this housing.",
+          "Street note": "140° is the boat raw-water 181 OEM. This Locost has a JEGS street radiator, closed glycol. It may run cool. Not confirmed on this housing.",
           "Not": "Not TDL 5216 (C/HOUSING on the 2011 heater-hose ticket). Not the Flex-a-lite fan 'adjustable thermostat' on 400-110."
         }
       }
@@ -575,7 +579,7 @@
       "at": "2026-11-09T19:25:00.000000+00:00",
       "system": "engine",
       "part": null,
-      "text": "Buy list. Not bought yet. Fuel filter: Wix 33003, 3/8 in in-line, read on the car. O'Reilly https://www.oreillyauto.com/detail/c/wix/wix-fuel-filter/wix0/33003 Valve cover gasket: Sierra 18-0347 / NAPA SME180347 https://www.napaonline.com/en/p/SME180347 Thermostat kit: Sierra 18-3650 / NAPA SME183650, 140┬░F, includes 18-3550 and cover gasket 18-2831 https://www.napaonline.com/en/p/SME183650",
+      "text": "Buy list. Not bought yet. Fuel filter: Wix 33003, 3/8 in in-line, read on the car. O'Reilly https://www.oreillyauto.com/detail/c/wix/wix-fuel-filter/wix0/33003 Valve cover gasket: Sierra 18-0347 / NAPA SME180347 https://www.napaonline.com/en/p/SME180347 Thermostat kit: Sierra 18-3650 / NAPA SME183650, 140°F, includes 18-3550 and cover gasket 18-2831 https://www.napaonline.com/en/p/SME183650",
       "patches": {
         "fuel-filter": {
           "pn": "33003",
@@ -600,17 +604,17 @@
         "thermostat": {
           "pn": "18-3650",
           "status": "replace",
-          "sheet": "18-3650 ┬╖ 140┬░",
+          "sheet": "18-3650 · 140°",
           "notes": [
-            "On the 9 Nov 2026 buy list with the fuel filter and cover gasket. Sierra 18-3650 / NAPA SME183650 140┬░F kit. https://www.napaonline.com/en/p/SME183650 Not bought yet."
+            "On the 9 Nov 2026 buy list with the fuel filter and cover gasket. Sierra 18-3650 / NAPA SME183650 140°F kit. https://www.napaonline.com/en/p/SME183650 Not bought yet."
           ],
           "spec": {
-            "On sheet": "18-3650 ┬╖ 140┬░",
-            "This one": "Sierra 18-3650, NAPA SME183650. 140┬░F thermostat kit for 1998-and-older MCM GM in-line 4- and 6-cylinder. Includes 18-3550 thermostat and 18-2831 cover gasket. Replaces Mercury 59078T3 / 59078Q3. NAPA: https://www.napaonline.com/en/p/SME183650",
+            "On sheet": "18-3650 · 140°",
+            "This one": "Sierra 18-3650, NAPA SME183650. 140°F thermostat kit for 1998-and-older MCM GM in-line 4- and 6-cylinder. Includes 18-3550 thermostat and 18-2831 cover gasket. Replaces Mercury 59078T3 / 59078Q3. NAPA: https://www.napaonline.com/en/p/SME183650",
             "Inside": "Stat only is Sierra 18-3550 / NAPA SME183550, Mercury 59078. Kit is the one on the buy list.",
-            "160┬░ closed": "Later closed / fresh-water GM marine cooling uses Sierra 18-3649, NAPA SME183649, 160┬░F, Mercury 8072522 / 807252T2.",
+            "160° closed": "Later closed / fresh-water GM marine cooling uses Sierra 18-3649, NAPA SME183649, 160°F, Mercury 8072522 / 807252T2.",
             "WINCO sheet": "PSI Z33001814 was the industrial number on the WINCO GM 3.0L sheet. Opening temp is not printed. No catalog cross to 18-3650.",
-            "Street note": "140┬░ is the boat raw-water 181 OEM. This Locost has a JEGS street radiator, closed glycol. It may run cool. Not confirmed on this housing.",
+            "Street note": "140° is the boat raw-water 181 OEM. This Locost has a JEGS street radiator, closed glycol. It may run cool. Not confirmed on this housing.",
             "Not": "Not TDL 5216 (C/HOUSING on the 2011 heater-hose ticket). Not the Flex-a-lite fan 'adjustable thermostat' on 400-110. Not the valve-cover gasket 18-0347."
           }
         }
@@ -621,16 +625,16 @@
       "at": "2026-11-09T19:30:00.000000+00:00",
       "system": "engine",
       "part": "fuel-hose",
-      "text": "Filter stubs. Wix 33003 barbs are 3/8. The main fuel line on the car is a bit smaller than 3/8. NAPA H-176 from the 2010 ticket catalogs as 5/16 in SAE J30R7 ΓÇö the ticket did not print ID. There is no common molded 3/8-to-5/16 rubber fuel hose. Cut short 3/8 stubs from NAPA H-172 (2 ft pegboard) and join to 5/16 with Gates 28594 reducers, two of them. Leftover H-176 can cover the 5/16 side. If the hard line is the Speedway 1/4 aluminum, measure first. Not bought yet. https://www.napaonline.com/en/p/NBHH172 https://www.oreillyauto.com/detail/c/gates/gates-5-16-3-8-inch-hose-connector/gat0/28594",
+      "text": "Filter stubs. Wix 33003 barbs are 3/8. The main fuel line on the car is a bit smaller than 3/8. NAPA H-176 from the 2010 ticket catalogs as 5/16 in SAE J30R7 — the ticket did not print ID. There is no common molded 3/8-to-5/16 rubber fuel hose. Cut short 3/8 stubs from NAPA H-172 (2 ft pegboard) and join to 5/16 with Gates 28594 reducers, two of them. Leftover H-176 can cover the 5/16 side. If the hard line is the Speedway 1/4 aluminum, measure first. Not bought yet. https://www.napaonline.com/en/p/NBHH172 https://www.oreillyauto.com/detail/c/gates/gates-5-16-3-8-inch-hose-connector/gat0/28594",
       "patch": {
         "pn": "H-172 / 28594",
         "status": "replace",
-        "sheet": "5/16ΓÇô3/8 stubs",
+        "sheet": "5/16–3/8 stubs",
         "spec": {
-          "On sheet": "5/16ΓÇô3/8 stubs",
-          "This one": "NAPA H-172, 3/8 in ├ù 2 ft SAE J30R7. Same family as the 2010 H-176. Cut short stubs for the Wix 33003 3/8 barbs. NAPA: https://www.napaonline.com/en/p/NBHH172",
-          "Line size": "Enzo: the main fuel line is a bit smaller than 3/8. NAPA H-176 catalogs as 5/16 in, ID .3125. 5/16 ├ù 2 ft pegboard is H-171. Leftover H-176 from 2010 can cover the 5/16 side.",
-          "Step": "There is no common molded 3/8-to-5/16 rubber fuel hose. Join 3/8 stubs to 5/16 hose with Gates 28594, 5/16ΓÇô3/8 nylon reducer, gasoline-rated. Two, in and out. O'Reilly: https://www.oreillyauto.com/detail/c/gates/gates-5-16-3-8-inch-hose-connector/gat0/28594",
+          "On sheet": "5/16–3/8 stubs",
+          "This one": "NAPA H-172, 3/8 in × 2 ft SAE J30R7. Same family as the 2010 H-176. Cut short stubs for the Wix 33003 3/8 barbs. NAPA: https://www.napaonline.com/en/p/NBHH172",
+          "Line size": "Enzo: the main fuel line is a bit smaller than 3/8. NAPA H-176 catalogs as 5/16 in, ID .3125. 5/16 × 2 ft pegboard is H-171. Leftover H-176 from 2010 can cover the 5/16 side.",
+          "Step": "There is no common molded 3/8-to-5/16 rubber fuel hose. Join 3/8 stubs to 5/16 hose with Gates 28594, 5/16–3/8 nylon reducer, gasoline-rated. Two, in and out. O'Reilly: https://www.oreillyauto.com/detail/c/gates/gates-5-16-3-8-inch-hose-connector/gat0/28594",
           "If 1/4": "Speedway 91011429-10 on the 2010 AN ticket is 1/4 in aluminum. That is a bigger step than 'a bit smaller than 3/8.' Measure the hard line before buying 28594.",
           "Not": "Not a 3/8-to-5/16 molded fuel hose SKU. Not Wix 33033 (those extra hoses are still 3/8). Not stretching 5/16 hose onto a 3/8 barb. H-172 / H-176 is not for EFI pressure lines."
         }
@@ -652,12 +656,12 @@
       "patch": {
         "pn": "H350A / 28594",
         "status": "replace",
-        "sheet": "3/8 ├ù ~4 in",
+        "sheet": "3/8 × ~4 in",
         "spec": {
-          "On sheet": "3/8 ├ù ~4 in",
-          "This one": "Two ~4 in stubs of 3/8 fuel hose on the Wix 33003 barbs. No packaged 4 in SKU. Ask NAPA for 1 ft of 3/8 off the reel ΓÇö NAPA H350A Barricade MPI, priced per foot. Cut two 4 in pieces. https://www.napaonline.com/en/p/NBHH350A",
+          "On sheet": "3/8 × ~4 in",
+          "This one": "Two ~4 in stubs of 3/8 fuel hose on the Wix 33003 barbs. No packaged 4 in SKU. Ask NAPA for 1 ft of 3/8 off the reel — NAPA H350A Barricade MPI, priced per foot. Cut two 4 in pieces. https://www.napaonline.com/en/p/NBHH350A",
           "Also": "Same 3/8 cut from Gates 27004 / NAPA H-177 at the counter if they have the reel. H-172 2 ft pegboard is more than needed.",
-          "Step": "Join 3/8 stubs to 5/16 hose with Gates 28594, 5/16ΓÇô3/8 nylon reducer. Two, in and out. O'Reilly: https://www.oreillyauto.com/detail/c/gates/gates-5-16-3-8-inch-hose-connector/gat0/28594",
+          "Step": "Join 3/8 stubs to 5/16 hose with Gates 28594, 5/16–3/8 nylon reducer. Two, in and out. O'Reilly: https://www.oreillyauto.com/detail/c/gates/gates-5-16-3-8-inch-hose-connector/gat0/28594",
           "Not": "Not a 4 in packaged hose. Not the 2 ft H-172 pegboard. Not Wix 33033. Not stretching 5/16 onto a 3/8 barb."
         }
       }
@@ -667,12 +671,12 @@
       "at": "2026-11-09T20:42:00.000000+00:00",
       "system": "cooling",
       "part": "thermostat",
-      "text": "No full housing-plus-all-hoses street kit. Marine housing is Mercury 861493A07 / Sierra 18-1910 (cast housing, stat separate). Pump hose Sierra 18-70931 / Mercury 32-96879 is boat circulating-pump hose. Manifold and transom hoses are boat. This car's radiator hose is already Gates 26502. Look at this housing first ΓÇö Buck's industrial 181 may not be the marine two-piece. 18-1993 is a V8 housing. Not bought.",
+      "text": "No full housing-plus-all-hoses street kit. Marine housing is Mercury 861493A07 / Sierra 18-1910 (cast housing, stat separate). Pump hose Sierra 18-70931 / Mercury 32-96879 is boat circulating-pump hose. Manifold and transom hoses are boat. This car's radiator hose is already Gates 26502. Look at this housing first — Buck's industrial 181 may not be the marine two-piece. 18-1993 is a V8 housing. Not bought.",
       "patch": {
         "spec": {
           "Housing kit": "Marine housing is Mercury 861493A07 / Sierra 18-1910, MCM 140/3.0L s/n 0L340999 and below. Cast housing + gaskets. Stat is separate (18-3650). Not read on this engine. https://www.marineengine.com/newparts/part_details.php?pnum=MER861493A07",
           "Hoses": "No one SKU is housing + all hoses + stat for this street radiator. Marine pump hose is Sierra 18-70931 / Mercury 32-96879. Manifold and transom hoses are boat. This car's radiator hose is already Gates 26502.",
-          "Bolt-on": "If this housing is still the marine two-piece, unbolt the cover and drop in 18-3650. If the casting is junk, 18-1910 replaces the housing. Look at this engine first ΓÇö Buck's industrial 181 may not have the boat housing.",
+          "Bolt-on": "If this housing is still the marine two-piece, unbolt the cover and drop in 18-3650. If the casting is junk, 18-1910 replaces the housing. Look at this engine first — Buck's industrial 181 may not have the boat housing.",
           "Not": "Not TDL 5216 (C/HOUSING on the 2011 heater-hose ticket). Not Sierra 18-1993 (V8 305/350 housing). Not the Flex-a-lite fan 'adjustable thermostat' on 400-110. Not the valve-cover gasket 18-0347."
         }
       }
@@ -686,14 +690,14 @@
       "patch": {
         "pn": "open",
         "status": "replace",
-        "sheet": "open ┬╖ no stat",
+        "sheet": "open · no stat",
         "spec": {
-          "On sheet": "open ┬╖ no stat",
+          "On sheet": "open · no stat",
           "This one": "Read on the car 9 Nov 2026. Housing opened. No thermostat. Hollow, straight into the engine. Coolant is unrestricted.",
           "Means": "The stat was pulled, or never installed. Full flow all the time. Engine can run cold on the JEGS street radiator. Warm-up, heater, and oil temp stay low until a thermostat goes back in.",
-          "PSI industrial": "PSI 3.0L industrial manual: thermostat sits between the water-outlet neck and the housing that bolts to the block. Empty is not the design. Housing bolts 38 N┬╖m / 28 lb-ft. Outlet bolts 28 N┬╖m / 21 lb-ft.",
-          "Need": "Measure the flange seat (OD / ID / depth). Spring toward the engine. Do not buy 18-3650 until that seat matches the marine 59078. A parts-store 180┬░/195┬░ GM stat is the usual industrial/street piece ΓÇö not locked until measured.",
-          "18-3650": "Sierra 18-3650 / NAPA SME183650 was the marine 140┬░ analog. Not in this housing. Not the lock.",
+          "PSI industrial": "PSI 3.0L industrial manual: thermostat sits between the water-outlet neck and the housing that bolts to the block. Empty is not the design. Housing bolts 38 N·m / 28 lb-ft. Outlet bolts 28 N·m / 21 lb-ft.",
+          "Need": "Measure the flange seat (OD / ID / depth). Spring toward the engine. Do not buy 18-3650 until that seat matches the marine 59078. A parts-store 180°/195° GM stat is the usual industrial/street piece — not locked until measured.",
+          "18-3650": "Sierra 18-3650 / NAPA SME183650 was the marine 140° analog. Not in this housing. Not the lock.",
           "WINCO sheet": "PSI Z33001814 is on the WINCO GM 3.0L sheet. Opening temp is not printed. One reseller titles Z33001814 as a belt, so that number is not locked.",
           "Housing kit": "Marine 861493A07 / Sierra 18-1910 is a boat housing. This engine already has a housing. Do not replace it just because it is empty.",
           "Not": "Not TDL 5216 (C/HOUSING on the 2011 heater-hose ticket). Not Sierra 18-1993 (V8). Not the Flex-a-lite fan 'adjustable thermostat' on 400-110."
@@ -714,11 +718,11 @@
         "spec": {
           "On sheet": "housing due",
           "This one": "Read on the car 9 Nov 2026. Housing opened. No thermostat. Hollow into the engine. Inside is corroded. Replace the housing. Coolant is unrestricted until a new stat goes in with it.",
-          "Housing": "Sold 181 kit: Sierra 18-1910 / Mercury 861493A07. Cast housing. Page $122ΓÇô$193. https://www.marineengine.com/newparts/part_details.php?pnum=MER861493A07",
+          "Housing": "Sold 181 kit: Sierra 18-1910 / Mercury 861493A07. Cast housing. Page $122–$193. https://www.marineengine.com/newparts/part_details.php?pnum=MER861493A07",
           "Lower only": "Barr MC-29-47587, the base that bolts to the block. ~$74. Palmer: https://palmerpower.com/barr-mc-29-47587-mercruiser-lower-thermostat-housing/ Upper cover Barr MC-29-60372 if buying pieces.",
           "Gasket": "Housing-to-block: Sierra 18-0164, Mercury 27-814680 / 27-8146801, OMC 311069. https://www.macombmarineparts.com/products/gasket-thermostat-housing-sierra-18-0164",
-          "Confirm": "Count hose bosses on the old casting. Extra pump / manifold nipples = marine, 18-1910 fits. One 1-3/4 radiator neck only = industrial PSI outlet, marine kit is wrong. This car's hose is Gates 26502 1-3/4 ΓÇö the new neck has to take that cuff.",
-          "Stat": "Still none in it. Seat the new thermostat in the new housing. 18-3650 marine 140┬░ only if this is the marine seat. Not locked.",
+          "Confirm": "Count hose bosses on the old casting. Extra pump / manifold nipples = marine, 18-1910 fits. One 1-3/4 radiator neck only = industrial PSI outlet, marine kit is wrong. This car's hose is Gates 26502 1-3/4 — the new neck has to take that cuff.",
+          "Stat": "Still none in it. Seat the new thermostat in the new housing. 18-3650 marine 140° only if this is the marine seat. Not locked.",
           "WINCO sheet": "PSI Z33001814 is on the WINCO GM 3.0L sheet. Opening temp is not printed. One reseller titles Z33001814 as a belt, so that number is not locked.",
           "Not": "Not TDL 5216. Not Sierra 18-1993 (V8). Not Chevy II 3877660 (V8 water neck). Not the Flex-a-lite fan thermostat on 400-110."
         }
@@ -739,14 +743,14 @@
           "On sheet": "housing due",
           "This one": "Read on the car 9 Nov 2026. Housing opened. No thermostat. Hollow into the engine. Inside is corroded. Replace the housing. Coolant is unrestricted until a new stat goes in with it.",
           "Two pieces": "Marine 181 housing is a lower body plus a top cover. Thermostat sits between them. The MarineEngine photo is the lower body only. The lid is a separate casting.",
-          "Kit": "Mercury 861493A07 / Sierra 18-1910 is both halves. Sierra catalog replaces 47587, 47587A2, 47588, 60372A1, 60372A2, 63908A2. Mercury superseded the old cover 60372A2 into this kit. Page $122ΓÇô$193. https://www.marineengine.com/newparts/part_details.php?pnum=MER861493A07",
+          "Kit": "Mercury 861493A07 / Sierra 18-1910 is both halves. Sierra catalog replaces 47587, 47587A2, 47588, 60372A1, 60372A2, 63908A2. Mercury superseded the old cover 60372A2 into this kit. Page $122–$193. https://www.marineengine.com/newparts/part_details.php?pnum=MER861493A07",
           "Lower": "What the photo shows. Bolts to the block. Hose bosses. Barr MC-29-47587, bare lower only. ~$74. Palmer: https://palmerpower.com/barr-mc-29-47587-mercruiser-lower-thermostat-housing/",
           "Cover": "Top lid, not in the kit photo. Old Mercury 60372A2 COVER ASSEMBLY, ~1.25 lb. Mercury no longer sells it alone. Barr MC-29-60372 / Sierra 18-1969 still sold. Hardin: https://www.hardin-marine.com/p-113746-mercruiser-4-and-6-cylinder-upper-thermostat-housing.aspx",
           "Gasket": "Housing-to-block: Sierra 18-0164, Mercury 27-814680 / 27-8146801, OMC 311069. https://www.macombmarineparts.com/products/gasket-thermostat-housing-sierra-18-0164",
-          "Confirm": "Count hose bosses on the old casting. Extra pump / manifold nipples = marine, 18-1910 fits. One 1-3/4 radiator neck only = industrial PSI outlet, marine kit is wrong. This car's hose is Gates 26502 1-3/4 ΓÇö the new neck has to take that cuff.",
-          "Stat": "Still none in it. Seat the new thermostat in the new housing. 18-3650 marine 140┬░ only if this is the marine seat. Not locked.",
+          "Confirm": "Count hose bosses on the old casting. Extra pump / manifold nipples = marine, 18-1910 fits. One 1-3/4 radiator neck only = industrial PSI outlet, marine kit is wrong. This car's hose is Gates 26502 1-3/4 — the new neck has to take that cuff.",
+          "Stat": "Still none in it. Seat the new thermostat in the new housing. 18-3650 marine 140° only if this is the marine seat. Not locked.",
           "WINCO sheet": "PSI Z33001814 is on the WINCO GM 3.0L sheet. Opening temp is not printed. One reseller titles Z33001814 as a belt, so that number is not locked.",
-          "Not": "Not TDL 5216. Not Sierra 18-1993 (V8) ΓÇö MarineEngine lists it as an equivalent of 861493A07; it is not. Not Chevy II 3877660 (V8 water neck). Not the Flex-a-lite fan thermostat on 400-110."
+          "Not": "Not TDL 5216. Not Sierra 18-1993 (V8) — MarineEngine lists it as an equivalent of 861493A07; it is not. Not Chevy II 3877660 (V8 water neck). Not the Flex-a-lite fan thermostat on 400-110."
         }
       }
     },
@@ -755,7 +759,7 @@
       "at": "2026-11-10T04:16:00.000000+00:00",
       "system": "cooling",
       "part": "thermostat",
-      "text": "Enzo: this is the marine 181 in the Locost, not the street version. Clean the housing first and save the kit money if gasket faces, thermostat seat, and hose necks are not pitted through. 18-1910 / 861493A07 is the backup if they are. Reuse still needs gasket 18-0164 and a thermostat. Buck's EPS print still says industrial/irrigation ΓÇö that is the paperwork, not the housing on the car. Not bought.",
+      "text": "Enzo: this is the marine 181 in the Locost, not the street version. Clean the housing first and save the kit money if gasket faces, thermostat seat, and hose necks are not pitted through. 18-1910 / 861493A07 is the backup if they are. Reuse still needs gasket 18-0164 and a thermostat. Buck's EPS print still says industrial/irrigation — that is the paperwork, not the housing on the car. Not bought.",
       "patch": {
         "pn": "18-1910",
         "name": "Thermostat housing",
@@ -764,18 +768,18 @@
         "spec": {
           "On sheet": "clean first",
           "This one": "Read on the car 9 Nov 2026. Housing opened. No thermostat. Hollow into the engine. Inside is corroded. Enzo: this is the marine 181, not the street version, even though it sits in the Locost. Try cleaning before buying 18-1910.",
-          "Marine": "Cooling parts are boat. 861493A07 / 18-1910 / Barr 47587 + 60372 are the analog. Buck's EPS print still says industrial/irrigation ΓÇö that is the paperwork in the folder, not the housing family on the car.",
-          "Clean": "Yes if gasket faces, thermostat seat, and hose necks are not pitted through. Brass or nylon brush. Aluminum-safe scale remover or vinegar, then rinse and dry. Do not steel-wheel a sealing face ΓÇö that dishes it. Finger across the gasket path and the stat ledge: if you can feel pits that would leak, the kit is cheaper than doing this twice.",
-          "Fail": "Pits across the gasket path, eaten thermostat ledge, thin or cracked hose neck, junk sender/plug threads ΓåÆ Sierra 18-1910 / Mercury 861493A07. Still the analog. Not bought.",
+          "Marine": "Cooling parts are boat. 861493A07 / 18-1910 / Barr 47587 + 60372 are the analog. Buck's EPS print still says industrial/irrigation — that is the paperwork in the folder, not the housing family on the car.",
+          "Clean": "Yes if gasket faces, thermostat seat, and hose necks are not pitted through. Brass or nylon brush. Aluminum-safe scale remover or vinegar, then rinse and dry. Do not steel-wheel a sealing face — that dishes it. Finger across the gasket path and the stat ledge: if you can feel pits that would leak, the kit is cheaper than doing this twice.",
+          "Fail": "Pits across the gasket path, eaten thermostat ledge, thin or cracked hose neck, junk sender/plug threads → Sierra 18-1910 / Mercury 861493A07. Still the analog. Not bought.",
           "Two pieces": "Marine 181 housing is a lower body plus a top cover. Thermostat sits between them. The MarineEngine photo is the lower body only. The lid is a separate casting, in the kit.",
-          "Kit": "Backup if clean fails. Mercury 861493A07 / Sierra 18-1910 is both halves. Page $122ΓÇô$193. https://www.marineengine.com/newparts/part_details.php?pnum=MER861493A07",
+          "Kit": "Backup if clean fails. Mercury 861493A07 / Sierra 18-1910 is both halves. Page $122–$193. https://www.marineengine.com/newparts/part_details.php?pnum=MER861493A07",
           "Lower": "What the photo shows. Bolts to the block. Barr MC-29-47587, bare lower only. ~$74.",
           "Cover": "Top lid. Old Mercury 60372A2, superseded into 861493A07. Barr MC-29-60372 / Sierra 18-1969 still sold alone.",
           "Gasket": "Reuse still needs new gaskets. Housing-to-block: Sierra 18-0164 / Mercury 27-8146801. Cover-to-housing: Mercury 27-475901. https://www.macombmarineparts.com/products/gasket-thermostat-housing-sierra-18-0164",
           "Neck": "This car's radiator hose is Gates 26502 1-3/4. The neck on this housing has to take that cuff.",
           "Stat": "Still none in it. After a clean, seat a thermostat. Marine analog Sierra 18-3650 / Mercury 59078. Not locked until the seat is measured. Not bought.",
           "WINCO sheet": "PSI Z33001814 is on the WINCO GM 3.0L sheet. Opening temp is not printed. One reseller titles Z33001814 as a belt, so that number is not locked.",
-          "Not": "Not TDL 5216. Not Sierra 18-1993 (V8) ΓÇö MarineEngine lists it as an equivalent of 861493A07; it is not. Not Chevy II 3877660 (V8 water neck). Not the Flex-a-lite fan thermostat on 400-110."
+          "Not": "Not TDL 5216. Not Sierra 18-1993 (V8) — MarineEngine lists it as an equivalent of 861493A07; it is not. Not Chevy II 3877660 (V8 water neck). Not the Flex-a-lite fan thermostat on 400-110."
         }
       }
     },
@@ -793,19 +797,19 @@
         "spec": {
           "On sheet": "clean first",
           "This one": "Read on the car 9 Nov 2026. Housing opened. No thermostat. Hollow into the engine. Inside is corroded. Enzo: this is the marine 181, not the street version, even though it sits in the Locost. Try cleaning before buying 18-1910.",
-          "Marine": "Cooling parts are boat. 861493A07 / 18-1910 / Barr 47587 + 60372 are the analog. Buck's EPS print still says industrial/irrigation ΓÇö that is the paperwork in the folder, not the housing family on the car.",
-          "Clean": "Yes if gasket faces, thermostat seat, and hose necks are not pitted through. Brass or nylon brush. Aluminum-safe scale remover or vinegar, then rinse and dry. Do not steel-wheel a sealing face ΓÇö that dishes it. Finger across the gasket path and the stat ledge: if you can feel pits that would leak, the kit is cheaper than doing this twice.",
+          "Marine": "Cooling parts are boat. 861493A07 / 18-1910 / Barr 47587 + 60372 are the analog. Buck's EPS print still says industrial/irrigation — that is the paperwork in the folder, not the housing family on the car.",
+          "Clean": "Yes if gasket faces, thermostat seat, and hose necks are not pitted through. Brass or nylon brush. Aluminum-safe scale remover or vinegar, then rinse and dry. Do not steel-wheel a sealing face — that dishes it. Finger across the gasket path and the stat ledge: if you can feel pits that would leak, the kit is cheaper than doing this twice.",
           "Jacket": "Same coolant went through the housing and the block. The 181 block and head are iron. Scale in the jackets is likely. That is not the same as the aluminum housing being eaten through. Not a new engine by itself. Light down the block outlet once the housing is off. Flush and see what comes out. Flakes can clog the JEGS radiator. Coolant type was never invoiced.",
-          "Fail": "Pits across the gasket path, eaten thermostat ledge, thin or cracked hose neck, junk sender/plug threads ΓåÆ Sierra 18-1910 / Mercury 861493A07. Still the analog. Not bought.",
+          "Fail": "Pits across the gasket path, eaten thermostat ledge, thin or cracked hose neck, junk sender/plug threads → Sierra 18-1910 / Mercury 861493A07. Still the analog. Not bought.",
           "Two pieces": "Marine 181 housing is a lower body plus a top cover. Thermostat sits between them. The MarineEngine photo is the lower body only. The lid is a separate casting, in the kit.",
-          "Kit": "Backup if clean fails. Mercury 861493A07 / Sierra 18-1910 is both halves. Page $122ΓÇô$193. https://www.marineengine.com/newparts/part_details.php?pnum=MER861493A07",
+          "Kit": "Backup if clean fails. Mercury 861493A07 / Sierra 18-1910 is both halves. Page $122–$193. https://www.marineengine.com/newparts/part_details.php?pnum=MER861493A07",
           "Lower": "What the photo shows. Bolts to the block. Barr MC-29-47587, bare lower only. ~$74.",
           "Cover": "Top lid. Old Mercury 60372A2, superseded into 861493A07. Barr MC-29-60372 / Sierra 18-1969 still sold alone.",
           "Gasket": "Reuse still needs new gaskets. Housing-to-block: Sierra 18-0164 / Mercury 27-8146801. Cover-to-housing: Mercury 27-475901. https://www.macombmarineparts.com/products/gasket-thermostat-housing-sierra-18-0164",
           "Neck": "This car's radiator hose is Gates 26502 1-3/4. The neck on this housing has to take that cuff.",
           "Stat": "Still none in it. After a clean, seat a thermostat. Marine analog Sierra 18-3650 / Mercury 59078. Not locked until the seat is measured. Not bought.",
           "WINCO sheet": "PSI Z33001814 is on the WINCO GM 3.0L sheet. Opening temp is not printed. One reseller titles Z33001814 as a belt, so that number is not locked.",
-          "Not": "Not TDL 5216. Not Sierra 18-1993 (V8) ΓÇö MarineEngine lists it as an equivalent of 861493A07; it is not. Not Chevy II 3877660 (V8 water neck). Not the Flex-a-lite fan thermostat on 400-110."
+          "Not": "Not TDL 5216. Not Sierra 18-1993 (V8) — MarineEngine lists it as an equivalent of 861493A07; it is not. Not Chevy II 3877660 (V8 water neck). Not the Flex-a-lite fan thermostat on 400-110."
         }
       }
     },
@@ -819,15 +823,15 @@
         "pn": "unread",
         "name": "Carburetor",
         "status": "replace",
-        "sheet": "floods ┬╖ no idle",
+        "sheet": "floods · no idle",
         "spec": {
-          "On sheet": "floods ┬╖ no idle",
+          "On sheet": "floods · no idle",
           "This one": "Enzo 9 Nov 2026. Drives a few minutes, then fuel spills from the carburetor, the engine floods, idle will not hold, rpm drops unless you keep giving it throttle, then it dies. Tag not read.",
           "Means": "The bowl is overfilling. Extra fuel dumps into the intake, so idle goes full rich and it stalls. Throttle adds air, so it will still pull until the overflow wins. Spilling out of the carb is the overflow, not a hose weeping on the way there.",
-          "Likely": "Float taking on fuel (holds a few minutes, then sinks). Needle and seat not sealing. Fuel pressure too high for the needle. A fuel pump is not on any ticket ΓÇö Locost rear tank is often electric. Measure at the inlet before it floods. Carb needles usually want well under 7 psi. Not locked to a pump SKU.",
+          "Likely": "Float taking on fuel (holds a few minutes, then sinks). Needle and seat not sealing. Fuel pressure too high for the needle. A fuel pump is not on any ticket — Locost rear tank is often electric. Measure at the inlet before it floods. Carb needles usually want well under 7 psi. Not locked to a pump SKU.",
           "Choke ticket": "NAPA 732-1153 choke kit, 30 Dec 2010, net $19.29. Application not printed. A stuck-closed choke makes it rich from the start. Spill after a few minutes of driving is still a bowl problem first.",
           "Paper": "S&S Super E/G prints in the folder circled needle 11-2195 and seat 11-2465. Nothing on those pages says that carb is on this 181. Do not order them for this flood.",
-          "Do": "Stop running it flooded. Smell the dipstick ΓÇö raw fuel in the oil from washing the walls. Count how many carbs. Read the tag. Key on, pump on, engine off: if it spills immediately the needle is already open or pressure is wild. If it only spills after it has been running, pull the lid and shake the float. Log it.",
+          "Do": "Stop running it flooded. Smell the dipstick — raw fuel in the oil from washing the walls. Count how many carbs. Read the tag. Key on, pump on, engine off: if it spills immediately the needle is already open or pressure is wild. If it only spills after it has been running, pull the lid and shake the float. Log it.",
           "Not": "Not a locked Rochester / Mercarb / Weber number. Not the S&S Super E. Not Wix 33003 causing a spill out of the bowl."
         }
       }
@@ -839,19 +843,19 @@
       "part": "carb",
       "text": "Enzo: two S&S carbs, custom on the 181. Harley Super E/G on a car pump. Easy path: keep them. Measure pressure, Holley 12-804 if high (two outlets, page $51.95, inlet limit 7 psi), then circled needle 11-2195 and seat 11-2465 both sides. Shake floats 11-2187. Do not rip the custom manifold for a Rochester. Look for E or G cast on each body.",
       "patch": {
-        "pn": "2├ù S&S Super E/G",
+        "pn": "2× S&S Super E/G",
         "name": "Carburetors",
         "status": "replace",
-        "sheet": "2├ù S&S ┬╖ floods",
+        "sheet": "2× S&S · floods",
         "spec": {
-          "On sheet": "2├ù S&S ┬╖ floods",
+          "On sheet": "2× S&S · floods",
           "This one": "Enzo 9 Nov 2026. Two S&S carbs, custom on the 181. Drives a few minutes, then fuel spills, idle dies unless you keep giving it throttle, then it shuts off. Look for E or G cast under S&S SUPER on each body. Super E is 1-7/8 in, Super G is 2-1/16 in.",
           "Means": "Bowls overfilling. S&S Super E/G are Harley shorty carbs. They were built for a petcock, not a car pump. Extra fuel dumps into the intake so idle goes full rich. Throttle adds air until the overflow wins.",
-          "Easy": "Keep them. Do not rip the custom manifold off for a Rochester. First: measure fuel pressure at an inlet. Shop practice on Super E/G with a pump is about 1.5ΓÇô2 psi. A Locost electric pump is usually more than that. Holley 12-804 is 1ΓÇô4 psi, two outlets (one per carb), page $51.95, preset 2.8 ΓÇö turn it down. Inlet to that regulator is limited to 7 psi. If the pump is hotter, 12-804 is the wrong style. https://www.holley.com/products/fuel_systems/fuel_pumps_regulators_and_filters/regulators/carbureted_regulators/parts/12-804",
+          "Easy": "Keep them. Do not rip the custom manifold off for a Rochester. First: measure fuel pressure at an inlet. Shop practice on Super E/G with a pump is about 1.5–2 psi. A Locost electric pump is usually more than that. Holley 12-804 is 1–4 psi, two outlets (one per carb), page $51.95, preset 2.8 — turn it down. Inlet to that regulator is limited to 7 psi. If the pump is hotter, 12-804 is the wrong style. https://www.holley.com/products/fuel_systems/fuel_pumps_regulators_and_filters/regulators/carbureted_regulators/parts/12-804",
           "Needle": "S&S 11-2195, already circled on the folder page. Fits Super E and G. Page $19.95. Need two. https://autoplicity.com/8595253-ss-cycle-float-needle",
           "Seat": "S&S 11-2465 .160 in inlet seat, already circled. Fits Super E and G with 11-2195. Page $18.95. Need two. https://www.sscycle.com/shop-by-products/replacement-parts/carburetor-replacement-parts/",
-          "Float": "S&S 11-2187. Shake both ΓÇö if it sloshes, replace. Page $26.95 each. S&S sheet: top of float 1/8ΓÇô3/16 in below the bowl gasket surface with the needle spring compressed.",
-          "Enrichment": "Super E/G have no conventional choke. Fast-idle / enrichment lever. If that lever is up while hot, it stays rich. NAPA 732-1153 choke kit is still on the 2010 ticket with no application ΓÇö do not assume it is these carbs.",
+          "Float": "S&S 11-2187. Shake both — if it sloshes, replace. Page $26.95 each. S&S sheet: top of float 1/8–3/16 in below the bowl gasket surface with the needle spring compressed.",
+          "Enrichment": "Super E/G have no conventional choke. Fast-idle / enrichment lever. If that lever is up while hot, it stays rich. NAPA 732-1153 choke kit is still on the 2010 ticket with no application — do not assume it is these carbs.",
           "Not easy": "One marine Rochester 2-barrel is the stock 181 carb. That needs the original intake back. Custom dual S&S manifold means that is not a bolt-off/bolt-on.",
           "Not": "Not a locked Rochester / Mercarb / Weber. Not Wix 33003 causing a spill out of the bowl. S&S racing seat 11-2466 is not the circled 11-2465."
         }
@@ -862,22 +866,22 @@
       "at": "2026-11-10T14:00:00.000000+00:00",
       "system": "engine",
       "part": "carb",
-      "text": "Enzo 10 Nov 2026: previous owner took the electric pump off. The car is on a mechanical pump ΓÇö cam-driven by the engine, not a hand lever. Super E/G still want about 1.5ΓÇô2 psi; a typical carb mechanical pump is 4ΓÇô7. Taking the electric off does not fix the flood. Measure running pressure (mechanical does not run key-on / engine-off). Holley 12-804 still the easy regulator if the reading is under 7 psi. No pump SKU on a ticket.",
+      "text": "Enzo 10 Nov 2026: previous owner took the electric pump off. The car is on a mechanical pump — cam-driven by the engine, not a hand lever. Super E/G still want about 1.5–2 psi; a typical carb mechanical pump is 4–7. Taking the electric off does not fix the flood. Measure running pressure (mechanical does not run key-on / engine-off). Holley 12-804 still the easy regulator if the reading is under 7 psi. No pump SKU on a ticket.",
       "patch": {
-        "pn": "2├ù S&S Super E/G",
+        "pn": "2× S&S Super E/G",
         "name": "Carburetors",
         "status": "replace",
-        "sheet": "2├ù S&S ┬╖ floods",
+        "sheet": "2× S&S · floods",
         "spec": {
-          "On sheet": "2├ù S&S ┬╖ floods",
+          "On sheet": "2× S&S · floods",
           "This one": "Enzo 9 Nov 2026. Two S&S carbs, custom on the 181. Drives a few minutes, then fuel spills, idle dies unless you keep giving it throttle, then it shuts off. Look for E or G cast under S&S SUPER on each body. Super E is 1-7/8 in, Super G is 2-1/16 in.",
           "Means": "Bowls overfilling. S&S Super E/G are Harley shorty carbs. They were built for a petcock, not a car pump. Extra fuel dumps into the intake so idle goes full rich. Throttle adds air until the overflow wins.",
-          "Pump": "Enzo 10 Nov 2026: previous owner took the electric pump off. The car is on a mechanical pump ΓÇö cam-driven by the engine, not a hand lever. No pump SKU on any ticket. Do not lock a marine mechanical-pump number until the tag is read.",
-          "Easy": "Keep them. Do not rip the custom manifold off for a Rochester. First: measure fuel pressure at an inlet with the engine running ΓÇö a mechanical pump does not run key-on / engine-off. Shop practice on Super E/G is about 1.5ΓÇô2 psi. A typical carb mechanical pump is 4ΓÇô7 psi, still too much for these Harley needles. Taking the electric off does not fix the flood by itself. Holley 12-804 is 1ΓÇô4 psi, two outlets (one per carb), page $51.95, preset 2.8 ΓÇö turn it down. Inlet to that regulator is limited to 7 psi. A stock mechanical carb pump is usually in that band; if the reading is hotter, 12-804 is the wrong style. https://www.holley.com/products/fuel_systems/fuel_pumps_regulators_and_filters/regulators/carbureted_regulators/parts/12-804",
+          "Pump": "Enzo 10 Nov 2026: previous owner took the electric pump off. The car is on a mechanical pump — cam-driven by the engine, not a hand lever. No pump SKU on any ticket. Do not lock a marine mechanical-pump number until the tag is read.",
+          "Easy": "Keep them. Do not rip the custom manifold off for a Rochester. First: measure fuel pressure at an inlet with the engine running — a mechanical pump does not run key-on / engine-off. Shop practice on Super E/G is about 1.5–2 psi. A typical carb mechanical pump is 4–7 psi, still too much for these Harley needles. Taking the electric off does not fix the flood by itself. Holley 12-804 is 1–4 psi, two outlets (one per carb), page $51.95, preset 2.8 — turn it down. Inlet to that regulator is limited to 7 psi. A stock mechanical carb pump is usually in that band; if the reading is hotter, 12-804 is the wrong style. https://www.holley.com/products/fuel_systems/fuel_pumps_regulators_and_filters/regulators/carbureted_regulators/parts/12-804",
           "Needle": "S&S 11-2195, already circled on the folder page. Fits Super E and G. Page $19.95. Need two. https://autoplicity.com/8595253-ss-cycle-float-needle",
           "Seat": "S&S 11-2465 .160 in inlet seat, already circled. Fits Super E and G with 11-2195. Page $18.95. Need two. https://www.sscycle.com/shop-by-products/replacement-parts/carburetor-replacement-parts/",
-          "Float": "S&S 11-2187. Shake both ΓÇö if it sloshes, replace. Page $26.95 each. S&S sheet: top of float 1/8ΓÇô3/16 in below the bowl gasket surface with the needle spring compressed.",
-          "Enrichment": "Super E/G have no conventional choke. Fast-idle / enrichment lever. If that lever is up while hot, it stays rich. NAPA 732-1153 choke kit is still on the 2010 ticket with no application ΓÇö do not assume it is these carbs.",
+          "Float": "S&S 11-2187. Shake both — if it sloshes, replace. Page $26.95 each. S&S sheet: top of float 1/8–3/16 in below the bowl gasket surface with the needle spring compressed.",
+          "Enrichment": "Super E/G have no conventional choke. Fast-idle / enrichment lever. If that lever is up while hot, it stays rich. NAPA 732-1153 choke kit is still on the 2010 ticket with no application — do not assume it is these carbs.",
           "Not easy": "One marine Rochester 2-barrel is the stock 181 carb. That needs the original intake back. Custom dual S&S manifold means that is not a bolt-off/bolt-on.",
           "Not": "Not an electric pump. Not a locked mechanical pump SKU. Not a locked Rochester / Mercarb / Weber. Not Wix 33003 causing a spill out of the bowl. S&S racing seat 11-2466 is not the circled 11-2465."
         }
@@ -888,26 +892,26 @@
       "at": "2026-11-10T14:15:00.000000+00:00",
       "system": "engine",
       "part": "carb",
-      "text": "Re-read S&S folder prints. IMG_5937 (R SIDE) labels #7 Fuel Inlet ΓÇö brass barb on the float bowl, hose clamps on. Do not open the carb for the pressure test. Tee into that hose. Also labeled: #6 Overflow, #8 Bowl Vent, #9 Bowl Plug. IMG_5949 circles 11-2195, 11-2465, and o-ring 50-8009.",
+      "text": "Re-read S&S folder prints. IMG_5937 (R SIDE) labels #7 Fuel Inlet — brass barb on the float bowl, hose clamps on. Do not open the carb for the pressure test. Tee into that hose. Also labeled: #6 Overflow, #8 Bowl Vent, #9 Bowl Plug. IMG_5949 circles 11-2195, 11-2465, and o-ring 50-8009.",
       "patch": {
-        "pn": "2├ù S&S Super E/G",
+        "pn": "2× S&S Super E/G",
         "name": "Carburetors",
         "status": "replace",
-        "sheet": "2├ù S&S ┬╖ floods",
+        "sheet": "2× S&S · floods",
         "spec": {
-          "On sheet": "2├ù S&S ┬╖ floods",
+          "On sheet": "2× S&S · floods",
           "This one": "Enzo 9 Nov 2026. Two S&S carbs, custom on the 181. Drives a few minutes, then fuel spills, idle dies unless you keep giving it throttle, then it shuts off. Look for E or G cast under S&S SUPER on each body. Super E is 1-7/8 in, Super G is 2-1/16 in.",
           "Means": "Bowls overfilling. S&S Super E/G are Harley shorty carbs. They were built for a petcock, not a car pump. Extra fuel dumps into the intake so idle goes full rich. Throttle adds air until the overflow wins.",
-          "Pump": "Enzo 10 Nov 2026: previous owner took the electric pump off. The car is on a mechanical pump ΓÇö cam-driven by the engine, not a hand lever. No pump SKU on any ticket. Do not lock a marine mechanical-pump number until the tag is read.",
+          "Pump": "Enzo 10 Nov 2026: previous owner took the electric pump off. The car is on a mechanical pump — cam-driven by the engine, not a hand lever. No pump SKU on any ticket. Do not lock a marine mechanical-pump number until the tag is read.",
           "Line": "Enzo 10 Nov 2026: one fuel line splits into two right at the carbs. Regulator goes on that single line after the filter, before the tee.",
           "Inlet on paper": "IMG_5937 (R SIDE) labels #7 Fuel Inlet. It is the brass barb on the float bowl. Fuel hose clamps onto it. Do not open the bowl to measure pressure. Also on that page: #6 Overflow Tube Fitting, #8 Bowl Vent Hole, #9 Bowl Plug.",
-          "Easy": "Keep them. Do not rip the custom manifold off for a Rochester. First: measure fuel pressure with the engine running. Tee a gauge into the hose that feeds #7 Fuel Inlet. A mechanical pump does not run key-on / engine-off. Shop practice on Super E/G is about 1.5ΓÇô2 psi. A typical carb mechanical pump is 4ΓÇô7 psi, still too much for these Harley needles. Taking the electric off does not fix the flood by itself. Holley 12-804 is 1ΓÇô4 psi, two outlets (one per carb), page $51.95, preset 2.8 ΓÇö turn it down. Inlet to that regulator is limited to 7 psi. A stock mechanical carb pump is usually in that band; if the reading is hotter, 12-804 is the wrong style. https://www.holley.com/products/fuel_systems/fuel_pumps_regulators_and_filters/regulators/carbureted_regulators/parts/12-804",
+          "Easy": "Keep them. Do not rip the custom manifold off for a Rochester. First: measure fuel pressure with the engine running. Tee a gauge into the hose that feeds #7 Fuel Inlet. A mechanical pump does not run key-on / engine-off. Shop practice on Super E/G is about 1.5–2 psi. A typical carb mechanical pump is 4–7 psi, still too much for these Harley needles. Taking the electric off does not fix the flood by itself. Holley 12-804 is 1–4 psi, two outlets (one per carb), page $51.95, preset 2.8 — turn it down. Inlet to that regulator is limited to 7 psi. A stock mechanical carb pump is usually in that band; if the reading is hotter, 12-804 is the wrong style. https://www.holley.com/products/fuel_systems/fuel_pumps_regulators_and_filters/regulators/carbureted_regulators/parts/12-804",
           "Needle": "S&S 11-2195, already circled on IMG_5949. Fits Super E and G. Page $19.95. Need two. https://autoplicity.com/8595253-ss-cycle-float-needle",
           "Seat": "S&S 11-2465 .160 in inlet seat, already circled on IMG_5949. Fits Super E and G with 11-2195. Page $18.95. Need two. https://www.sscycle.com/shop-by-products/replacement-parts/carburetor-replacement-parts/",
           "O-ring": "Seat/bowl plug o-ring 50-8009 is also circled on IMG_5949. Replace it when the seat comes out.",
-          "Float": "S&S 11-2187 on the same parts list. Shake both ΓÇö if it sloshes, replace. Page $26.95 each. S&S sheet: top of float 1/8ΓÇô3/16 in below the bowl gasket surface with the needle spring compressed.",
-          "Enrichment": "Super E/G have no conventional choke. Fast-idle / enrichment lever. If that lever is up while hot, it stays rich. Two carbs ΓÇö both levers down after start. NAPA 732-1153 choke kit is still on the 2010 ticket with no application ΓÇö do not assume it is these carbs.",
-          "Tune": "Enzo 10 Nov 2026: current screws are not the print baseline ΓÇö tweaked earlier. Overheat then was no fan; fan is on now, not this idle. Reset BOTH carbs to IMG_5936 / 5937: mixture 1-1/4 turns out, idle speed 1/2 turn from catch, accel 2 turns out. Same on left and right. Enrichment down on both after start. Regulator 2 psi. Let it idle ΓÇö do not blip. 900ΓÇô1100 rpm is idle. If it spills, needles 11-2195 / seats 11-2465 both sides. If it dies clean, bump idle speed the same on both.",
+          "Float": "S&S 11-2187 on the same parts list. Shake both — if it sloshes, replace. Page $26.95 each. S&S sheet: top of float 1/8–3/16 in below the bowl gasket surface with the needle spring compressed.",
+          "Enrichment": "Super E/G have no conventional choke. Fast-idle / enrichment lever. If that lever is up while hot, it stays rich. Two carbs — both levers down after start. NAPA 732-1153 choke kit is still on the 2010 ticket with no application — do not assume it is these carbs.",
+          "Tune": "Enzo 10 Nov 2026: current screws are not the print baseline — tweaked earlier. Overheat then was no fan; fan is on now, not this idle. Reset BOTH carbs to IMG_5936 / 5937: mixture 1-1/4 turns out, idle speed 1/2 turn from catch, accel 2 turns out. Same on left and right. Enrichment down on both after start. Regulator 2 psi. Let it idle — do not blip. 900–1100 rpm is idle. If it spills, needles 11-2195 / seats 11-2465 both sides. If it dies clean, bump idle speed the same on both.",
           "Not easy": "One marine Rochester 2-barrel is the stock 181 carb. That needs the original intake back. Custom dual S&S manifold means that is not a bolt-off/bolt-on.",
           "Not": "Not an electric pump. Not a locked mechanical pump SKU. Not a locked Rochester / Mercarb / Weber. Not Wix 33003 causing a spill out of the bowl. S&S racing seat 11-2466 is not the circled 11-2465."
         }
@@ -920,19 +924,19 @@
       "part": "thermostat",
       "text": "Enzo 10 Nov 2026: housing pulled off the block, cleaned, corrosion came off. Keeping this casting. Waiting on Sierra 18-0164-9. Lid gasket 18-2831 already on hand from the thermostat kit. 18-1910 not bought. Stat still not locked.",
       "patch": {
-        "pn": "reuse ┬╖ 18-0164",
+        "pn": "reuse · 18-0164",
         "name": "Thermostat housing",
         "status": "watch",
-        "sheet": "cleaned ┬╖ gasket",
+        "sheet": "cleaned · gasket",
         "spec": {
-          "On sheet": "cleaned ┬╖ gasket",
+          "On sheet": "cleaned · gasket",
           "This one": "Enzo 10 Nov 2026. Housing pulled off the block. Gave it a clean. Corrosion came off with a screwdriver. Keeping this casting. Waiting on Sierra 18-0164-9 to reinstall. Lid gasket 18-2831 already on hand from the thermostat kit.",
-          "Marine": "Cooling parts are boat. 861493A07 / 18-1910 / Barr 47587 + 60372 stay analog only. Buck's EPS print still says industrial/irrigation ΓÇö that is the paperwork in the folder, not the housing on the car.",
+          "Marine": "Cooling parts are boat. 861493A07 / 18-1910 / Barr 47587 + 60372 stay analog only. Buck's EPS print still says industrial/irrigation — that is the paperwork in the folder, not the housing on the car.",
           "Clean": "Done 10 Nov 2026. Finger the gasket path and the thermostat ledge before the new gasket goes on. A screwdriver can leave a groove that will leak. 18-1910 only if a pit still crosses the seal.",
           "Jacket": "Housing is off now. Light down the block outlet. Flush if junk comes out. Flakes can clog the JEGS radiator. Coolant type was never invoiced.",
-          "Fail": "Pits still across the gasket path, eaten thermostat ledge, thin or cracked hose neck ΓåÆ Sierra 18-1910 / Mercury 861493A07. Not the current plan. Not bought.",
+          "Fail": "Pits still across the gasket path, eaten thermostat ledge, thin or cracked hose neck → Sierra 18-1910 / Mercury 861493A07. Not the current plan. Not bought.",
           "Two pieces": "Marine 181 housing is a lower body plus a top cover. Thermostat sits between them.",
-          "Kit": "18-1910 is off the buy list unless the seal face is still pitted through. Mercury 861493A07 / Sierra 18-1910. Page $122ΓÇô$193. https://www.marineengine.com/newparts/part_details.php?pnum=MER861493A07",
+          "Kit": "18-1910 is off the buy list unless the seal face is still pitted through. Mercury 861493A07 / Sierra 18-1910. Page $122–$193. https://www.marineengine.com/newparts/part_details.php?pnum=MER861493A07",
           "Lower": "This casting. Bolts to the block. Barr MC-29-47587 is the replacement lower if this one fails later.",
           "Cover": "Top lid stayed with the engine. Lid gasket 18-2831 is already on hand.",
           "Gasket": "Body-to-block: Sierra 18-0164 / 18-0164-9 2-pack, Mercury 27-8146801. AutoZone SKU 1064979. Waiting. Not bought until a receipt. Lid gasket 18-2831 already in the thermostat kit. https://www.autozone.com/p/sierra-marine-engine-coolant-thermostat-housing-gasket-18-0164-9/1064979",
@@ -948,11 +952,11 @@
       "at": "2026-11-11T02:38:00.000000+00:00",
       "system": "engine",
       "part": "carb",
-      "text": "Enzo 10 Nov 2026: car starts. Regulator at 2 psi, leak fixed. Current screws are not the print baseline ΓÇö tweaked earlier. Overheat then was no fan; fan is on now, not this idle. Reset both carbs to IMG_5936 / 5937: mixture 1-1/4 out, idle speed 1/2 turn from catch, accel 2 turns out. Enrichment down on both after start. Let it idle. 900ΓÇô1100 rpm is idle. Do not blip. If it spills, needles next.",
+      "text": "Enzo 10 Nov 2026: car starts. Regulator at 2 psi, leak fixed. Current screws are not the print baseline — tweaked earlier. Overheat then was no fan; fan is on now, not this idle. Reset both carbs to IMG_5936 / 5937: mixture 1-1/4 out, idle speed 1/2 turn from catch, accel 2 turns out. Enrichment down on both after start. Let it idle. 900–1100 rpm is idle. Do not blip. If it spills, needles next.",
       "patch": {
         "spec": {
-          "Tune": "Enzo 10 Nov 2026: current screws are not the print baseline ΓÇö tweaked earlier. Overheat then was no fan; fan is on now, not this idle. Reset BOTH carbs to IMG_5936 / 5937: mixture 1-1/4 turns out, idle speed 1/2 turn from catch, accel 2 turns out. Same on left and right. Enrichment down on both after start. Regulator 2 psi. Let it idle ΓÇö do not blip. 900ΓÇô1100 rpm is idle. If it spills, needles 11-2195 / seats 11-2465 both sides. If it dies clean, bump idle speed the same on both.",
-          "Enrichment": "Super E/G have no conventional choke. Fast-idle / enrichment lever. If that lever is up while hot, it stays rich. Two carbs ΓÇö both levers down after start. NAPA 732-1153 choke kit is still on the 2010 ticket with no application ΓÇö do not assume it is these carbs."
+          "Tune": "Enzo 10 Nov 2026: current screws are not the print baseline — tweaked earlier. Overheat then was no fan; fan is on now, not this idle. Reset BOTH carbs to IMG_5936 / 5937: mixture 1-1/4 turns out, idle speed 1/2 turn from catch, accel 2 turns out. Same on left and right. Enrichment down on both after start. Regulator 2 psi. Let it idle — do not blip. 900–1100 rpm is idle. If it spills, needles 11-2195 / seats 11-2465 both sides. If it dies clean, bump idle speed the same on both.",
+          "Enrichment": "Super E/G have no conventional choke. Fast-idle / enrichment lever. If that lever is up while hot, it stays rich. Two carbs — both levers down after start. NAPA 732-1153 choke kit is still on the 2010 ticket with no application — do not assume it is these carbs."
         }
       }
     },
@@ -964,8 +968,8 @@
       "text": "Enzo 10 Nov 2026 night: 1-1/4 is mixture (side screw) only, not idle speed. 5-1/4 turns of idle speed started at 3k and held. Later ~2k cold, no choke, no blip, exhaust pop, then rpm dropped and it died. Letting it cool. Catch on C is 1/2 turn after the red bar just moves.",
       "patch": {
         "spec": {
-          "Tune": "Enzo 10 Nov 2026 night: 1-1/4 is MIXTURE only (A, side spring screw). It does not set 3k/6k rpm. Idle SPEED is C, the screw by the cable wheel ΓÇö 1/2 turn from catch, not 1-1/4. 5-1/4 turns of C started at 3k and held. Later ~2k cold, no choke, no blip, exhaust pop, then it died. Catch = engine off, back C out until the red bar is slack, in until the wheel/bar just moves, then 1/2 turn. Same both. A pop then stall in a few seconds is not warm-up. If it pops, A out 1/4 more both. Do not open C to hide it. 900ΓÇô1100 is warm idle. Regulator 2 psi. If it spills, needles 11-2195 / seats 11-2465 both sides.",
-          "Enrichment": "Super E/G have no conventional choke. The big red lever is enrichment. Cold: up to start. Down on both after it runs. Do not cold-idle with both down to prove it. If a lever stays up while hot, it stays rich. NAPA 732-1153 choke kit is still on the 2010 ticket with no application ΓÇö do not assume it is these carbs."
+          "Tune": "Enzo 10 Nov 2026 night: 1-1/4 is MIXTURE only (A, side spring screw). It does not set 3k/6k rpm. Idle SPEED is C, the screw by the cable wheel — 1/2 turn from catch, not 1-1/4. 5-1/4 turns of C started at 3k and held. Later ~2k cold, no choke, no blip, exhaust pop, then it died. Catch = engine off, back C out until the red bar is slack, in until the wheel/bar just moves, then 1/2 turn. Same both. A pop then stall in a few seconds is not warm-up. If it pops, A out 1/4 more both. Do not open C to hide it. 900–1100 is warm idle. Regulator 2 psi. If it spills, needles 11-2195 / seats 11-2465 both sides.",
+          "Enrichment": "Super E/G have no conventional choke. The big red lever is enrichment. Cold: up to start. Down on both after it runs. Do not cold-idle with both down to prove it. If a lever stays up while hot, it stays rich. NAPA 732-1153 choke kit is still on the 2010 ticket with no application — do not assume it is these carbs."
         }
       }
     },
@@ -974,12 +978,12 @@
       "at": "2026-11-11T05:35:00.000000+00:00",
       "system": "engine",
       "part": "carb",
-      "text": "Idle held at about 1.5k on 1-3/4 mixture with the choke down. Stopped ΓÇö valve cover gasket leaking oil, a little smoke. New gasket due 11 Nov 2026. Next: gasket on, then lower idle speed toward 900ΓÇô1100. Leave mixture at 1-3/4.",
+      "text": "Idle held at about 1.5k on 1-3/4 mixture with the choke down. Stopped — valve cover gasket leaking oil, a little smoke. New gasket due 11 Nov 2026. Next: gasket on, then lower idle speed toward 900–1100. Leave mixture at 1-3/4.",
       "patches": {
         "carb": {
           "spec": {
-            "Tune": "Mixture A is 1-3/4 out on both. In is leaner, out is richer. Count from a soft seat, not from where it was. Print starts at 1-1/4. This car died at 1-1/4, lasted longer at 1-1/2, held at 1-3/4 with the choke down at about 1.5k. Leave A there. Idle speed C: catch is when the red bar just twitches, then 1/2 turn. 2k can run even when mixture is lean ΓÇö that hides the stall. Do not open C to keep it alive. Warm idle is 900ΓÇô1100 after the valve cover gasket is on. Regulator 2 psi. If it spills, needles.",
-            "Enrichment": "Big red lever on each carb ΓÇö not the long red bar. Up to start. Down once it is running. If a lever stays up while hot, it stays rich."
+            "Tune": "Mixture A is 1-3/4 out on both. In is leaner, out is richer. Count from a soft seat, not from where it was. Print starts at 1-1/4. This car died at 1-1/4, lasted longer at 1-1/2, held at 1-3/4 with the choke down at about 1.5k. Leave A there. Idle speed C: catch is when the red bar just twitches, then 1/2 turn. 2k can run even when mixture is lean — that hides the stall. Do not open C to keep it alive. Warm idle is 900–1100 after the valve cover gasket is on. Regulator 2 psi. If it spills, needles.",
+            "Enrichment": "Big red lever on each carb — not the long red bar. Up to start. Down once it is running. If a lever stays up while hot, it stays rich."
           }
         },
         "valve-cover-gasket": {
@@ -995,22 +999,22 @@
       "at": "2026-11-13T03:28:00.000000+00:00",
       "system": "engine",
       "part": "valve-cover-gasket",
-      "text": "Enzo 12 Nov 2026: OΓÇÖReilly Fel-Pro 17900 cork-rubber going on. Same 153/181 gasket as Sierra 18-0347 / GM 14096154. 11 Nov cork was not torn ΓÇö extra precaution. Cover kept. 40 in-lb, no red locker. RTV layer on the cover flange and edges because the lid is old. 2 psi starved, 4 psi started, running 3 psi. Held about 1.5k at 1-3/4.",
+      "text": "Enzo 12 Nov 2026: O’Reilly Fel-Pro 17900 cork-rubber going on. Same 153/181 gasket as Sierra 18-0347 / GM 14096154. 11 Nov cork was not torn — extra precaution. Cover kept. 40 in-lb, no red locker. RTV layer on the cover flange and edges because the lid is old. 2 psi starved, 4 psi started, running 3 psi. Held about 1.5k at 1-3/4.",
       "patches": {
         "carb": {
           "spec": {
-            "Tune": "Mixture A is 1-3/4 out on both. In is leaner, out is richer. Count from a soft seat, not from where it was. Print starts at 1-1/4. This car died at 1-1/4, lasted longer at 1-1/2, held at 1-3/4 with the choke down at about 1.5k. Leave A there. Idle speed C: catch is when the red bar just twitches, then 1/2 turn. 2k can run even when mixture is lean ΓÇö that hides the stall. Do not open C to keep it alive. Last hold was about 1.5k at 3 psi. Warm idle is 900ΓÇô1100. 2 psi starved the bowls; 4 psi woke it. If it spills, needles."
+            "Tune": "Mixture A is 1-3/4 out on both. In is leaner, out is richer. Count from a soft seat, not from where it was. Print starts at 1-1/4. This car died at 1-1/4, lasted longer at 1-1/2, held at 1-3/4 with the choke down at about 1.5k. Leave A there. Idle speed C: catch is when the red bar just twitches, then 1/2 turn. 2k can run even when mixture is lean — that hides the stall. Do not open C to keep it alive. Last hold was about 1.5k at 3 psi. Warm idle is 900–1100. 2 psi starved the bowls; 4 psi woke it. If it spills, needles."
           }
         },
         "valve-cover-gasket": {
-          "notes": "OΓÇÖReilly 12 Nov 2026. No receipt.",
+          "notes": "O’Reilly 12 Nov 2026. No receipt.",
           "pn": "17900",
           "status": "ok",
-          "sheet": "17900 ┬╖ 18-0347",
+          "sheet": "17900 · 18-0347",
           "spec": {
-            "On sheet": "17900 ┬╖ 18-0347",
-            "This one": "Fel-Pro Marine 17900 cork-rubber on the car 12 Nov 2026, from OΓÇÖReilly. Same 153/181 gasket as Sierra 18-0347 / NAPA SME180347 / GM 14096154. Cork bits in a rubber binder ΓÇö not a molded silicone lid. NAPA FPG17900: https://www.napaonline.com/en/p/FPG17900",
-            "Now": "Fel-Pro 17900 going on 12 Nov 2026. 11 Nov gasket was not torn ΓÇö extra precaution. Cover kept. 40 in-lb, no red locker. RTV layer on the cover flange and edges because the lid is old."
+            "On sheet": "17900 · 18-0347",
+            "This one": "Fel-Pro Marine 17900 cork-rubber on the car 12 Nov 2026, from O’Reilly. Same 153/181 gasket as Sierra 18-0347 / NAPA SME180347 / GM 14096154. Cork bits in a rubber binder — not a molded silicone lid. NAPA FPG17900: https://www.napaonline.com/en/p/FPG17900",
+            "Now": "Fel-Pro 17900 going on 12 Nov 2026. 11 Nov gasket was not torn — extra precaution. Cover kept. 40 in-lb, no red locker. RTV layer on the cover flange and edges because the lid is old."
           }
         }
       }
@@ -1024,7 +1028,7 @@
       "patches": {
         "carb": {
           "spec": {
-            "Tune": "Mixture A is 2 turns out on both. In is leaner, out is richer. Count from a soft seat, not from where it was. Print starts at 1-1/4. Died at 1-1/4, longer at 1-1/2. 1-3/4 held only with a full bowl. 12 Nov night: cold, 3 psi, B up, died with pops at 1-3/4. Out 1/4 to 2 turns, fired, held 1.5k, one crack then ran. Leave A there. Idle speed C: catch is when the red bar just twitches, then 1/2 turn. 2k can run even when mixture is lean ΓÇö that hides the stall. Do not open C to keep it alive. Last hold was about 1.5k at 3 psi. Warm idle is 900ΓÇô1100. 2 psi starved the bowls. 4 psi plus reseated plugs woke a no-start. If it spills, needles."
+            "Tune": "Mixture A is 2 turns out on both. In is leaner, out is richer. Count from a soft seat, not from where it was. Print starts at 1-1/4. Died at 1-1/4, longer at 1-1/2. 1-3/4 held only with a full bowl. 12 Nov night: cold, 3 psi, B up, died with pops at 1-3/4. Out 1/4 to 2 turns, fired, held 1.5k, one crack then ran. Leave A there. Idle speed C: catch is when the red bar just twitches, then 1/2 turn. 2k can run even when mixture is lean — that hides the stall. Do not open C to keep it alive. Last hold was about 1.5k at 3 psi. Warm idle is 900–1100. 2 psi starved the bowls. 4 psi plus reseated plugs woke a no-start. If it spills, needles."
           }
         }
       }
@@ -1049,12 +1053,12 @@
       "at": "2026-11-13T04:13:00.000000+00:00",
       "system": "engine",
       "part": "valve-cover-gasket",
-      "text": "Enzo 12 Nov 2026 night: gasket fixed. Rear weep stopped. Next: nibble C toward 900ΓÇô1100. A stays 2 turns. 3 psi.",
+      "text": "Enzo 12 Nov 2026 night: gasket fixed. Rear weep stopped. Next: nibble C toward 900–1100. A stays 2 turns. 3 psi.",
       "patches": {
         "valve-cover-gasket": {
           "status": "ok",
           "spec": {
-            "Now": "Fel-Pro 17900 on with RTV on the cover flange. 12 Nov night: rear weep stopped. Cover kept. Idle next: nibble C toward 900ΓÇô1100, A stays 2 turns, 3 psi."
+            "Now": "Fel-Pro 17900 on with RTV on the cover flange. 12 Nov night: rear weep stopped. Cover kept. Idle next: nibble C toward 900–1100, A stays 2 turns, 3 psi."
           }
         }
       }
@@ -1064,11 +1068,11 @@
       "at": "2026-11-13T04:29:00.000000+00:00",
       "system": "engine",
       "part": "carb",
-      "text": "Enzo 12 Nov 2026 night: idle about 1.3k, targeting 1k. Sounds good. Smoke from the exhaust-manifold flange ΓÇö that spot is blacker, gasket thin, old RTV cooking. Do not blob more silicone. Snug the nuts cold. Muffler cement is the no-pull band-aid.",
+      "text": "Enzo 12 Nov 2026 night: idle about 1.3k, targeting 1k. Sounds good. Smoke from the exhaust-manifold flange — that spot is blacker, gasket thin, old RTV cooking. Do not blob more silicone. Snug the nuts cold. Muffler cement is the no-pull band-aid.",
       "patches": {
         "carb": {
           "spec": {
-            "Tune": "Mixture A is 2 turns out on both. In is leaner, out is richer. Count from a soft seat, not from where it was. Print starts at 1-1/4. Died at 1-1/4, longer at 1-1/2. 1-3/4 held only with a full bowl. 12 Nov night: out 1/4 to 2 turns, held 1.5k, then nibble C. Last hold about 1.3k at 3 psi, targeting 1k. Leave A there. Idle speed C: catch is when the red bar just twitches, then 1/2 turn. Do not open C to keep it alive. Warm idle is 900ΓÇô1100. 2 psi starved the bowls. 4 psi plus reseated plugs woke a no-start. If it spills, needles."
+            "Tune": "Mixture A is 2 turns out on both. In is leaner, out is richer. Count from a soft seat, not from where it was. Print starts at 1-1/4. Died at 1-1/4, longer at 1-1/2. 1-3/4 held only with a full bowl. 12 Nov night: out 1/4 to 2 turns, held 1.5k, then nibble C. Last hold about 1.3k at 3 psi, targeting 1k. Leave A there. Idle speed C: catch is when the red bar just twitches, then 1/2 turn. Do not open C to keep it alive. Warm idle is 900–1100. 2 psi starved the bowls. 4 psi plus reseated plugs woke a no-start. If it spills, needles."
           }
         }
       }
@@ -1082,7 +1086,7 @@
       "patches": {
         "carb": {
           "spec": {
-            "Tune": "Mixture A is 2 turns out on both. In is leaner, out is richer. Count from a soft seat, not from where it was. Print starts at 1-1/4. 12 Nov night: out 1/4 to 2 turns, then nibble C. Last hold about 1k at 3 psi ΓÇö Super Tach II on 1, dipped to ~950, two pops, stayed running. Leave A and C there. Warm idle is 900ΓÇô1100. Do not open C to keep it alive. 2 psi starved the bowls. 4 psi plus reseated plugs woke a no-start. If it spills, needles."
+            "Tune": "Mixture A is 2 turns out on both. In is leaner, out is richer. Count from a soft seat, not from where it was. Print starts at 1-1/4. 12 Nov night: out 1/4 to 2 turns, then nibble C. Last hold about 1k at 3 psi — Super Tach II on 1, dipped to ~950, two pops, stayed running. Leave A and C there. Warm idle is 900–1100. Do not open C to keep it alive. 2 psi starved the bowls. 4 psi plus reseated plugs woke a no-start. If it spills, needles."
           }
         }
       }
@@ -1092,11 +1096,11 @@
       "at": "2026-11-13T06:58:00.000000+00:00",
       "system": "engine",
       "part": "valve-cover-gasket",
-      "text": "Enzo 13 Nov 2026: drove low speed, idle held ~1k. One hot stop: pops, rpm under 1k, recovered. Next fuel test 3.5 psi. Gasket leaking sides and rear ΓÇö redo dry, reuse 17900.",
+      "text": "Enzo 13 Nov 2026: drove low speed, idle held ~1k. One hot stop: pops, rpm under 1k, recovered. Next fuel test 3.5 psi. Gasket leaking sides and rear — redo dry, reuse 17900.",
       "patches": {
         "carb": {
           "spec": {
-            "Tune": "Mixture A is 2 turns out on both. In is leaner, out is richer. Count from a soft seat. 12 Nov night: held ~1k at 3 psi. Drove low speed 12ΓÇô13 Nov, idle held. One hot stop: pops, rpm dipped under 1k, recovered. Next fuel test: 3.5 psi. If it drips, back to 3 ΓÇö needles, not more pressure. Leave A. C stays at the 1k hold. Do not open C to keep it alive."
+            "Tune": "Mixture A is 2 turns out on both. In is leaner, out is richer. Count from a soft seat. 12 Nov night: held ~1k at 3 psi. Drove low speed 12–13 Nov, idle held. One hot stop: pops, rpm dipped under 1k, recovered. Next fuel test: 3.5 psi. If it drips, back to 3 — needles, not more pressure. Leave A. C stays at the 1k hold. Do not open C to keep it alive."
           }
         },
         "valve-cover-gasket": {
@@ -1130,7 +1134,7 @@
       "patches": {
         "carb": {
           "spec": {
-            "Tune": "Mixture A is 2 turns out on both. Leave A. C at ~1k. Regulator was 3.5 for stop idle. Road test 13 Nov: floods moments after driving at 3.5 ΓÇö clears only at ~5k, then dies rich coming down. That is needles overpowered, not mixture. Do not open C. Do not go to 4. Next: 11-2195 / 11-2465 / 50-8009 both carbs."
+            "Tune": "Mixture A is 2 turns out on both. Leave A. C at ~1k. Regulator was 3.5 for stop idle. Road test 13 Nov: floods moments after driving at 3.5 — clears only at ~5k, then dies rich coming down. That is needles overpowered, not mixture. Do not open C. Do not go to 4. Next: 11-2195 / 11-2465 / 50-8009 both carbs."
           }
         },
         "valve-cover-gasket": {
@@ -1146,19 +1150,19 @@
       "at": "2026-11-20T18:00:00.000000+00:00",
       "system": "engine",
       "part": "carb",
-      "text": "Bowl assemblies replaced with S&S 11-2388P x2 (full bowl). Sticky float was ~2 mm. Missing accel-pump pin on one carb and O-rings on both ΓÇö addressed at install. Overflow hose is 0.120 in ID x 0.250 in OD (19-0262-S / 27369-76). Overflow is not bypass."
+      "text": "Bowl assemblies replaced with S&S 11-2388P x2 (full bowl). Sticky float was ~2 mm. Missing accel-pump pin on one carb and O-rings on both — addressed at install. Overflow hose is 0.120 in ID x 0.250 in OD (19-0262-S / 27369-76). Overflow is not bypass."
     },
     {
       "id": "n41",
       "at": "2026-11-20T19:00:00.000000+00:00",
       "system": "fuel",
-      "text": "AN6 fuel redo locked. Tank bung measured 1/4 in NPT (thread OD ~13.70 mm). Old hard line OD ~8 mm ~ 5/16 in. Top bung + dip tube to floor; Edelbrock 17302 gravity-fed ΓÇö mount pump below fuel level, short primed inlet (siphon path). Path: tank 1/4 NPT->-6 -> PTFE -> Chase 5/16->-6 -> 17302 -> Chase -> PTFE -> Evil Energy 10 um inline (-6) -> firewall -> 3/8 NPT->-6 -> single-outlet 1-4 psi reg set ~2.5-3 -> 3/8 NPT->-6 -> PTFE -> -6 Y -> -6->barb + short rubber -> Super E/G #7. Cap/block mechanical pump when electric is on. Sheet: public/fuel-an6-redo.html."
+      "text": "AN6 fuel redo locked. Tank bung measured 1/4 in NPT (thread OD ~13.70 mm). Old hard line OD ~8 mm ~ 5/16 in. Top bung + dip tube to floor; Edelbrock 17302 gravity-fed — mount pump below fuel level, short primed inlet (siphon path). Path: tank 1/4 NPT->-6 -> PTFE -> Chase 5/16->-6 -> 17302 -> Chase -> PTFE -> Evil Energy 10 um inline (-6) -> firewall -> 3/8 NPT->-6 -> single-outlet 1-4 psi reg set ~2.5-3 -> 3/8 NPT->-6 -> PTFE -> -6 Y -> -6->barb + short rubber -> Super E/G #7. Cap/block mechanical pump when electric is on. Sheet: public/fuel-an6-redo.html."
     },
     {
       "id": "n42",
       "at": "2026-11-20T19:30:00.000000+00:00",
       "system": "fuel",
-      "text": "HAVE on the AN6 path: Evil Energy PTFE -6 kit B0CQT1S1X8 (E10 OK ΓÇö do not use CPE nylon kit), Chase Bays 5/16->-6 x2, Edelbrock 17302 (4-7 psi, 38 GPH, 5/16 barbs + screw-on prefilter; diesel SKU, gas twin 17301), Evil Energy 10 um AN6 inline filter + -6 adapters, 1/4 NPT->-6 tank adapter. Rejected: Evil Energy 75 psi deadhead pump; CPE kit for pump gas."
+      "text": "HAVE on the AN6 path: Evil Energy PTFE -6 kit B0CQT1S1X8 (E10 OK — do not use CPE nylon kit), Chase Bays 5/16->-6 x2, Edelbrock 17302 (4-7 psi, 38 GPH, 5/16 barbs + screw-on prefilter; diesel SKU, gas twin 17301), Evil Energy 10 um AN6 inline filter + -6 adapters, 1/4 NPT->-6 tank adapter. Rejected: Evil Energy 75 psi deadhead pump; CPE kit for pump gas."
     },
     {
       "id": "n43",
@@ -1171,19 +1175,19 @@
       "id": "n44",
       "at": "2026-11-22T17:00:00.000000+00:00",
       "system": "engine",
-      "text": "Starter bolt shear on the 181: Chevy starter uses 3/8-16 into the block with ~1/4 in knurl pilot before the threads. Pilot must be cut/reamed clean before chasing threads. Cutaway logged at public/starter-bolt-hole.html. MerCruiser 181 / Chevy 181 ΓÇö not an S10 engine; Iron Duke is a different donor path."
+      "text": "Starter bolt shear on the 181: Chevy starter uses 3/8-16 into the block with ~1/4 in knurl pilot before the threads. Pilot must be cut/reamed clean before chasing threads. Cutaway logged at public/starter-bolt-hole.html. MerCruiser 181 / Chevy 181 — not an S10 engine; Iron Duke is a different donor path."
     },
     {
       "id": "n45",
       "at": "2026-11-23T15:00:00.000000+00:00",
       "system": "driveline",
-      "text": "Clutch incomplete release ΓÇö grind in reverse and on downshifts. Bleed and adjust first; do not chase air noise. Throttle sticky return was mechanical ΓÇö return spring + free linkage."
+      "text": "Clutch incomplete release — grind in reverse and on downshifts. Bleed and adjust first; do not chase air noise. Throttle sticky return was mechanical — return spring + free linkage."
     },
     {
       "id": "n46",
       "at": "2026-11-24T18:00:00.000000+00:00",
       "system": "electrical",
-      "text": "Cracked plug wire can arc to ground ΓÇö fire risk with fuel vapor. Replace the whole set. Stamp GMC 907901 did not resolve as wires (Monroe strut). Closest store hit Duralast 9079. Match HEI vs EST + lengths for the 181 (marine EST: Quicksilver 84-816761Q14 / Sierra 18-8833-1)."
+      "text": "Cracked plug wire can arc to ground — fire risk with fuel vapor. Replace the whole set. Stamp GMC 907901 did not resolve as wires (Monroe strut). Closest store hit Duralast 9079. Match HEI vs EST + lengths for the 181 (marine EST: Quicksilver 84-816761Q14 / Sierra 18-8833-1)."
     },
     {
       "id": "n47",
@@ -1195,7 +1199,7 @@
       "id": "n48",
       "at": "2026-11-26T20:00:00.000000+00:00",
       "system": "engine",
-      "text": "Gearbox confirmed S10 5-speed. Case SKU still unread ΓÇö need a case tag photo before ordering anything gearbox-side."
+      "text": "Gearbox confirmed S10 5-speed. Case SKU still unread — need a case tag photo before ordering anything gearbox-side."
     },
     {
       "id": "pn-mwzgc69m",

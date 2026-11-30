@@ -37,7 +37,7 @@ Locost Seven chassis **1442**. Owner: Enzo. Site/repo: `ebocc04/ZoProjectsAuto` 
 - Stamp **GMC 907901** did not resolve as wires (Monroe strut). Closest store hit: Duralast **9079**. Match HEI vs EST + lengths for 181 (marine: Quicksilver 84-816761Q14 / Sierra 18-8833-1 for EST).
 
 ## Seats / body
-- Budget seats: target ~18.5″ width; Amazon brown seats too wide. Prefer used Miata; skip $500 Cobras. Bare metal no. Cognac vinyl sheets discussed for upholstery DIY.
+- Seats: **1995–2005 Mazda Miata** frames (Enzo 29 Nov 2026). 2011 Upholstery Room ticket was black Wave/Solar Fleece cover labor on those frames. Target ~18.5″ width; Amazon brown too wide. Prefer beige/parchment or white pair next; skip $500 Cobras. Bare metal no.
 
 ## Open / pending
 - Bench AN6 fuel system with Edelbrock micro (or 17301) + low-psi dual reg.

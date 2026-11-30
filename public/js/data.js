@@ -137,11 +137,11 @@ window.ZO = {
     {
       id: "body",
       name: "Body",
-      short: "Kinetic body, two black seats",
-      status: "ok",
-      statusLabel: "Documented",
+      short: "Kinetic body, Miata seats",
+      status: "watch",
+      statusLabel: "Seats sourcing",
       summary:
-        "Kinetic nose, scuttle, steamroller fenders, windshield kit. Able Glass 15-1/2×37-1/2 green lami. Hot Rod Leather DFHS-4 plus SSGL-4 loops. Two seats from The Upholstery Room, Huntsville, 23 Feb 2011: Wave / Solar Fleece, black, labor and padding $525. Patriot side-pipe instructions still have no invoice. Speedway chrome side exhaust 91013460, 60 in, was bought 2 Aug 2008. Exhaust bends 91013670 / 91013874, with “NO.” written on the 1-1/2 in line."
+        "Kinetic nose, scuttle, steamroller fenders, windshield kit. Able Glass 15-1/2×37-1/2 green lami. Hot Rod Leather DFHS-4 plus SSGL-4 loops. Seats: Enzo 29 Nov 2026 — frames are 1995–2005 Mazda Miata (NA/NB). 2011 Upholstery Room ticket is Wave / Solar Fleece black cover labor $525 on those frames, not a different seat brand. Prefer beige or white pair next. Patriot side-pipe instructions still have no invoice. Speedway chrome side exhaust 91013460, 60 in, was bought 2 Aug 2008. Exhaust bends 91013670 / 91013874, with “NO.” written on the 1-1/2 in line."
     },
     {
       id: "electrical",
@@ -1647,25 +1647,21 @@ window.ZO = {
     {
       id: "seats-upholstery",
       name: "Seats",
-      pn: "Wave / Solar Fleece, black",
-      brand: "The Upholstery Room, Huntsville",
+      pn: "1995–2005 Mazda Miata NA/NB",
+      brand: "Mazda (frames) · Upholstery Room cover work 2011",
       system: "body",
-      role: "Two seats, labor and padding",
-      status: "ok",
-      confidence: "Handwritten invoice 2/23/11",
+      role: "Two bucket seats — Miata frames",
+      status: "replace",
+      confidence: "Enzo 29 Nov 2026: frames are 1995–2005 Miata. Folder has 2/23/11 Upholstery Room cover invoice only.",
       qty: "2",
       spec: [
-        { k: "Material written", v: "Wave — Solar Fleece" },
-        { k: "Color written", v: "Black" },
-        { k: "Work", v: "Seats, labor and padding — $525.00" },
-        { k: "Tax", v: "$43.31" },
-        { k: "Total", v: "$568.31" },
-        { k: "Deposit", v: "$200.00, balance $368.31" },
-        { k: "Shop", v: "526 11th St, Huntsville TX 77340, 936-435-0211" },
-        { k: "Sold to", v: "James Bowers. Phone on the ship-to line 936-891-7236" },
-        { k: "Under the totals", v: "A handwritten line reads like a through-date of Apr 7. The letters in front of it are tight." }
+        { k: "Frames", v: "1995–2005 Mazda Miata (NA late / NB). Width target ~18.5 in — Miata fits the Locost cockpit better than the Amazon brown seats that were too wide." },
+        { k: "Want", v: "Beige / parchment / tan pair preferred. White better if found — OEM Miata almost never did pure white; parchment/tan is the light factory color. White usually means re-cover or aftermarket." },
+        { k: "2011 cover ticket", v: "Wave / Solar Fleece, black. Seats, labor and padding — $525.00. Tax $43.31. Total $568.31. Deposit $200, balance $368.31." },
+        { k: "Shop", v: "The Upholstery Room, 526 11th St, Huntsville TX 77340, 936-435-0211. Sold to James Bowers." },
+        { k: "Not", v: "Not $500 Cobra replicas. Not bare metal. Cognac vinyl DIY was discussed earlier as an alternate cover path." }
       ],
-      notes: "No foam brand, no frame number, and no stitch count beyond what is written here.",
+      notes: "Keep the Miata frame/rail story straight when buying: NA (90–97) and NB (99–05) seats/rails are not always drop-in swaps without the matching rails. Confirm rails with the pair.",
       evidence: ["IMG_5958"]
     },
     {
@@ -1923,7 +1919,7 @@ window.ZO = {
         n: "11",
         title: "Body",
         system: "body",
-        body: "Kinetic TTL nose bf01s, superscuttle bf04s, 12 in steamroller fenders, windshield kit bw01n. Able Glass 15-1/2×37-1/2 1/4 green lami, W/O 05157111. Hot Rod Leather DFHS-4, buckle pads BP-4, guide loops SSGL-4. The Upholstery Room, 23 Feb 2011: two seats, Wave / Solar Fleece, black, labor and padding $525. Patriot side-pipe instructions still have no invoice. Speedway chrome side exhaust 91013460, 60 in, 2 Aug 2008, $172.99. Bends 91013670 (1-1/2 in ×4, marked NO.) and 91013874 (2 in ×1).",
+        body: "Kinetic TTL nose bf01s, superscuttle bf04s, 12 in steamroller fenders, windshield kit bw01n. Able Glass 15-1/2×37-1/2 1/4 green lami, W/O 05157111. Hot Rod Leather DFHS-4, buckle pads BP-4, guide loops SSGL-4. Seats are 1995–2005 Mazda Miata frames (Enzo 29 Nov 2026); Upholstery Room 23 Feb 2011 was black Wave / Solar Fleece cover labor $525 on those frames. Prefer beige or white pair next. Patriot side-pipe instructions still have no invoice. Speedway chrome side exhaust 91013460, 60 in, 2 Aug 2008, $172.99. Bends 91013670 (1-1/2 in ×4, marked NO.) and 91013874 (2 in ×1).",
         evidence: ["IMG_5885", "IMG_5886", "IMG_5830"]
       },
       {

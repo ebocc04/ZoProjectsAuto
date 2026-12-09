@@ -19,6 +19,7 @@ Locost Seven chassis **1442**. Owner: Enzo. Site/repo: `ebocc04/ZoProjectsAuto` 
 - Flood history: sticky float ~2 mm; bowls replaced with **11-2388P** ×2 (full bowl assemblies). Missing accel-pump pin one carb + O-rings both — addressed at install.
 - Overflow hose: **0.120″ ID × 0.250″ OD** (19-0262-S / 27369-76). Overflow ≠ bypass.
 - Cover gasket: Fel-Pro **17900** cork — road-test dry / OK logged.
+- Starter: Delco **1998318** (10MT direct-drive). Like-for-like Sierra **18-5900** / Arco **30118** family — not PG260 mini. New knurled bolts HAVE: O’Reilly Dorman **678-107** (long) + **678-001** (short); torque **30 lb-ft**.
 - Clutch: incomplete release (grind reverse + downshifts) — bleed/adjust first, not “air noise”.
 - Throttle: return spring + free linkage (sticky return was mechanical).
 

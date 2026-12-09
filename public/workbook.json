@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T02:01:01.000Z",
+  "updatedAt": "2026-12-09T02:46:00.000Z",
   "projectDefs": {
     "brake-lock": {
       "id": "brake-lock",
@@ -152,7 +152,8 @@
         "Bowl assemblies replaced with S&S 11-2388P x2 (full bowl). Sticky float was ~2 mm. Missing accel-pump pin on one carb and O-rings on both — addressed at install. Overflow hose is 0.120 in ID x 0.250 in OD (19-0262-S / 27369-76). Overflow is not bypass.",
         "Fel-Pro 17900 cork road-test dry / OK after the reseat. Do not buy a second gasket or a kei cover.",
         "Starter bolt shear on the 181: Chevy starter uses 3/8-16 into the block with ~1/4 in knurl pilot before the threads. Pilot must be cut/reamed clean before chasing threads. Cutaway logged at public/starter-bolt-hole.html. MerCruiser 181 / Chevy 181 — not an S10 engine; Iron Duke is a different donor path.",
-        "Gearbox confirmed S10 5-speed. Case SKU still unread — need a case tag photo before ordering anything gearbox-side."
+        "Gearbox confirmed S10 5-speed. Case SKU still unread — need a case tag photo before ordering anything gearbox-side.",
+        "Starter on the car is Delco 1998318 (10MT direct-drive). New knurled starter bolts from O'Reilly: Dorman 678-107 long + 678-001 short. Torque 30 lb-ft."
       ]
     },
     "fuel": {
@@ -171,7 +172,8 @@
     "electrical": {
       "notes": [
         "Cracked plug wire can arc to ground — fire risk with fuel vapor. Replace the whole set. Stamp GMC 907901 did not resolve as wires (Monroe strut). Closest store hit Duralast 9079. Match HEI vs EST + lengths for the 181 (marine EST: Quicksilver 84-816761Q14 / Sierra 18-8833-1).",
-        "Cracked plug wire fire risk with fuel vapor — replace whole set. GMC 907901 is not wires."
+        "Cracked plug wire fire risk with fuel vapor — replace whole set. GMC 907901 is not wires.",
+        "Starter on the car is Delco 1998318 (10MT). Like-for-like crosses Sierra 18-5900 / 18-5911, Arco 30118 / 30119 / 30124 — not the PG260 mini (18-6275-1 / 863007A1)."
       ]
     },
     "body": {
@@ -1230,6 +1232,20 @@
       "at": "2026-11-30T02:01:01.000Z",
       "system": "body",
       "text": "Enzo 29 Nov 2026: seats are 1995-2005 Mazda Miata frames. 2011 Upholstery Room ticket was black Wave/Solar Fleece cover labor on those frames. Prefer beige/parchment or white pair next."
+    },
+    {
+      "id": "n49",
+      "at": "2026-12-08T20:40:00.000Z",
+      "system": "engine",
+      "part": "starter-bolts",
+      "text": "Enzo 8 Dec 2026: new knurled starter bolts from O'Reilly — Dorman AutoGrade 678-107 (long, 3/8-16 x ~4.33 in) and 678-001 (short, 3/8-16 x ~1-7/8 in). HAVE. Torque 30 lb-ft. Replaces sheared Merc-style mount bolt."
+    },
+    {
+      "id": "n50",
+      "at": "2026-12-08T20:46:00.000Z",
+      "system": "electrical",
+      "part": "starter",
+      "text": "Starter on the car is Delco 1998318 (10MT direct-drive). Like-for-like: Sierra 18-5900 / 18-5911, Arco 30118 / 30119 / 30124. Not the late PG260 mini (Sierra 18-6275-1 / Merc 863007A1)."
     }
   ]
 }
